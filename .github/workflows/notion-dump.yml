@@ -1,0 +1,118 @@
+name: Notion Dump
+
+# tools/notion_dump.go を実行して Notion データベースを JSON/YAML に書き出し、
+# 差分があればブランチにコミット・push して PR を作成する。
+#
+# - 他 workflow から呼び出す場合: `uses: ./.github/workflows/notion-dump.yml`
+#   で `secrets.notion_token` を渡す。
+# - 手動実行する場合: workflow_dispatch から notion_token を含め直接入力する。
+
+on:
+  workflow_call:
+    inputs:
+      database_id:
+        description: "Notion Database ID"
+        required: true
+        type: string
+      filename:
+        description: "出力先ファイルパス（リポジトリからの相対パス）"
+        required: true
+        type: string
+    secrets:
+      notion_token:
+        description: "Notion Integration Token"
+        required: true
+  workflow_dispatch:
+    inputs:
+      database_id:
+        description: "Notion Database ID"
+        required: true
+        type: string
+      filename:
+        description: "出力先ファイルパス（リポジトリからの相対パス）"
+        required: true
+        type: string
+      notion_token:
+        description: "Notion Integration Token"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mask notion token
+        if: inputs.notion_token != ''
+        run: echo "::add-mask::${{ inputs.notion_token }}"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Determine branch name
+        id: branch
+        run: |
+          safe_name=$(echo "${{ inputs.filename }}" | tr '/' '-')
+          echo "name=notion-dump/${safe_name}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout target branch
+        run: |
+          branch="${{ steps.branch.outputs.name }}"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            git fetch origin "$branch"
+            git checkout -B "$branch" "origin/$branch"
+          else
+            git checkout -B "$branch"
+          fi
+
+      - name: Run notion_dump
+        env:
+          NOTION_TOKEN: ${{ inputs.notion_token || secrets.notion_token }}
+        run: |
+          format=json
+          case "${{ inputs.filename }}" in
+            *.yaml|*.yml) format=yaml ;;
+          esac
+          mkdir -p "$(dirname "${{ inputs.filename }}")"
+          go run tools/notion_dump.go -o "${{ inputs.filename }}" -format "$format" "${{ inputs.database_id }}"
+
+      - name: Check for changes
+        id: diff
+        run: |
+          git add "${{ inputs.filename }}"
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update ${{ inputs.filename }} from Notion"
+
+      - name: Push
+        if: steps.diff.outputs.changed == 'true'
+        run: git push -u origin "${{ steps.branch.outputs.name }}"
+
+      - name: Create pull request if none exists
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="${{ steps.branch.outputs.name }}"
+          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')
+          if [ -z "$existing" ]; then
+            gh pr create \
+              --head "$branch" \
+              --title "Update ${{ inputs.filename }} from Notion" \
+              --body "Notion データベース (${{ inputs.database_id }}) から \`${{ inputs.filename }}\` を更新しました。"
+          fi
