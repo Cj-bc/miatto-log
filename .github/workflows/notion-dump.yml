@@ -5,7 +5,9 @@ name: Notion Dump
 #
 # - 他 workflow から呼び出す場合: `uses: ./.github/workflows/notion-dump.yml`
 #   で `secrets.notion_token` を渡す。
-# - 手動実行する場合: workflow_dispatch から notion_token を含め直接入力する。
+# - 手動実行する場合: リポジトリ（または Organization/Environment）の
+#   Secret に `NOTION_TOKEN` を登録しておく。
+#   https://docs.github.com/ja/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
 
 on:
   workflow_call:
@@ -32,10 +34,6 @@ on:
         description: "出力先ファイルパス（リポジトリからの相対パス）"
         required: true
         type: string
-      notion_token:
-        description: "Notion Integration Token"
-        required: true
-        type: string
 
 permissions:
   contents: write
@@ -45,10 +43,6 @@ jobs:
   dump:
     runs-on: ubuntu-latest
     steps:
-      - name: Mask notion token
-        if: inputs.notion_token != ''
-        run: echo "::add-mask::${{ inputs.notion_token }}"
-
       - uses: actions/checkout@v4
 
       - uses: actions/setup-go@v5
@@ -73,7 +67,7 @@ jobs:
 
       - name: Run notion_dump
         env:
-          NOTION_TOKEN: ${{ inputs.notion_token || secrets.notion_token }}
+          NOTION_TOKEN: ${{ secrets.notion_token || secrets.NOTION_TOKEN }}
         run: |
           format=json
           case "${{ inputs.filename }}" in
