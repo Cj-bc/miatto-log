@@ -1,18 +1,47 @@
 #let external_events = (
   vtuberland2019: (
-    title: [VTuberLand 2019 IRIAM week],
-    started_at: [2019-09-23],
-    ended_at: [2019-10-03],
-    other_participants: [],
-    location: [よみうりランド],
-    sns_tags: (
-      x: [],
+    title: "VTuberLand 2019 IRIAM week",
+    started_at: "2019-09-23",
+    ended_at: "2019-10-03",
+    other_participants: (
+      "夜桜のあ",
+      "姫乃愛琳",
+      "綺羅星アケミ",
+      "夜月カエデ",
+      "十六穀米子",
+      "空兎ヨル",
+      "芹桃めもり",
+      "桜もち",
+      "深海リュイ",
+      "黒咲ヨツバ",
+      "永維コウト",
+      "炎矢アツシ"
     ),
+    location: "よみうりランド",
+    sns_tags: (
+      x: ("しらすからの挑戦状"),
+    ),
+    links: (
+      link("https://t.livepocket.jp/e/5h7n-")[Vtuberland2019「9/23（祝）〜IRIAM week〜ホールイベント」 -- livepocket.jp],
+      link("https://note.com/iriam_journal/n/nd3ef79ec3344")[Vtuber Land IRIAM WEEK に行ってきた！（前編） -- IRIAMふんわりジャーナル, note.com],
+      link("https://www.moguravr.com/vtuberland-2019-explanation/")[「VtuberLand2019」ってどんなイベント？期間・アクセスなど徹底解説 -- moguravr.com]
+    )
   ),
   voff_christmas_sp: (
-    title: [VOFFクリスマスSP],
-    started_at: [2019/12/21 18:00],
-    ended_at: [2019/12/21 19:30],
+    title: "VOFFクリスマスSP",
+    started_at: "2019/12/21 18:00",
+    ended_at: "2019/12/21 19:30",
+    other_participants: (
+      "夜桜のあ", "馬車道はげみ", "柚子花"
+    ),
     location: link("https://www.hotpepper.jp/strJ001223206/")[原宿LiQumu],
+    sns_tags: (
+      x: ("VOFFクリスマスSP"),
+    ),
+    links: (
+      link("https://prtimes.jp/main/html/rd/p/000000011.000034708.html")["VOFFクリスマスSP"12月21日1夜限りVTuberコラボカフェを原宿LiQumuにて開催 -- PRTIMES.jp],
+      link("https://x.com/v4_account/status/1202484664654450688")[公式Twitter（@v4_account）],
+
+    )
   ),
 )
