@@ -1,6 +1,6 @@
 = 夜桜みあ
 
-#quote(attribution: 夜桜みあ)[
+#quote(attribution: "夜桜みあ")[
 自己紹介セリフ
 ]
 
