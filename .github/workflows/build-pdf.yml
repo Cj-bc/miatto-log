@@ -1,0 +1,28 @@
+name: Build PDF
+
+# master.typ を PDF にコンパイルし、成功したら artifact としてアップロードする。
+# 今は手動実行 (workflow_dispatch) のみ。push / release は今後追加予定。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: typst-community/setup-typst@v4
+
+      - name: Compile master.typ
+        run: typst compile master.typ master.pdf
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-pdf
+          path: master.pdf
+          if-no-files-found: error
