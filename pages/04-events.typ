@@ -24,7 +24,7 @@ VTUBER LAND 2019は、2019年9月14日〜2019年10月26日によみうりラン�
   [会場], link("https://www.hotpepper.jp/strJ001223206/")[原宿LiQumu],
   [運営・主催], [#link("https://otagroup.co.jp/")[OTAGROUP株式会社], #link("http://www.polygonmagic.com/")[ポリゴンマジック株式会社]],
   [他参加者], [夜桜のあ（第2部に、柚子花・馬車道はげみ）],
-  [公式リンクなど], [#link("https://prtimes.jp/main/html/rd/p/000000011.000034708.html")["VOFFクリスマスSP"12月21日1夜限りVTuberコラボカフェを原宿LiQumuにて開催 -- PRTIMES.jp], #link("https://x.com/v4_account/status/1202484664654450688")[公式Twitter（@v4_account）]],
+  [公式リンクなど], [#link("https://prtimes.jp/main/html/rd/p/000000011.000034708.html")["VOFFクリスマスSP"12月21日1夜限りVTuberコラボカフェを原宿LiQumuにて開催 -- PRTIMES.jp], #link("https://x.com/v4_account/status/1202484664654450688")[公式Twitter（`@v4_account`）]],
   [SNSタグ], "twitter: #VOFFクリスマスSP"
 )
 
