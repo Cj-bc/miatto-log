@@ -1,6 +1,6 @@
 name: Build PDF
 
-# master.typ を PDF にコンパイルし、成功したら artifact としてアップロードする。
+# flake.nix の `pdf` パッケージ (typst compile --font-path assets/fonts master.typ) で master.typ を PDF にビルドし、成功したら artifact としてアップロードする。
 # 今は手動実行 (workflow_dispatch) のみ。push / release は今後追加予定。
 
 on:
@@ -15,10 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: typst-community/setup-typst@v4
+      - uses: cachix/install-nix-action@v31
 
-      - name: Compile master.typ
-        run: typst compile master.typ master.pdf
+      - name: Build PDF (nix build)
+        run: nix build .#pdf --print-build-logs
+
+      - name: Copy PDF
+        run: cp result/master.pdf master.pdf
 
       - name: Upload PDF
         uses: actions/upload-artifact@v4
