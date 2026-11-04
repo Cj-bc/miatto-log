@@ -1,4 +1,6 @@
-#set text(font: "Noto Sans JP")
+#import "data/fonts.typ"
+
+#set text(font: fonts.mobo.name)
 
 
 #include "pages/01-introduction.typ"
