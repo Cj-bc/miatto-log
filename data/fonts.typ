@@ -1,4 +1,4 @@
 #let mobo = (
   name: "MOBO",
-  license: read("../assets/fonts/MOBO-Font11/LICENSE_OFL.txt")
+  license: read("../assets/fonts/LICENSE_OFL.txt")
 )
