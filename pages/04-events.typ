@@ -10,7 +10,7 @@
 
     ホールイベントの際はプレイパーク&スポーツスタジアム横あたりに囚われていた。
   ],
-  voff_christmas_sp‎: [
+  voff_christmas_sp: [
     #quote(attribution: link("https://prtimes.jp/main/html/rd/p/000000011.000034708.html")[https://prtimes.jp/main/html/rd/p/000000011.000034708.html])[
      2019年11月から開催しているVTuber1名とファン最大4名のリアルミニオフ会のことです。初回のお客様満足度は約9.7(10点満点中)と採点いただき、このようなイベントのニーズがあることを強く感じております。
     ]
