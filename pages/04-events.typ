@@ -1,4 +1,17 @@
+#import "../data/events-meta.typ"
+
 = 参加していたイベント
+
+#for (eName, body) in events-meta.external-events [
+  == #body.title
+
+  #table(
+    columns: 2,
+    [開催期間], [#body.started_at 〜 #ended_at],
+   ［開催場所], body.location,
+    [他の参加者], body.other_participants.join(", ")
+  )
+]
 
 == VTuber Land 2019 IRIAM week
 
