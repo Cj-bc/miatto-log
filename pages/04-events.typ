@@ -2,7 +2,7 @@
 
 = 参加していたイベント
 
-#for (eName, body) in events-meta.external-events [
+#for (eName, body) in events-meta.external_events [
   == #body.title
 
   #table(
