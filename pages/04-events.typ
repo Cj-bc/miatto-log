@@ -7,7 +7,7 @@
 
   #table(
     columns: 2,
-    [開催期間], [#body.started_at 〜 #ended_at],
+    [開催期間], [#body.started_at 〜 #body.ended_at],
     [開催場所], body.location,
     [他の参加者], body.other_participants.join(", ")
   )
