@@ -1,4 +1,4 @@
-#let external_events = (
+#let real_events = (
   vtuberland2019: (
     title: "VTuberLand 2019 IRIAM week",
     started_at: "2019-09-23",
