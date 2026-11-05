@@ -33,7 +33,7 @@
     [他の参加者], body.other_participants.join(", ")
   )
 
-  #details.at(eName, [])
+  #details.at(eName, default: [])
 ]
 
 #table(
