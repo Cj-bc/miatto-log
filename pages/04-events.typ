@@ -37,10 +37,19 @@
     columns: 2,
     [開催期間], format-time(body.started_at, body.ended_at),
     [開催場所], body.location,
-    [他の参加者], body.other_participants.join(", ")
+    [他の参加者], body.other_participants.join(", "),
+    [SNSタグ], body.sns_tags.at("x", default: ()).map(tag => "#" + tag + " (X)").join(", ")
+
   )
 
   #details.at(eName, default: [])
+
+  #if 0 < body.links.len() [
+    === 関連リンク
+    for link in #body.links [
+      - #link
+    ]
+  ]
 ]
 
 #table(
