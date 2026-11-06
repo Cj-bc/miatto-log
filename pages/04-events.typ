@@ -46,7 +46,8 @@
 
   #if 0 < body.links.len() [
     === 関連リンク
-    for link in #body.links [
+
+    #for link in body.links [
       - #link
     ]
   ]
