@@ -20,12 +20,13 @@
   ]
 )
 
-#let format-time(s, e) = if e == s
+#let format-time(s, e) = if e == s {
     s.display()
-  else if (e - s).days() < 1
+  } else if (e - s).days() < 1 {
     [#s.display("[year]/[month]/[day] [hour]:[minute]")-#e.display("[hour]:[minute]")]
-  else
+  } else {
     [#s.display() 〜 #e.display()]
+  }
 
 = 参加していたイベント
 
