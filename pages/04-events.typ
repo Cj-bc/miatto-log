@@ -18,8 +18,12 @@
     少人数制のリアルオフイベであるVOFFのクリスマススペシャルとして、VTuber 2名対ファン30名の形式で開催されました。コラボメニューは「アクリルキーホルダー付コラボソフトクリーム」「コースター付コラボドリンク」「コースター」の3種類だったようです。
     会場となった「原宿LiQumu」のPRTIMESのリンクは切れていますが、2026年9月現在はリニューアルして営業しているようです。
   ]
-  
 )
+
+#let format-time(s, e) =
+  if e == s s.display()
+  else if (e - s).days() < 1 [#s.display("[year]/[month]/[day] [hour]:[minute]")-#e.display("[hour]:[minute]")]
+  else [#s.display() 〜 #e.display()]
 
 = 参加していたイベント
 
@@ -28,7 +32,7 @@
 
   #table(
     columns: 2,
-    [開催期間], [#body.started_at.display() 〜 #body.ended_at.display()],
+    [開催期間], format-time(body.started_at, body.ended_at),
     [開催場所], body.location,
     [他の参加者], body.other_participants.join(", ")
   )
