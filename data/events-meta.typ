@@ -19,7 +19,7 @@
     ),
     location: "よみうりランド",
     sns_tags: (
-      x: ("しらすからの挑戦状"),
+      x: ("しらすからの挑戦状", ),
     ),
     links: (
       link("https://t.livepocket.jp/e/5h7n-")[Vtuberland2019「9/23（祝）〜IRIAM week〜ホールイベント」 -- livepocket.jp],
@@ -36,7 +36,7 @@
     ),
     location: link("https://www.hotpepper.jp/strJ001223206/")[原宿LiQumu],
     sns_tags: (
-      x: ("VOFFクリスマスSP"),
+      x: ("VOFFクリスマスSP", ),
     ),
     links: (
       link("https://prtimes.jp/main/html/rd/p/000000011.000034708.html")["VOFFクリスマスSP"12月21日1夜限りVTuberコラボカフェを原宿LiQumuにて開催 -- PRTIMES.jp],
