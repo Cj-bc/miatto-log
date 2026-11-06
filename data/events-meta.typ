@@ -40,7 +40,7 @@
     ),
     links: (
       link("https://prtimes.jp/main/html/rd/p/000000011.000034708.html")["VOFFクリスマスSP"12月21日1夜限りVTuberコラボカフェを原宿LiQumuにて開催 -- PRTIMES.jp],
-      link("https://x.com/v4_account/status/1202484664654450688")[公式Twitter（@v4_account）],
+      link("https://x.com/v4_account/status/1202484664654450688")[公式Twitter（\@v4_account）],
 
     )
   ),
