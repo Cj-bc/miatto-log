@@ -1,8 +1,8 @@
 #let real_events = (
   vtuberland2019: (
     title: "VTuberLand 2019 IRIAM week",
-    started_at: "2019-09-23",
-    ended_at: "2019-10-03",
+    started_at: datetime(year: 2019, month: 09, day: 23),
+    ended_at: datetime(year: 2019, month: 10, day: 03),
     other_participants: (
       "夜桜のあ",
       "姫乃愛琳",
@@ -29,8 +29,8 @@
   ),
   voff_christmas_sp: (
     title: "VOFFクリスマスSP",
-    started_at: "2019/12/21 18:00",
-    ended_at: "2019/12/21 19:30",
+    started_at: datetime(year: 2019, month: 12, day: 21, hour: 18),
+    ended_at: datetime(year: 2019, month: 12, day: 21, hour: 19),
     other_participants: (
       "夜桜のあ", "馬車道はげみ", "柚子花"
     ),
