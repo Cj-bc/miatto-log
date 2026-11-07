@@ -14,7 +14,7 @@
   cherry_blossom: (
     name: "ちぇりーぶろっさむ！",
     members: ("もふやま", "桜もち", "九重ららか"),
-    description: "蛙間ゑるさん主体の「スプラトゥーンバーチャルカップ」に参加したときのグループ名",
+    description: "蛙間ゑるさん主催の「スプラトゥーンバーチャルカップ」に参加したときのグループ名",
     since: datetime(year: 2020, month: 2, day: 9),
     links: (
       link("https://x.com/yozakura_mia/status/1226471739783168002")[告知ツイート],
