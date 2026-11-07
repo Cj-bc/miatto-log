@@ -45,3 +45,18 @@
     )
   ),
 )
+
+#let online_events = (
+  omni7meguosechi: (
+    links: (
+      link("https://x.com/yozakura_mia/status/1199571856996491264")[告知ツイート（@yozakura_mia）],
+    )
+  ),
+  vvv2019: (
+    links: (
+      link("https://x.com/yozakura_mia/status/1182993452222439426")[告白応援ボイス],
+      link("https://x.com/megu_shinonome/status/1176802884941312001")[公式サポーター 東雲めぐちゃんのイベント紹介ツイート],
+    )
+  )
+
+)
