@@ -30,5 +30,32 @@
     links: (
       link("https://x.com/exy_vtuber/status/1185537808846352384")[ヱクシィさんのチーム紹介ツイート],
     )
-  )
+  ),
+  shosenkonoyoha_yakinikuteishoku: (
+    name: "所詮この世は焼肉定食",
+    members: ("馬車道はげみ", "黒兎ウル", "ののまろ"),
+    description: "小熊猫ひなさん主催の「ドキッ×２！！チーム対抗夏のふぉーるがいず大会 小熊猫ひなとちょー可愛い女の子たちが大騒ぎ？！」に参加した際のチーム名。",
+    since: datetime(year: 2023, month: 8, day: 22),
+    links: (
+      link("https://x.com/Kogumaneko_Hina/status/1693931049586467075")[小熊猫ひなさんのチーム紹介ツイート],
+    ),
+  ),
+)
+
+#let communities = (
+  iriam7th: (
+    name: "IRIAM 7期生",
+    description: "配信プラットフォームであるIRIAMが応募制であった頃に参加したライバーのうち、2019年6月に配信開始したライバー達のうちの1人です。",
+    links: (
+      link("https://x.com/iriam_official/status/1132949839874912257")[IRIAM公式紹介ツイート],
+    ),
+    since: datetime(year: 2019, month: 6, day: 1),
+  ),
+  wachagaku: (
+    name: "わちゃわちゃ学園 1期生 めろん組",
+    description: "",
+    links: (
+      link("https://x.com/wcg_gakuen/status/1768966842285187552")[],
+    )
+  ),
 )
