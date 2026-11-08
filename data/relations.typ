@@ -2,14 +2,14 @@
   sisters: (
     name: "夜桜姉妹",
     members: ("夜桜のあ",),
-    description: "生まれつきの姉妹。初期は共同チャンネルで活動を行っていた。",
+    description: "生まれつきの姉妹。初期は共同チャンネルで活動を行っていたりもした。",
     since: datetime(year: 2019, month: 3, day: 2),
     links: (),
   ),
   konokon: (
-    name: "この中に1人コングがいる！（通称: このコン）",
-    members: ("夕凪刹那", "ゆのーの",),
-    description: "林山綿棒さん主催の、第二回綿棒Apexでの出場メンバー。その後もちょくちょく集まることがあった。",
+    name: "この中に1人コングがいる！",
+    members: ("夕凪刹那", "七瀬ゆの",),
+    description: "通称このコン。林山綿棒さん主催の、第二回綿棒Apexでの出場メンバー。その後もちょくちょく集まることがあった。",
     since: datetime(year: 2021, month: 1, day: 30),
     links: (),
   ),
