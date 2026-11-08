@@ -40,6 +40,24 @@
       link("https://x.com/Kogumaneko_Hina/status/1693931049586467075")[小熊猫ひなさんのチーム紹介ツイート],
     ),
   ),
+  bashamia: (
+    name: "ばしゃみあ",
+    members: ("馬車道はげみ",),
+    description: "TODO",
+    since: datetime(year: 2019, month: 9, day: 13),
+    links: (
+      link("https://x.com/yozakura_mia/status/1172281306735972354")[夜桜みあからの初出ツイート],
+    ),
+  ),
+  takikomi_sakuramichi: (
+    name: "炊き込み桜道",
+    members: ("馬車道はげみ",),
+    description: "TODO",
+    since: datetime(year: 2020, month: 9, day: 18),
+    links: (
+      link("https://www.youtube.com/watch?v=dTvJmCwJ9O0")[初出アーカイブ: 【\#Vtuber】ばしゃみちとふにゃふにゃ大冒険！【ヒューマンフォールフラット】],
+    ),
+  ),
 )
 
 #let communities = (
@@ -58,4 +76,5 @@
       link("https://x.com/wcg_gakuen/status/1768966842285187552")[],
     )
   ),
+  shoudoubutuno_akachan: ()
 )
