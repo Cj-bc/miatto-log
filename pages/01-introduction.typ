@@ -1,3 +1,5 @@
+#import "../data/relations.typ"
+
 = 夜桜みあ
 
 #quote(attribution: "夜桜みあ")[
@@ -26,14 +28,17 @@
 
 === グループ・ユニット
 
-#table(
-  columns: 3,
+#for unit in relations.units.values().sorted(by: (a, b) => a.since < b.since) [
+  ==== #unit.name
 
-  [夜桜姉妹], [夜桜のあちゃん], [],
-  [このコン], [], [],
-  [ちぇりーぶろっさむ！], [], link("https://scrapbox.io/vtuber/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B3%E3%83%90%E3%83%BC%E3%83%81%E3%83%A3%E3%83%AB%E3%82%AB%E3%83%83%E3%83%97")[スプラトゥーンバーチャルカップ チーム名],
-  [ねこねかるぼなーら！], [], link("https://x.com/yozakura_mia/status/1184456527580524544")[告知ツイート],
-)
+  #table(
+    columns: 2,
+    [メンバー], unit.members.join(", "),
+    [開始時], unit.since.display(),
+  )
+
+  #unit.description
+]
 
 == 主な活動内容
 
