@@ -20,10 +20,10 @@
       link("https://x.com/yozakura_mia/status/1226471739783168002")[告知ツイート],
     ),
   )
-  nekone: (
+  nekone_carbonara: (
     name: "ねこねかるぼなーら！",
     members: ("もふやま", "猫音すず", "柚子花"),
-    description: "ヱクシィさん主催の「VTuber対抗スプラトゥーン秋の陣」参加時のチーム名",
+    description: "ヱクシィさん主催の「VTuber対抗スプラトゥーン秋の陣」参加時のチーム名。",
     since: datetime(year:2019, month: 1, date: 19),
     links: (
       link("https://x.com/exy_vtuber/status/1185537808846352384")[ヱクシィさんのチーム紹介ツイート],
