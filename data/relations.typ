@@ -52,10 +52,10 @@
   takikomi_sakuramichi: (
     name: "炊き込み桜道",
     members: ("馬車道はげみ",),
-    description: "TODO",
+    description: "元々「ばしゃみあ」だったが、ユニット名っぽくしよう」ということで改められた。「名前に『み』が共通してるから、『み』がついてるごはんの名前がいいね」ということで「炊き込み」、「桜道」は「まぁなんか…いい感じに（馬車道談）」決まったらしい（夜桜みあ曰く「美味しそうじゃない？」）。挨拶は「こんたきこみ〜」と「おつたきこみ〜」だが、コラボ期間が開きがちなので大体いつもあやふやになっている。",
     since: datetime(year: 2020, month: 9, day: 18),
     links: (
-      link("https://www.youtube.com/watch?v=dTvJmCwJ9O0")[初出アーカイブ: 【\#Vtuber】ばしゃみちとふにゃふにゃ大冒険！【ヒューマンフォールフラット】],
+      link("https://www.youtube.com/watch?v=dTvJmCwJ9O0?t=5910")[初出アーカイブ: 【\#Vtuber】ばしゃみちとふにゃふにゃ大冒険！【ヒューマンフォールフラット】],
     ),
   ),
 )
