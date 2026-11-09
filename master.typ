@@ -2,7 +2,7 @@
 
 #set text(font: fonts.mobo.name, lang: "ja")
 
-#align(center)[
+#align(center + horizon)[
 はじめに
 
 この度は「みあっとろぐ！」を手に取っていただきありがとうございます。本誌は、1黒猫（リスナー）による非公式の活動記録本です。情報の抜け・漏れがあったりする可能性があります。ご了承ください。
