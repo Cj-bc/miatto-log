@@ -60,3 +60,13 @@
   )
 
 )
+
+#let milestones = (
+  youtubeSub500: (
+    title: "YouTube登録者500人達成",
+    date: datetime(year: 2020, month: 4, day: 23),
+    links: (
+      link("https://youtu.be/o3yeKGuldPQ?t=2340")[登録者数達成のタイミングでの配信アーカイブ],
+    ),
+  )
+)
