@@ -79,3 +79,23 @@ func TestConvertVideoLive(t *testing.T) {
 		t.Errorf("unexpected: %+v", got)
 	}
 }
+
+func TestMaxResolution(t *testing.T) {
+	i := func(n int) *int { return &n }
+	formats := []ytdlpFormat{
+		{Width: i(48), Height: i(27), VCodec: "none"}, // ストーリーボード
+		{VCodec: "opus"}, // 音声のみ
+		{Width: i(1280), Height: i(720), VCodec: "avc1"},
+		{Width: i(1920), Height: i(1080), VCodec: "vp9"},
+	}
+	if got := maxResolution(formats); got != "1080p" {
+		t.Errorf("got %q want 1080p", got)
+	}
+	shorts := []ytdlpFormat{{Width: i(1080), Height: i(1920), VCodec: "avc1"}}
+	if got := maxResolution(shorts); got != "1080p" {
+		t.Errorf("shorts: got %q want 1080p", got)
+	}
+	if got := maxResolution(nil); got != "" {
+		t.Errorf("empty: got %q", got)
+	}
+}

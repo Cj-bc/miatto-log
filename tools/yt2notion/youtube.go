@@ -21,7 +21,8 @@ type Video struct {
 	Date        time.Time `json:"date"`     // 配信なら実際の開始時刻、動画なら公開時刻
 	Duration    string    `json:"duration"` // HH:MM:SS
 	Description string    `json:"description"`
-	Type        string    `json:"type"` // "配信" or "動画"
+	Type        string    `json:"type"`                 // "配信" or "動画"
+	Resolution  string    `json:"resolution,omitempty"` // 最大解像度 "1080p" など（yt-dlp で取得）
 }
 
 type YouTube struct {

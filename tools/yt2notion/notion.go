@@ -21,7 +21,17 @@ const (
 	propDur   = "時間"
 	propDesc  = "概要欄"
 	propType  = "動画タイプ"
+	propRes   = "最大解像度"
 )
+
+// selectProps はDBに無ければ自動作成する選択プロパティと、その初期オプション。
+var selectProps = []struct {
+	Name    string
+	Options []map[string]string
+}{
+	{propType, []map[string]string{{"name": "配信", "color": "red"}, {"name": "動画", "color": "blue"}}},
+	{propRes, []map[string]string{}}, // オプションはページ作成時に自動で追加される
+}
 
 type Notion struct {
 	Token  string
@@ -74,15 +84,16 @@ func (n *Notion) do(method, path string, body, out any) error {
 }
 
 // CheckSchema はDBのプロパティの存在と型を確認する。
-// 「動画タイプ」が無い場合、createMissing が true なら選択プロパティとして追加する。
-func (n *Notion) CheckSchema(createMissing bool) (missingType bool, err error) {
+// selectProps のプロパティが無い場合、createMissing が true なら選択プロパティとして追加し、
+// false なら未作成のプロパティ名を返す。
+func (n *Notion) CheckSchema(createMissing bool) (missing []string, err error) {
 	var db struct {
 		Properties map[string]struct {
 			Type string `json:"type"`
 		} `json:"properties"`
 	}
 	if err := n.do("GET", "databases/"+n.DBID, nil, &db); err != nil {
-		return false, err
+		return nil, err
 	}
 	n.types = map[string]string{}
 	for name, p := range db.Properties {
@@ -99,33 +110,34 @@ func (n *Notion) CheckSchema(createMissing bool) (missingType bool, err error) {
 	for name, ok := range want {
 		t, exists := n.types[name]
 		if !exists {
-			return false, fmt.Errorf("プロパティ %q がDBにありません", name)
+			return nil, fmt.Errorf("プロパティ %q がDBにありません", name)
 		}
 		if !contains(ok, t) {
-			return false, fmt.Errorf("プロパティ %q の型が %s です（想定: %v）", name, t, ok)
+			return nil, fmt.Errorf("プロパティ %q の型が %s です（想定: %v）", name, t, ok)
 		}
 	}
 
-	if t, exists := n.types[propType]; exists {
-		if t != "select" {
-			return false, fmt.Errorf("プロパティ %q の型が %s です（想定: select）", propType, t)
+	add := map[string]any{}
+	for _, sp := range selectProps {
+		if t, exists := n.types[sp.Name]; exists {
+			if t != "select" {
+				return nil, fmt.Errorf("プロパティ %q の型が %s です（想定: select）", sp.Name, t)
+			}
+			continue
 		}
-		return false, nil
+		missing = append(missing, sp.Name)
+		add[sp.Name] = map[string]any{"select": map[string]any{"options": sp.Options}}
 	}
-	if !createMissing {
-		return true, nil
+	if len(missing) == 0 || !createMissing {
+		return missing, nil
 	}
-	body := map[string]any{"properties": map[string]any{
-		propType: map[string]any{"select": map[string]any{"options": []map[string]string{
-			{"name": "配信", "color": "red"},
-			{"name": "動画", "color": "blue"},
-		}}},
-	}}
-	if err := n.do("PATCH", "databases/"+n.DBID, body, nil); err != nil {
-		return false, fmt.Errorf("%q プロパティの追加に失敗: %w", propType, err)
+	if err := n.do("PATCH", "databases/"+n.DBID, map[string]any{"properties": add}, nil); err != nil {
+		return nil, fmt.Errorf("%q プロパティの追加に失敗: %w", missing, err)
 	}
-	n.types[propType] = "select"
-	return false, nil
+	for _, name := range missing {
+		n.types[name] = "select"
+	}
+	return nil, nil
 }
 
 // ExistingVideoIDs はDBの全ページの URL プロパティから動画IDを集める。
@@ -176,6 +188,9 @@ func (n *Notion) CreatePage(v Video, loc *time.Location, withTime bool) error {
 		propDur:   map[string]any{"rich_text": richText(v.Duration)},
 		propDesc:  map[string]any{"rich_text": richText(v.Description)},
 		propType:  map[string]any{"select": map[string]string{"name": v.Type}},
+	}
+	if v.Resolution != "" {
+		props[propRes] = map[string]any{"select": map[string]string{"name": v.Resolution}}
 	}
 	body := map[string]any{
 		"parent":     map[string]string{"database_id": n.DBID},
