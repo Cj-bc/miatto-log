@@ -30,4 +30,30 @@ v1.x.xを超えるまでの間の版はプレリリース版となります。�
 - misskey
 - email: 
 - discord:
-- 
+
+#pagebreak()
+
+//--------------------
+// 奥付表示
+//--------------------
+#let display_colophon() = [
+  #place(top + left,dx: -20pt,dy: -30pt,rect(fill: white, width:130%))
+  #text(
+    size: 12pt, // フォントサイズ
+    lang: "jp", // 言語
+  )[みあっとろぐ! vol. 0.1]
+  #line(length: 38em, stroke: 1pt) // 罫線
+  #table(
+    columns: (6em, auto),
+    stroke: none,
+    table.cell(colspan: 2)[2026年12月27日 初版発行],
+  [], [],
+  [発行者], [いちくろ編纂室],
+  [著者], [Cj.BC_SD],
+  [連絡先], [𝕏(旧Twitter): \@cj_bc_sd, email: cj.bc-sd@outlook.jp],
+  [印刷会社], [TODO],
+  )
+  #line(length: 38em, stroke: 1pt) // 罫線
+]
+
+display_colophon();
