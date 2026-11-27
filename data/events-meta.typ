@@ -58,7 +58,11 @@
       link("https://x.com/megu_shinonome/status/1176802884941312001")[公式サポーター 東雲めぐちゃんのイベント紹介ツイート],
     )
   )
-
+  miamong_us: (
+    links: (
+      link("https://www.youtube.com/watch?v=gP6AMX-HqbY")[配信URL],
+    )
+  )
 )
 
 #let milestones = (
