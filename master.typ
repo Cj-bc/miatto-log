@@ -13,6 +13,8 @@ v1.x.xを超えるまでの間の版はプレリリース版となります。�
 #pagebreak()
 #include "pages/01-introduction.typ"
 #pagebreak()
+#include "pages/world-of-yozakura.typ"
+#pagebreak()
 #include "pages/02-timeline.typ"
 #pagebreak()
 #include "pages/03-clothes.typ"
