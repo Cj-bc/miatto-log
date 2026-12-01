@@ -55,7 +55,7 @@
     description: "元々「ばしゃみあ」だったが、ユニット名っぽくしよう」ということで改められた。「名前に『み』が共通してるから、『み』がついてるごはんの名前がいいね」ということで「炊き込み」、「桜道」は「まぁなんか…いい感じに（馬車道談）」決まったらしい（夜桜みあ曰く「美味しそうじゃない？」）。挨拶は「こんたきこみ〜」と「おつたきこみ〜」だが、コラボ期間が開きがちなので大体いつもあやふやになっている。",
     since: datetime(year: 2020, month: 9, day: 18),
     links: (
-      link("https://www.youtube.com/watch?v=dTvJmCwJ9O0?t=5910")[初出アーカイブ: 【\#Vtuber】ばしゃみちとふにゃふにゃ大冒険！【ヒューマンフォールフラット】],
+      link("https://www.youtube.com/watch?v=dTvJmCwJ9O0?t=5910")["初出アーカイブ: 【#Vtuber】ばしゃみちとふにゃふにゃ大冒険！【ヒューマンフォールフラット】"],
     ),
   ),
   amazakura: (
@@ -64,7 +64,7 @@
     description: "TODO あまざくら？あまさくら？",
     since: datetime(year: 2020, month: 5, day: 17),
     links: (
-      link("https://m.youtube.com/watch?v=JO5ZybxZK_o")[初出アーカイブ: 【Vtuber】まかろんちゃんとこらぼ！！陰キャ(ry ＃１４【#あつまれどうぶつの森】],
+      link("https://m.youtube.com/watch?v=JO5ZybxZK_o")["初出アーカイブ: 【Vtuber】まかろんちゃんとこらぼ！！陰キャ(ry ＃１４【#あつまれどうぶつの森】"],
     ),
   ),
 )
@@ -74,7 +74,7 @@
     name: "IRIAM 7期生",
     description: "配信プラットフォームであるIRIAMが応募制であった頃に参加したライバーのうち、2019年6月に配信開始したライバー達のうちの1人です。",
     links: (
-      link("https://x.com/iriam_official/status/1132949839874912257")[IRIAM公式紹介ツイート],
+      link("https://x.com/iriam_official/status/1132949839874912257")["IRIAM公式紹介ツイート"],
     ),
     since: datetime(year: 2019, month: 6, day: 1),
   ),
