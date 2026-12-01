@@ -1,5 +1,7 @@
 #import "data/fonts.typ"
 
+#set quote(block: true)
+
 #set text(font: fonts.mobo.name, lang: "ja")
 
 #align(center + horizon)[
