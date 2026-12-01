@@ -1,0 +1,1 @@
+#let people = json("notion_export/people.json")
