@@ -7,13 +7,13 @@
 
 == 夜桜みあのおうた
 
-オリジナル曲が3曲あります。
+みあのあ姉妹での曲が2曲、ソロ曲か1曲の計3曲あります。
 
 === 桜色Confiserie
 
 https://youtu.be/6JYwdhN4-QQ?si=K_r_qO7G9s6pn3vV
 
-=== Magical Candy life by さがはじめ
+=== Magical Candy life
 
 https://youtu.be/tAw0UV6bKRU?si=j7jEsuZwwbfLnI9t
 
@@ -28,7 +28,7 @@ https://youtu.be/tAw0UV6bKRU?si=j7jEsuZwwbfLnI9t
 VTuberオリ曲コンピにて、さがはじめさんによって作詞作曲された曲です。
 
 
-=== 
+=== Bloomin magic
 
 == Pickup!
 
