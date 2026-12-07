@@ -8,6 +8,7 @@
   columns: 1,
 )
 
+#set par(first-line-indent: (amount: 1.0em, all: true))
 #set quote(block: true)
 
 #set text(font: fonts.mobo.name, lang: "ja")
