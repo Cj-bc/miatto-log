@@ -16,12 +16,12 @@
       width: 100%,
       inset: 5pt,
       stroke: (
-        right: (thickness: 25pt, paint: black, cap: "butt")
+        right: (thickness: 10pt, paint: black, cap: "butt")
       )
     )[
       #align(right)[
-        text(size: 2.0em)[#it.body]
-      ]
+        #text(size: 2.0em)[#it.body]
+      ]#h(10pt)
     ]
   }
 }
