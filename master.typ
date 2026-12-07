@@ -55,10 +55,10 @@ v1.x.xを超えるまでの間の版はプレリリース版となります。�
   [], [],
   [発行者], [いちくろ編纂室],
   [著者], [Cj.BC_SD],
-  [連絡先], [𝕏(旧Twitter): \@cj_bc_sd, email: cj.bc-sd@outlook.jp],
+  [連絡先], [𝕏(旧Twitter): \@cj_bc_sd, email: cj.bc-sd\@outlook.jp],
   [印刷会社], [TODO],
   )
   #line(length: 38em, stroke: 1pt) // 罫線
 ]
 
-display_colophon();
+#display_colophon();
