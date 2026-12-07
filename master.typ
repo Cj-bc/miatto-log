@@ -8,6 +8,20 @@
   columns: 1,
 )
 
+#show heading.where(level: 1): it => {
+  if it.body == [目次] {
+    text()[#it.body]
+  } else {
+    block(
+      width: 100%,
+      inset: 5px,
+      stroke: (
+        right: (thickness: 25pt, paint: black, cap: "butt")
+      )
+  }
+}
+
+
 #set par(first-line-indent: (amount: 1.0em, all: true))
 #set quote(block: true)
 
