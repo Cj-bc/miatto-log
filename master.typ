@@ -14,7 +14,7 @@
   } else {
     block(
       width: 100%,
-      inset: 5px,
+      inset: 5pt,
       stroke: (
         right: (thickness: 25pt, paint: black, cap: "butt")
       )
