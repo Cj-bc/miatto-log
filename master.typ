@@ -17,7 +17,8 @@ v1.x.xを超えるまでの間の版はプレリリース版となります。�
   "pages/world-of-yozakura.typ",
   "pages/02-timeline.typ",
   "pages/03-clothes.typ",
-  "pages/04-events.typ"
+  "pages/04-events.typ",
+  "pages/singings.typ"
   ) [
 
   #pagebreak()
