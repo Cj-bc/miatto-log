@@ -18,6 +18,11 @@
       stroke: (
         right: (thickness: 25pt, paint: black, cap: "butt")
       )
+    )[
+      #align(right)[
+        text(size: 2.0em)[#it.body]
+      ]
+    ]
   }
 }
 
