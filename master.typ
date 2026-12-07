@@ -1,5 +1,13 @@
 #import "data/fonts.typ"
 
+#set page(
+  // TODO paper: "a5",
+  flipped: false,
+  binding: left,
+  // TODO margin,
+  columns: 1,
+)
+
 #set quote(block: true)
 
 #set text(font: fonts.mobo.name, lang: "ja")
