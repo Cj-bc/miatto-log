@@ -46,6 +46,7 @@
 #show quote: it => block(width: 100%
                         , stroke: (left: (thickness: 0.2em, paint: black))
                         , inset: (left: 2em))[
+  #set text(fill: luma(100))
   #it.body
   #align(right)[#if it.attribution != none [#it.attribution]]
 ]
