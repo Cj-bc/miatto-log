@@ -12,10 +12,12 @@
   if it.body == [目次] {
     text()[#it.body]
   } else {
-    let (side, with-pad)  = if context { calc.odd(ounter(page).at(here).first()) }
-      (side: right, with-pad: (content) => [#content#h(10pt)])
-      else
+    let (side, with-pad)  = if context { calc.odd(ounter(page).at(here).first()) } {
+        (side: right, with-pad: (content) => [#content#h(10pt)])
+      } else {
         (side: left, with-pad: (content) => [#h(10pt)#content])
+      }
+
     let stroke = (:)
     stroke.insert(side,  (thickness: 10pt, paint: black, cap: "butt"))
     block.with(stroke: stroke)(
