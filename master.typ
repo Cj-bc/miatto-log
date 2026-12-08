@@ -43,6 +43,11 @@
 
 #set text(font: fonts.mobo.name, lang: "ja")
 
+#show quote: it => block(stroke: (left: (thickness: 0.2em, paint: black)))[
+  #it.body
+  #align(left)[#if it.attribution != none [#it.attribution]]
+]
+
 #align(center + horizon)[
 はじめに
 
