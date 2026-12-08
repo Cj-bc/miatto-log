@@ -1,5 +1,7 @@
 #import "data/fonts.typ"
 
+#let page-side() = if calc.odd(counter(page).at(here)).first()) { right } else { left }
+
 #set page(
   // TODO paper: "a5",
   flipped: false,
@@ -7,7 +9,7 @@
   // TODO margin,
   columns: 1,
   numbering: "1",
-  number-align: bottom
+  footer: context { align(page-side())[#counter(page).at(here()).first()] }
 )
 
 #show heading.where(level: 1): it => {
