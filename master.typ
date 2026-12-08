@@ -20,7 +20,7 @@
         }
 
       let stroke = (:)
-      stroke.insert(side,  (thickness: 10pt, paint: black, cap: "butt"))
+      stroke.insert(if side == right {right} else {left}, (thickness: 10pt, paint: black, cap: "butt"))
       block.with(stroke: stroke)(
         width: 100%,
         inset: 5pt,
