@@ -21,10 +21,9 @@
     block.with(stroke: stroke)(
       width: 100%,
       inset: 5pt,
-      )
     )[
       #align(side)[
-        #with-pad(#it.body)
+        #with-pad(it.body)
       ]
     ]
   }
