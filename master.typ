@@ -45,7 +45,7 @@
 
 #show quote: it => block(width: 100%
                         , stroke: (left: (thickness: 0.2em, paint: black))
-                        , inset: (left: 1em))[
+                        , inset: (top: 0.5em, bottom: 0.5em, left: 1em))[
   #set text(fill: luma(100))
   #set par(first-line-indent: 0pt)
   #it.body
