@@ -6,6 +6,8 @@
   binding: left,
   // TODO margin,
   columns: 1,
+  numbering: "1",
+  number-align: right + bottom
 )
 
 #show heading.where(level: 1): it => {
