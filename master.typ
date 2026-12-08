@@ -1,6 +1,6 @@
 #import "data/fonts.typ"
 
-#let page-side() = if calc.odd(counter(page).at(here).first()) { right } else { left }
+#let page-side() = if calc.odd(counter(page).at(here()).first()) { right } else { left }
 
 #set page(
   // TODO paper: "a5",
