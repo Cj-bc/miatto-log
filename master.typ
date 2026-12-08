@@ -44,7 +44,7 @@
 #set text(font: fonts.mobo.name, lang: "ja")
 
 #show quote: it => block(stroke: (left: (thickness: 0.2em, paint: black))
-                        , inset: 2em)[
+                        , inset: (left: 2em))[
   #it.body
   #align(left)[#if it.attribution != none [#it.attribution]]
 ]
