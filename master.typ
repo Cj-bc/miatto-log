@@ -18,18 +18,18 @@
         } else {
           (side: left, with-pad: (content) => [#h(10pt)#content])
         }
-    }
 
-    let stroke = (:)
-    stroke.insert(side,  (thickness: 10pt, paint: black, cap: "butt"))
-    block.with(stroke: stroke)(
-      width: 100%,
-      inset: 5pt,
-    )[
-      #align(side)[
-        #with-pad(it.body)
+      let stroke = (:)
+      stroke.insert(side,  (thickness: 10pt, paint: black, cap: "butt"))
+      block.with(stroke: stroke)(
+        width: 100%,
+        inset: 5pt,
+      )[
+        #align(side)[
+          #with-pad(it.body)
+        ]
       ]
-    ]
+    }
   }
 }
 
