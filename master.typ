@@ -7,7 +7,7 @@
   // TODO margin,
   columns: 1,
   numbering: "1",
-  number-align: right + bottom
+  number-align: bottom
 )
 
 #show heading.where(level: 1): it => {
