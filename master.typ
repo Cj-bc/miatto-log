@@ -13,7 +13,7 @@
     text()[#it.body]
   } else {
     context {
-      let (side, with-pad)  = if calc.odd(ounter(page).at(here).first()) {
+      let (side, with-pad)  = if calc.odd(counter(page).at(here).first()) {
           (side: right, with-pad: (content) => [#content#h(10pt)])
         } else {
           (side: left, with-pad: (content) => [#h(10pt)#content])
