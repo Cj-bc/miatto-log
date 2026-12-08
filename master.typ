@@ -46,7 +46,7 @@
 #show quote: it => block(stroke: (left: (thickness: 0.2em, paint: black))
                         , inset: (left: 2em))[
   #it.body
-  #align(left)[#if it.attribution != none [#it.attribution]]
+  #align(right)[#if it.attribution != none [#it.attribution]]
 ]
 
 #align(center + horizon)[
