@@ -1,114 +1,30 @@
 name: Fetch Notion
 
-# tools/notion_dump.go を実行して Notion のデータを data/notion_export/ に書き出し、
-# 差分があれば PR を作成する。手動実行 (workflow_dispatch) のみ。
+# Notion のデータ (data/notion_export/ 以下) を取得し、差分があれば PR を作成する。
+# 手動実行 (workflow_dispatch) のみ。実処理は notion-dump.yml (reusable workflow)。
 #
-# 必要な Secret は Environment `notion` に登録する:
+# Environment `notion` に登録する Secret:
 #   NOTION_TOKEN            Notion Integration Token
 #   NOTION_PEOPLE_DB_ID     people.json の元になる Database ID
 #   NOTION_STREAMS_DB_ID    streams.json の元になる Database ID
-#
-# Secret を扱うコードを最小にするため job を分けている:
-#   dump : Secret を使うのは「Notion から取得」step だけ。権限は contents: read のみ。
-#   pr   : 書き込み権限 (GITHUB_TOKEN) は持つが Environment の Secret には触れない。
-#          dump が出力した成果物 (artifact) を受け取り、ブランチ作成・commit・push・PR 作成を行う。
 
 on:
   workflow_dispatch:
 
-permissions: {}
-
-env:
-  EXPORT_DIR: data/notion_export
+# reusable workflow に与えられる権限の上限。Secret を扱う job 側は contents: read に絞られる。
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
-  dump:
-    name: Dump from Notion
-    runs-on: ubuntu-latest
-    environment: notion
-    permissions:
-      contents: read
-    outputs:
-      changed: ${{ steps.diff.outputs.changed }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false # push 用トークンを .git に残さない
+  people:
+    uses: ./.github/workflows/notion-dump.yml
+    with:
+      database_id_secret: NOTION_PEOPLE_DB_ID
+      filename: data/notion_export/people.json
 
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.23"
-
-      # Secret を参照するのはこの step だけ
-      - name: Fetch from Notion
-        env:
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          PEOPLE_DB_ID: ${{ secrets.NOTION_PEOPLE_DB_ID }}
-          STREAMS_DB_ID: ${{ secrets.NOTION_STREAMS_DB_ID }}
-        run: |
-          go run tools/notion_dump.go -o "$EXPORT_DIR/people.json"  "$PEOPLE_DB_ID"
-          go run tools/notion_dump.go -o "$EXPORT_DIR/streams.json" "$STREAMS_DB_ID"
-
-      - name: Check for changes
-        id: diff
-        run: |
-          if [ -z "$(git status --porcelain -- "$EXPORT_DIR")" ]; then
-            echo "差分なし"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            git status --short -- "$EXPORT_DIR"
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Upload dumped files
-        if: steps.diff.outputs.changed == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: notion-export
-          path: ${{ env.EXPORT_DIR }}
-          if-no-files-found: error
-
-  pull-request:
-    name: Create pull request
-    needs: dump
-    if: needs.dump.outputs.changed == 'true'
-    runs-on: ubuntu-latest
-    # environment を指定しないので Notion の Secret は渡らない
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download dumped files
-        uses: actions/download-artifact@v4
-        with:
-          name: notion-export
-          path: ${{ env.EXPORT_DIR }}
-
-      - name: Create branch and commit
-        id: commit
-        run: |
-          branch="fetch-notion/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
-          git add -- "$EXPORT_DIR"
-          git commit -m "chore: update Notion export"
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
-
-      - name: Push
-        run: git push -u origin "${{ steps.commit.outputs.branch }}"
-
-      - name: Create pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ steps.commit.outputs.branch }}
-        run: |
-          gh pr create \
-            --base "${{ github.event.repository.default_branch }}" \
-            --head "$BRANCH" \
-            --title "Update Notion export" \
-            --body "Notion から取得したデータで \`$EXPORT_DIR\` を更新しました。
-
-          Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+  streams:
+    uses: ./.github/workflows/notion-dump.yml
+    with:
+      database_id_secret: NOTION_STREAMS_DB_ID
+      filename: data/notion_export/streams.json
