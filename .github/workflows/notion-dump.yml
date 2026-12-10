@@ -13,7 +13,9 @@ name: Notion Dump
 #   <database_id_secret> 取得対象 Database ID を入れた Secret (名前は inputs で指定。ID 自体をログに出さないため)
 #
 # 呼び出し側 (workflow_call) は permissions に contents: write / pull-requests: write を与えること。
-# Secret は呼び出し側から渡さず、この workflow の job が Environment から直接読む。
+# Secret の値は呼び出し側から渡さず、この workflow の job が Environment から直接読む。
+# ただし呼び出し側の job には `secrets: inherit` が必要
+# (無いと secrets コンテキストが空になり、Environment の Secret も読めない)。
 
 on:
   workflow_call:
@@ -80,6 +82,14 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           DATABASE_ID: ${{ secrets[inputs.database_id_secret] }}
         run: |
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "::error::NOTION_TOKEN が空です。Environment '${{ inputs.environment }}' の Secret と、呼び出し側の 'secrets: inherit' を確認してください"
+            exit 1
+          fi
+          if [ -z "$DATABASE_ID" ]; then
+            echo "::error::Secret '${{ inputs.database_id_secret }}' が空です。Environment '${{ inputs.environment }}' に登録されているか確認してください"
+            exit 1
+          fi
           format=json
           case "$FILENAME" in
             *.yaml|*.yml) format=yaml ;;

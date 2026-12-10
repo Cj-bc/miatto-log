@@ -7,6 +7,10 @@ name: Fetch Notion
 #   NOTION_TOKEN            Notion Integration Token
 #   NOTION_PEOPLE_DB_ID     people.json の元になる Database ID
 #   NOTION_STREAMS_DB_ID    streams.json の元になる Database ID
+#
+# 呼び出す job には `secrets: inherit` が必要。
+# reusable workflow 内の secrets コンテキストには、呼び出し側が渡した Secret しか入らない。
+# job に environment を指定していても、inherit しないと Environment の Secret も空になる。
 
 on:
   workflow_dispatch:
@@ -22,9 +26,11 @@ jobs:
     with:
       database_id_secret: NOTION_PEOPLE_DB_ID
       filename: data/notion_export/people.json
+    secrets: inherit
 
   streams:
     uses: ./.github/workflows/notion-dump.yml
     with:
       database_id_secret: NOTION_STREAMS_DB_ID
       filename: data/notion_export/streams.json
+    secrets: inherit
