@@ -64,13 +64,15 @@ jobs:
     env:
       FILENAME: ${{ inputs.filename }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false # push 用トークンを .git に残さない
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version: "1.23"
+          # go.mod / go.sum が無い (標準ライブラリのみの単一ファイル) ので module cache は使わない
+          cache: false
 
       - name: Compute safe name
         id: name
@@ -110,7 +112,7 @@ jobs:
 
       - name: Upload dumped file
         if: steps.diff.outputs.changed == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: notion-dump-${{ steps.name.outputs.safe_name }}
           path: ${{ inputs.filename }}
@@ -130,10 +132,10 @@ jobs:
       BRANCH: notion-dump/${{ needs.dump.outputs.safe_name }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download dumped file
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: notion-dump-${{ needs.dump.outputs.safe_name }}
           path: ${{ runner.temp }}/dumped
