@@ -31,7 +31,7 @@
 = 参加していたイベント
 
 #for (eName, body) in events-meta.real_events [
-  == #body.title
+  #heading(level: 2, body.title)#label("event-" + eName)
 
   #table(
     columns: 2,

@@ -1,0 +1,28 @@
+// 色の設定。timeline(palette: (...)) で部分的に上書きできる。
+#let default-palette = (
+  // 文字・枠線・レール・半券など、情報を担う色。単色刷りでも読めるよう濃い色にする
+  ink: rgb("#26244f"),
+  // ページの地の色。マーカーの抜きや三日月の欠けに使うので、ページ背景と揃える
+  paper: white,
+  // カードの地の色
+  card: white,
+  // 半券の上の文字色
+  on-ink: white,
+  // アクセント（飾り・タグ・帯の地色）
+  sakura: rgb("#ffb7cf"),
+  lavender: rgb("#c3b5ff"),
+  gold: rgb("#e8b931"),
+  // 黒猫の目・帽子のリボン
+  cat-eye: rgb("#e8b931"),
+  hat-band: rgb("#ffb7cf"),
+)
+
+// イベントの種類。色・アイコン・期間帯の模様の三つで区別する（単色刷り対策）。
+//   color   : palette のキー名、または色そのもの
+//   icon    : "star" | "sakura" | "paw" | "cat"
+//   pattern : "solid" | "stripe" | "dot"
+#let default-kinds = (
+  milestone: (label: "マイルストーン", color: "gold", icon: "star", pattern: "solid"),
+  real: (label: "リアル", color: "sakura", icon: "sakura", pattern: "stripe"),
+  online: (label: "オンライン", color: "lavender", icon: "paw", pattern: "dot"),
+)

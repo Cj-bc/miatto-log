@@ -1,0 +1,7 @@
+[package]
+name = "miatto-timeline"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Cj.BC_SD"]
+license = "MIT"
+description = "みあっとろぐ！用のイベントタイムライン（魔法×桜×黒猫）"
