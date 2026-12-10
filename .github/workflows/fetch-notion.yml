@@ -1,0 +1,30 @@
+name: Fetch Notion
+
+# Notion のデータ (data/notion_export/ 以下) を取得し、差分があれば PR を作成する。
+# 手動実行 (workflow_dispatch) のみ。実処理は notion-dump.yml (reusable workflow)。
+#
+# Environment `notion` に登録する Secret:
+#   NOTION_TOKEN            Notion Integration Token
+#   NOTION_PEOPLE_DB_ID     people.json の元になる Database ID
+#   NOTION_STREAMS_DB_ID    streams.json の元になる Database ID
+
+on:
+  workflow_dispatch:
+
+# reusable workflow に与えられる権限の上限。Secret を扱う job 側は contents: read に絞られる。
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  people:
+    uses: ./.github/workflows/notion-dump.yml
+    with:
+      database_id_secret: NOTION_PEOPLE_DB_ID
+      filename: data/notion_export/people.json
+
+  streams:
+    uses: ./.github/workflows/notion-dump.yml
+    with:
+      database_id_secret: NOTION_STREAMS_DB_ID
+      filename: data/notion_export/streams.json
