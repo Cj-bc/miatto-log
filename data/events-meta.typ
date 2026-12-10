@@ -66,6 +66,13 @@
 )
 
 #let milestones = (
+  firstTweet: (
+    title: "初めてのツイート",
+    date: datetime(year: 2019, month: 1, day: 1),
+    links: (
+      link("https://x.com/yozakura_mia/status/1079754096066940931"),
+    )
+  ),
   youtubeSub500: (
     title: "YouTube登録者500人達成",
     date: datetime(year: 2020, month: 4, day: 23),
