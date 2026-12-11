@@ -44,9 +44,13 @@
       place(polygon(fill: p.ink, (15pt, 7pt), (22pt, 0pt), (25pt, 7pt)))
     })
     place(top + if side == right { right } else { left }, dy: -13pt, ears)
-    place(top + if side == right { left } else { right }, dx: if side == right { -6pt } else { 6pt }, dy: -5pt,
+    place(top + if side == right { left } else { right }, dx: if side == right { -10pt } else { 10pt }, dy: -10pt,
       sparkle(4pt, fill: p.gold))
+    // 本文の字下げ（first-line-indent）が帯の中に効かないようにする
+    set par(first-line-indent: 0pt)
+    // tracking は最後の文字の後ろにも付くので、その分を詰めて左右の余白を揃える
     text(size: 17pt, weight: "bold", tracking: 2pt, fill: p.on-ink, body)
+    h(-2pt)
   })
   let trail = box(width: 1fr, height: 10pt, {
     place(horizon, line(length: 100%, stroke: (paint: p.ink, thickness: 0.8pt, dash: "loosely-dotted")))
