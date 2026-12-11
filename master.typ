@@ -1,4 +1,5 @@
 #import "data/fonts.typ"
+#import "data/people.typ"
 
 #let page-side() = if calc.odd(counter(page).at(here()).first()) { right } else { left }
 
@@ -51,6 +52,8 @@
   #it.body
   #align(right)[#if it.attribution != none [#it.attribution]]
 ]
+
+#show regex("\<people\..+?\>"): it => people.resolve(it.text)
 
 #align(center + horizon)[
 はじめに
