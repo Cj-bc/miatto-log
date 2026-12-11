@@ -76,6 +76,15 @@
       link("https://www.youtube.com/watch?v=2E89z2ye9K0")[【\#MIXカスタム】『なんでも大丈夫なのですが何か良い案ありますか？』夜桜みあ視点【APEX】],
     ),
   ),
+  animal_pink: (
+    name: "戦闘民族アニマルピンク",
+    members: ("狗灰レヲル", "九重ららか", 桃源キョウヤ"),
+    description: "「Vtuber対抗スプラトゥーン2-春の陣-」 に出場したチーム名。",
+    since: datetime(year: 2021, month: 2, day: 27),
+    links: (
+      link("https://www.youtube.com/watch?v=nNPHUdWrKd0")[【Splatoon2】Vtuber対抗スプラトゥーン2-春の陣-　🦁戦闘民族アニマルピンク🌷夜桜みあ視点【\#Vtuber】],
+    ),
+  ),
 )
 
 #let communities = (
