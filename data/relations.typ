@@ -67,6 +67,15 @@
       link("https://m.youtube.com/watch?v=JO5ZybxZK_o")["初出アーカイブ: 【Vtuber】まかろんちゃんとこらぼ！！陰キャ(ry ＃１４【\#あつまれどうぶつの森】"],
     ),
   ),
+  nandemo: (
+    name: "なんでも大丈夫なのですが何か良い案ありますか？",
+    members: ("はんてぃ", "light"),
+    description: "Apexカスタム「MIXカスタム」に参加した際のチーム名。",
+    since: datetime(year: 2021, mont: 7, day: 17),
+    links: (
+      link("https://www.youtube.com/watch?v=2E89z2ye9K0")[【\#MIXカスタム】『なんでも大丈夫なのですが何か良い案ありますか？』夜桜みあ視点【APEX】],
+    ),
+  ),
 )
 
 #let communities = (
