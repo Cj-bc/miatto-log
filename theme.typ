@@ -94,8 +94,9 @@
 // 引用：角丸カード ＋ 大きな引用符 ＋ 桜
 #let quote-card(it) = block(width: 100%, breakable: true, above: 1em, below: 1em,
   fill: tint(p.lavender, amount: 70%), stroke: (left: 2.5pt + p.ink, rest: 0.6pt + p.ink), radius: (right: 4pt),
-  inset: (top: 10pt, bottom: 8pt, left: 16pt, right: 12pt), {
-  place(top + left, dx: -12pt, dy: -9pt, text(size: 22pt, weight: "bold", fill: p.ink, "“"))
+  // 上の余白は引用符・桜の飾りと1行目が近づきすぎないよう広めにとる
+  inset: (top: 20pt, bottom: 9pt, left: 16pt, right: 12pt), {
+  place(top + left, dx: -11pt, dy: -18pt, text(size: 22pt, weight: "bold", fill: p.ink, "“"))
   place(top + right, dx: 8pt, dy: -14pt, sakura(6pt, fill: p.sakura, stroke: 0.6pt + p.ink))
   place(top + right, dx: -6pt, dy: -8pt, sparkle(3pt, fill: p.gold))
   set text(fill: p.ink.lighten(15%))
