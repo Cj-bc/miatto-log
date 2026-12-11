@@ -12,7 +12,7 @@
         f: nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      # `nix build` で result/master.pdf が生成される
+      # `nix build` で result/master.pdf（フルカラー）と result/master-mono.pdf（一色刷り）が生成される
       packages = forAllSystems (pkgs: {
         default = pkgs.stdenvNoCC.mkDerivation {
           pname = "miatto-log-pdf";
@@ -25,13 +25,16 @@
             runHook preBuild
             # Nix サンドボックス内では HOME が書き込めないためキャッシュ先を用意する
             export XDG_CACHE_HOME="$TMPDIR/cache"
+            # フルカラー版と一色刷り版（theme.typ の print 入力で切り替え）
             typst compile --font-path assets/fonts master.typ master.pdf
+            typst compile --font-path assets/fonts --input print=mono master.typ master-mono.pdf
             runHook postBuild
           '';
 
           installPhase = ''
             runHook preInstall
             install -Dm644 master.pdf "$out/master.pdf"
+            install -Dm644 master-mono.pdf "$out/master-mono.pdf"
             runHook postInstall
           '';
         };

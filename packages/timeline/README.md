@@ -50,6 +50,14 @@
 ))
 ```
 
+一色刷り用には `mono-palette` があります（全色を `ink` の濃淡で表します）。
+
+```typst
+#import "../packages/timeline/lib.typ": event, timeline, mono-palette
+#timeline(events, palette: mono-palette())                       // スミ一色
+#timeline(events, palette: mono-palette(ink: rgb("#26244f")))    // 特色一色
+```
+
 種類の追加・変更は `kinds` で行います。`color` は palette のキー名か色、
 `icon` は `"star" | "sakura" | "paw" | "cat"`、`pattern` は `"solid" | "stripe" | "dot"`。
 

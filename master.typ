@@ -1,7 +1,7 @@
 #import "data/fonts.typ"
 #import "data/people.typ"
 
-#let page-side() = if calc.odd(counter(page).at(here()).first()) { right } else { left }
+#import "theme.typ"
 
 #set page(
   // TODO paper: "a5",
@@ -10,58 +10,24 @@
   // TODO margin,
   columns: 1,
   numbering: "1",
-  footer: context { align(page-side())[#counter(page).at(here()).first()] }
 )
-
-#show heading.where(level: 1): it => {
-  if it.body == [目次] {
-    text()[#it.body]
-  } else {
-    context {
-      let (side, with-pad)  = if calc.odd(counter(page).at(here()).first()) {
-          (side: right, with-pad: (content) => [#content#h(10pt)])
-        } else {
-          (side: left, with-pad: (content) => [#h(10pt)#content])
-        }
-
-      let stroke = (:)
-      stroke.insert(if side == right {"right"} else {"left"}, (thickness: 10pt, paint: black, cap: "butt"))
-      block.with(stroke: stroke)(
-        width: 100%,
-        inset: 5pt,
-      )[
-        #align(side)[
-          #with-pad(it.body)
-        ]
-      ]
-    }
-  }
-}
-
 
 #set par(first-line-indent: (amount: 1.0em, all: true))
 #set quote(block: true)
 
 #set text(font: fonts.mobo.name, lang: "ja")
 
-#show quote: it => block(width: 100%
-                        , stroke: (left: (thickness: 0.2em, paint: black))
-                        , inset: (top: 0.5em, bottom: 0.5em, left: 1em))[
-  #set text(fill: luma(100))
-  #set par(first-line-indent: 0pt)
-  #it.body
-  #align(right)[#if it.attribution != none [#it.attribution]]
-]
+// 見出し・引用・表・ノンブルなどの装飾（フルカラー／一色刷りは theme.typ を参照）
+#show: theme.apply
 
 #show regex("\<people\..+?\>"): it => people.resolve(it.text)
 
-#align(center + horizon)[
-はじめに
+#align(center + horizon, theme.frame(title: [はじめに], width: 85%)[
+  #set par(first-line-indent: 0pt)
+  この度は「みあっとろぐ！」を手に取っていただきありがとうございます。本誌は、1黒猫（リスナー）による非公式の活動記録本です。情報の抜け・漏れがあったりする可能性があります。ご了承ください。
 
-この度は「みあっとろぐ！」を手に取っていただきありがとうございます。本誌は、1黒猫（リスナー）による非公式の活動記録本です。情報の抜け・漏れがあったりする可能性があります。ご了承ください。
-
-v1.x.xを超えるまでの間の版はプレリリース版となります。お気づきの点がございましたら、ご連絡ください（後述）。
-]
+  v1.x.xを超えるまでの間の版はプレリリース版となります。お気づきの点がございましたら、ご連絡ください（後述）。
+])
 
 #for page in (
   "pages/01-introduction.typ",
@@ -95,15 +61,16 @@ v1.x.xを超えるまでの間の版はプレリリース版となります。�
 // 奥付表示
 //--------------------
 #let display_colophon() = [
-  #place(top + left,dx: -20pt,dy: -30pt,rect(fill: white, width:130%))
+  #place(top + left,dx: -20pt,dy: -30pt,rect(fill: theme.p.paper, width:130%))
   #text(
     size: 12pt, // フォントサイズ
     lang: "jp", // 言語
-  )[みあっとろぐ! vol. 0.1]
-  #line(length: 38em, stroke: 1pt) // 罫線
+  )[#box(baseline: 2pt, theme.sitting-cat(22pt, fill: theme.p.ink, eye: theme.p.cat-eye, hat: theme.witch-hat(12pt, fill: theme.p.ink, band: theme.p.hat-band))) #h(4pt) みあっとろぐ! vol. 0.1 #box(baseline: -6pt, theme.crescent(4pt, fill: theme.p.gold, bg: theme.p.paper))]
+  #line(length: 38em, stroke: 1pt + theme.p.ink) // 罫線
   #table(
     columns: (6em, auto),
     stroke: none,
+    fill: none,
     table.cell(colspan: 2)[2026年12月27日 初版発行],
   [], [],
   [発行者], [いちくろ編纂室],
@@ -111,7 +78,7 @@ v1.x.xを超えるまでの間の版はプレリリース版となります。�
   [連絡先], [𝕏(旧Twitter): \@cj_bc_sd, email: cj.bc-sd\@outlook.jp],
   [印刷会社], [TODO],
   )
-  #line(length: 38em, stroke: 1pt) // 罫線
+  #line(length: 38em, stroke: 1pt + theme.p.ink) // 罫線
 ]
 
 #display_colophon();

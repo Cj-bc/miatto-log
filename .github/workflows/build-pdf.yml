@@ -22,10 +22,13 @@ jobs:
         run: |
           nix build -L
           cp result/master.pdf master.pdf
+          cp result/master-mono.pdf master-mono.pdf
 
       - name: Upload PDF
         uses: actions/upload-artifact@v7
         with:
           name: master-pdf
-          path: master.pdf
+          path: |
+            master.pdf
+            master-mono.pdf
           if-no-files-found: error
