@@ -52,7 +52,8 @@
 })
 
 // おすわり黒猫（後ろ姿気味のシルエット）  h: 高さ
-#let sitting-cat(h, fill: black, eye: white, hat: none) = box(width: h * 0.95, height: h, {
+//   tilt: 首のかしげ角度（正で右回り）。首の付け根を中心に頭だけ回す
+#let sitting-cat(h, fill: black, eye: white, hat: none, tilt: 0deg) = box(width: h * 0.95, height: h, {
   let u = h / 10
   // しっぽ
   place(curve(stroke: (paint: fill, thickness: u * 0.9, cap: "round"),
@@ -60,7 +61,7 @@
   // からだ
   place(dx: 0.8 * u, dy: 4.2 * u, ellipse(width: 5.6 * u, height: 5.6 * u, fill: fill))
   // あたま
-  place(dx: 0.6 * u, dy: 1.2 * u, cat-head(3 * u, fill: fill, eye: eye))
+  place(dx: 0.6 * u, dy: 1.2 * u, rotate(tilt, origin: center + bottom, cat-head(3 * u, fill: fill, eye: eye)))
   if hat != none { place(dx: 0.9 * u, dy: -2.6 * u, hat) }
 })
 

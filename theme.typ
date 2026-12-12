@@ -30,6 +30,27 @@
 // 外側（小口側）。奇数ページは右、偶数ページは左
 #let outer-side() = if calc.odd(here().page()) { right } else { left }
 
+// 章見出しの黒猫の首のかしげ角度。
+//   既定では見出しの文字列から疑似ランダムに cat-tilts の中から選ぶ（ビルドごとに変わらない）。
+//   特定の見出しだけ変えたいときは、その見出しの直前に #theme.cat-tilt(-10deg) と書く。
+#let cat-tilts = (-12deg, -6deg, 0deg, 6deg, 12deg)
+#let _cat-tilt-state = state("theme-cat-tilt", none)
+#let cat-tilt(angle) = _cat-tilt-state.update(angle)
+
+#let _plain-text(c) = {
+  if type(c) == str { c }
+  else if c.has("text") { _plain-text(c.text) }
+  else if c.has("children") { c.children.map(_plain-text).join() }
+  else if c.has("body") { _plain-text(c.body) }
+  else { "" }
+}
+// 文字列から決まる疑似乱数で tilts の中から1つ選ぶ
+#let _pick-tilt(body, tilts) = {
+  let h = 7
+  for cp in _plain-text(body).codepoints() { h = calc.rem(h * 31 + str.to-unicode(cp), 1000003) }
+  tilts.at(calc.rem(h, tilts.len()))
+}
+
 // 章扉の見出し：魔法陣 ＋ 猫耳つきの帯 ＋ 点線と桜
 #let chapter-heading(body) = context {
   let side = outer-side()
@@ -40,7 +61,10 @@
   let band = box(fill: p.ink, radius: 3pt, inset: (x: 12pt, y: 7pt), {
     // 帯の内側の端に、黒猫が座ってしっぽを垂らす。猫は帯の上に乗るだけなので、
     // 帯の中に余白は足さない（左右の余白は揃ったまま）。奇数ページは左右反転
-    let cat = sitting-cat(28pt, fill: p.ink, eye: p.cat-eye)
+    let tilt = _cat-tilt-state.get()
+    if tilt == none { tilt = _pick-tilt(body, cat-tilts) }
+    // 反転した猫では回転も逆向きになるので、見た目の向きを揃えるため符号を反転する
+    let cat = sitting-cat(28pt, fill: p.ink, eye: p.cat-eye, tilt: if side == right { -tilt } else { tilt })
     if side == right {
       place(top + left, dx: -2pt, dy: -27pt, scale(x: -100%, cat))
     } else {
@@ -167,7 +191,8 @@
   )
   set text(fill: p.ink)
 
-  show heading.where(level: 1): it => if it.body == [目次] { it } else { chapter-heading(it.body) }
+  // cat-tilt() の指定はその見出し1つだけに効かせ、使ったら戻す
+  show heading.where(level: 1): it => if it.body == [目次] { it } else { chapter-heading(it.body); _cat-tilt-state.update(none) }
   show heading.where(level: 2): it => section-heading(it.body)
   show heading.where(level: 3): it => subsection-heading(it.body)
   show heading: it => if it.level >= 4 { minor-heading(it.body) } else { it }
