@@ -20,7 +20,7 @@
 // 見出し・引用・表・ノンブルなどの装飾（フルカラー／一色刷りは theme.typ を参照）
 #show: theme.apply
 
-#show regex("\<people\..+?\>"): it => people.resolve(it.text)
+#show regex("\<"+people.TAG+".+?\>"): it => people.resolve(it.text)
 
 #align(center + horizon, theme.frame(title: [はじめに], width: 85%)[
   #set par(first-line-indent: 0pt)
