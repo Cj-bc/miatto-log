@@ -76,11 +76,25 @@
       link("https://x.com/yozakura_mia/status/1079754096066940931"),
     )
   ),
+  youtube720p: (
+    title: "配信解像度が720pに",
+    date: datetime(year: 2020, month: 4, day: 12),
+    links: (
+      link("https://www.youtube.com/watch?v=PDEM8xM4iOc")[【スーパーファミコン】夜桜姉妹で行き当たりばったりゲーム！【Vtuber】],
+    ),
+  )
   youtubeSub500: (
     title: "YouTube登録者500人達成",
     date: datetime(year: 2020, month: 4, day: 23),
     links: (
       link("https://youtu.be/o3yeKGuldPQ?t=2340")[登録者数達成のタイミングでの配信アーカイブ],
+    ),
+  ),
+  youtube1080p: (
+    title: "配信解像度が1080pに",
+    date: datetime(year: 2021, month: 8, day: 20),
+    links: (
+      link("https://www.youtube.com/watch?v=sU-Pqkw0tgg")[【Minecraft】勝手に夏休みをとっていましたざつだん(？)&マイクラ新要素！【\#Vtuber】],
     ),
   )
 )
