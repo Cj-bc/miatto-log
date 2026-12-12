@@ -7,7 +7,7 @@
 //       end: datetime(year: 2019, month: 10, day: 3), kind: "real", ref: <event-vtuberland2019>),
 //   ))
 
-#import "src/palette.typ": default-palette, default-kinds
+#import "src/palette.typ": default-palette, default-kinds, mono-palette
 #import "src/theme.typ" as theme
 
 #let _truncate(d) = datetime(year: d.year(), month: d.month(), day: d.day())

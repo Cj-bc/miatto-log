@@ -26,3 +26,19 @@
   real: (label: "リアル", color: "sakura", icon: "sakura", pattern: "stripe"),
   online: (label: "オンライン", color: "lavender", icon: "paw", pattern: "dot"),
 )
+
+// 一色刷り用のパレット。すべての色を ink 一色の濃淡（網点）で表す。
+//   ink: 刷り色。既定はスミ（グレースケール）。特色なら rgb("#26244f") などを渡す
+// 種類ごとの色は濃さを変えてあるが、区別の主役はアイコンと帯の模様。
+#let mono-palette(ink: luma(0)) = (
+  ink: ink,
+  paper: white,
+  card: white,
+  on-ink: white,
+  sakura: ink.lighten(78%),
+  lavender: ink.lighten(88%),
+  gold: ink.lighten(55%),
+  // 目は白抜き、帽子のリボンは薄い網
+  cat-eye: white,
+  hat-band: ink.lighten(70%),
+)

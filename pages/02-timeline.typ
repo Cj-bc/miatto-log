@@ -1,5 +1,6 @@
 #import "../data/events-meta.typ": milestones, online_events, real_events
 #import "../packages/timeline/lib.typ": event, timeline
+#import "../theme.typ": palette
 
 // events-meta の各データを timeline 用のイベントに変換する。
 // real_events は 04-events.typ の見出し（<event-キー名>）を参照する。
@@ -17,4 +18,4 @@
 
 = いままでのイベント
 
-#timeline(events)
+#timeline(events, palette: palette)
