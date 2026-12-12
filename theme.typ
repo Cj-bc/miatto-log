@@ -38,19 +38,20 @@
     place(dx: 10pt, dy: 10pt, sakura(7pt, fill: p.sakura, stroke: 0.6pt + p.ink))
   })
   let band = box(fill: p.ink, radius: 3pt, inset: (x: 12pt, y: 7pt), {
-    // 猫耳（帯の外側寄り）
-    let ears = box(width: 26pt, height: 7pt, {
-      place(polygon(fill: p.ink, (1pt, 7pt), (4pt, 0pt), (11pt, 7pt)))
-      place(polygon(fill: p.ink, (15pt, 7pt), (22pt, 0pt), (25pt, 7pt)))
-    })
-    place(top + if side == right { right } else { left }, dy: -13pt, ears)
-    place(top + if side == right { left } else { right }, dx: if side == right { -10pt } else { 10pt }, dy: -10pt,
+    // 帯の内側の端に、黒猫が座ってしっぽを垂らす。猫は帯の上に乗るだけなので、
+    // 帯の中に余白は足さない（左右の余白は揃ったまま）。奇数ページは左右反転
+    let cat = sitting-cat(28pt, fill: p.ink, eye: p.cat-eye)
+    if side == right {
+      place(top + left, dx: -2pt, dy: -27pt, scale(x: -100%, cat))
+    } else {
+      place(top + right, dx: 2pt, dy: -27pt, cat)
+    }
+    // 外側の角にきらめき
+    place(top + if side == right { right } else { left }, dx: if side == right { 6pt } else { -6pt }, dy: -8pt,
       sparkle(4pt, fill: p.gold))
     // 本文の字下げ（first-line-indent）が帯の中に効かないようにする
     set par(first-line-indent: 0pt)
-    // tracking は最後の文字の後ろにも付くので、その分を詰めて左右の余白を揃える
     text(size: 17pt, weight: "bold", tracking: 2pt, fill: p.on-ink, body)
-    h(-2pt)
   })
   let trail = box(width: 1fr, height: 10pt, {
     place(horizon, line(length: 100%, stroke: (paint: p.ink, thickness: 0.8pt, dash: "loosely-dotted")))
