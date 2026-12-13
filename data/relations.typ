@@ -71,14 +71,14 @@
     name: "なんでも大丈夫なのですが何か良い案ありますか？",
     members: ("はんてぃ", "light"),
     description: "Apexカスタム「MIXカスタム」に参加した際のチーム名。",
-    since: datetime(year: 2021, mont: 7, day: 17),
+    since: datetime(year: 2021, month: 7, day: 17),
     links: (
       link("https://www.youtube.com/watch?v=2E89z2ye9K0")[【\#MIXカスタム】『なんでも大丈夫なのですが何か良い案ありますか？』夜桜みあ視点【APEX】],
     ),
   ),
   animal_pink: (
     name: "戦闘民族アニマルピンク",
-    members: ("狗灰レヲル", "九重ららか", 桃源キョウヤ"),
+    members: ("狗灰レヲル", "九重ららか", "桃源キョウヤ"),
     description: "「Vtuber対抗スプラトゥーン2-春の陣-」 に出場したチーム名。",
     since: datetime(year: 2021, month: 2, day: 27),
     links: (

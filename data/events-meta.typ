@@ -82,7 +82,7 @@
     links: (
       link("https://www.youtube.com/watch?v=PDEM8xM4iOc")[【スーパーファミコン】夜桜姉妹で行き当たりばったりゲーム！【Vtuber】],
     ),
-  )
+  ),
   youtubeSub500: (
     title: "YouTube登録者500人達成",
     date: datetime(year: 2020, month: 4, day: 23),
