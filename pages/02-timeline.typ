@@ -11,9 +11,8 @@
     end: r.at("ended_at", default: none), kind: "real",
     desc: r.at("desc", default: if "location" in r [会場：#r.location]),
     ref: label("event-" + key))),
-  // online_events はまだ日付が入っていないので、date があるものだけ載せる
-  ..online_events.values().filter(o => "date" in o).map(o => event(o.date, o.title,
-    end: o.at("end", default: none), desc: o.at("desc", default: none), kind: "online")),
+  ..online_events.values().map(o => event(o.started_at, o.title,
+    end: o.at("ended_at", default: none), desc: o.at("desc", default: none), kind: "online")),
 )
 
 = いままでのイベント
