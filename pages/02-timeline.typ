@@ -6,13 +6,13 @@
 // real_events は 04-events.typ の見出し（<event-キー名>）を参照する。
 #let events = (
   ..milestones.values().map(m => event(m.date, m.title,
-    desc: m.at("desc", default: none), kind: "milestone")),
+    desc: m.at("short_desc", default: none), kind: "milestone")),
   ..real_events.pairs().map(((key, r)) => event(r.started_at, r.title,
     end: r.at("ended_at", default: none), kind: "real",
-    desc: r.at("desc", default: if "location" in r [会場：#r.location]),
+    desc: r.at("short_desc", default: if "location" in r [会場：#r.location]),
     ref: label("event-" + key))),
   ..online_events.values().map(o => event(o.started_at, o.title,
-    end: o.at("ended_at", default: none), desc: o.at("desc", default: none), kind: "online")),
+    end: o.at("ended_at", default: none), desc: o.at("short_desc", default: none), kind: "online")),
 )
 
 = いままでのイベント
