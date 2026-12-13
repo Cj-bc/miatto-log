@@ -1,6 +1,7 @@
 #let real_events = (
   vtuberland2019: (
     title: "VTuberLand 2019 IRIAM week",
+    short_desc: "よみうりランドとVTuberのコラボイベント。ホールイベントと、観覧車とプテラサイクルに参加をした。",
     started_at: datetime(year: 2019, month: 09, day: 23),
     ended_at: datetime(year: 2019, month: 10, day: 03),
     other_participants: (
@@ -29,6 +30,7 @@
   ),
   voff_christmas_sp: (
     title: "VOFFクリスマスSP",
+    short_desc: "コラボカフェイベント。みあのあ姉妹2人との時間を過ごせた。",
     started_at: datetime(year: 2019, month: 12, day: 21, hour: 18, minute: 0, second: 0),
     ended_at: datetime(year: 2019, month: 12, day: 21, hour: 19, minute: 0, second: 0),
     other_participants: (
@@ -49,6 +51,7 @@
 #let online_events = (
   omni7meguosechi: (
     title: "オムニ7 めぐおせち2020",
+    shrot_desc: "2019年に引き続き開催された、7＆i と東雲めぐのおせちコラボ",
     started_at: datetime(year: 2019, month: 11, day: 27),
     ended_at: datetime(year: 2020, month: 1, day: 1),
     links: (
@@ -62,6 +65,7 @@
   ),
   vvv2019: (
     title: "vvv 2019",
+    short_desc: "小学館「週刊ビッグコミックスピリッツ」主催の新人VTuber発掘イベント。",
     started_at: datetime(year: 2019, month: 10, day: 8),
     ended_at: datetime(year: 2019, month: 10, day: 15),
     links: (
@@ -71,6 +75,7 @@
   ),
   miamong_us: (
     title: "Miamong Us",
+    short_desc: "夜桜みあ主催のamong usコラボ",
     started_at: datetime(year: 2020, month: 11, day: 20),
     ended_at: datetime(year: 2020, month: 11, day: 20),
     links: (
