@@ -62,6 +62,8 @@
   ),
   vvv2019: (
     title: "vvv 2019",
+    started_at: datetime(year: 2019, month: 10, day: 8),
+    ended_at: datetime(year: 2019, month: 10, day: 15),
     links: (
       link("https://x.com/yozakura_mia/status/1182993452222439426")[告白応援ボイス],
       link("https://x.com/megu_shinonome/status/1176802884941312001")[公式サポーター 東雲めぐちゃんのイベント紹介ツイート],
@@ -69,6 +71,8 @@
   ),
   miamong_us: (
     title: "Miamong Us",
+    started_at: datetime(year: 2020, month: 11, day: 20),
+    ended_at: datetime(year: 2020, month: 11, day: 20),
     links: (
       link("https://www.youtube.com/watch?v=gP6AMX-HqbY")[配信URL],
     )
