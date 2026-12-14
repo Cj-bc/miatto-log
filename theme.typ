@@ -52,41 +52,56 @@
 }
 
 // 章扉の見出し：魔法陣 ＋ 猫耳つきの帯 ＋ 点線と桜
+//   飾りの大きさ・余白はすべて文字サイズ（chapter-size）から決める。
+//   文字サイズだけ変えても、帯・魔法陣・猫・飾りのつり合いが崩れないようにするため。
+#let chapter-size = 25pt
 #let chapter-heading(body) = context {
   let side = outer-side()
-  let mark = box(width: 34pt, height: 34pt, {
-    place(magic-circle(17pt, ink: p.ink, bg: p.paper))
-    place(dx: 10pt, dy: 10pt, sakura(7pt, fill: p.sakura, stroke: 0.6pt + p.ink))
+  let fs = chapter-size
+  let pad-y = fs * 0.3
+  // 帯の高さ（文字の高さ＋上下の余白）とそろえた魔法陣
+  let mark-size = fs + 2 * pad-y
+  // 帯は文字のベースラインで並ぶので、魔法陣も同じだけ下げて上下中央をそろえる
+  let mark = box(width: mark-size, height: mark-size, baseline: pad-y, {
+    place(magic-circle(mark-size / 2, ink: p.ink, bg: p.paper))
+    place(dx: mark-size * 0.3, dy: mark-size * 0.3, sakura(mark-size * 0.2, fill: p.sakura, stroke: 0.7pt + p.ink))
   })
-  let band = box(fill: p.ink, radius: 3pt, inset: (x: 12pt, y: 7pt), {
+  let band = box(fill: p.ink, radius: fs * 0.18, inset: (x: fs * 0.64, y: pad-y), {
     // 帯の内側の端に、黒猫が座ってしっぽを垂らす。猫は帯の上に乗るだけなので、
     // 帯の中に余白は足さない（左右の余白は揃ったまま）。奇数ページは左右反転
     let tilt = _cat-tilt-state.get()
     if tilt == none { tilt = _pick-tilt(body, cat-tilts) }
     // 反転した猫では回転も逆向きになるので、見た目の向きを揃えるため符号を反転する
-    let cat = sitting-cat(28pt, fill: p.ink, eye: p.cat-eye, tilt: if side == right { -tilt } else { tilt })
+    let cat-h = fs * 1.4
+    let cat = sitting-cat(cat-h, fill: p.ink, eye: p.cat-eye, tilt: if side == right { -tilt } else { tilt })
+    let cat-dy = -cat-h * 0.96
     if side == right {
-      place(top + left, dx: -2pt, dy: -27pt, scale(x: -100%, cat))
+      place(top + left, dx: -cat-h * 0.07, dy: cat-dy, scale(x: -100%, cat))
     } else {
-      place(top + right, dx: 2pt, dy: -27pt, cat)
+      place(top + right, dx: cat-h * 0.07, dy: cat-dy, cat)
     }
     // 外側の角にきらめき
-    place(top + if side == right { right } else { left }, dx: if side == right { 6pt } else { -6pt }, dy: -8pt,
-      sparkle(4pt, fill: p.gold))
+    place(top + if side == right { right } else { left }, dx: if side == right { fs * 0.3 } else { -fs * 0.3 }, dy: -fs * 0.4,
+      sparkle(fs * 0.22, fill: p.gold))
     // 本文の字下げ（first-line-indent）が帯の中に効かないようにする
     set par(first-line-indent: 0pt)
-    text(size: 25pt, weight: "bold", tracking: 2pt, fill: p.on-ink, body)
+    text(size: fs, weight: "bold", tracking: fs * 0.12, fill: p.on-ink, top-edge: "cap-height", bottom-edge: "baseline", body)
   })
   let trail = box(width: 1fr, height: 10pt, {
-    place(horizon, line(length: 100%, stroke: (paint: p.ink, thickness: 0.8pt, dash: "loosely-dotted")))
+    place(horizon, line(length: 100%, stroke: (paint: p.ink, thickness: 1pt, dash: "loosely-dotted")))
   })
+  let d = fs / 25pt // 飾りの倍率
   let deco = (
-    box(baseline: -6pt, crescent(4.5pt, fill: p.gold, bg: p.paper)),
-    box(baseline: 0pt, sparkle(3pt, fill: p.ink)),
-    box(baseline: -4pt, petal(3.5pt, fill: p.sakura, stroke: 0.5pt + p.ink, angle: 25deg)),
+    box(baseline: -9pt * d, crescent(6.5pt * d, fill: p.gold, bg: p.paper)),
+    h(1pt * d),
+    box(baseline: 0pt, sparkle(4.5pt * d, fill: p.ink)),
+    h(1pt * d),
+    box(baseline: -6pt * d, petal(5pt * d, fill: p.sakura, stroke: 0.6pt + p.ink, angle: 25deg)),
   )
-  let items = (mark, h(6pt), band, h(6pt), ..deco, h(4pt), trail)
-  block(width: 100%, above: 4pt, below: 18pt, sticky: true, inset: (top: 8pt),
+  let gap = h(fs * 0.3)
+  let items = (mark, gap, band, gap, ..deco, h(fs * 0.2), trail)
+  // 上は猫の頭が柱にぶつからない分、下は本文と章見出しの格の差が出る分だけ空ける
+  block(width: 100%, above: 4pt, below: fs * 0.72, sticky: true, inset: (top: fs * 0.36),
     align(horizon, if side == right { items.rev().join() } else { items.join() }))
 }
 
