@@ -51,12 +51,12 @@
 #let online_events = (
   omni7meguosechi: (
     title: "オムニ7 めぐおせち2020",
-    shrot_desc: "2019年に引き続き開催された、7＆i と東雲めぐのおせちコラボ",
+    short_desc: "2019年に引き続き開催された、7＆i と東雲めぐのおせちコラボ",
     started_at: datetime(year: 2019, month: 11, day: 27),
     ended_at: datetime(year: 2020, month: 1, day: 1),
     links: (
       link("https://panora.tokyo/archives/1886")[panoraのイベント告知記事],
-      link("https://www.7andi.com/company/news/release/190214.html")[7＆i のイベント告知ページ],
+      link("https://vr-sampo.com/megu-omni7-2/")[VRさんぽの特別配信告知記事],
       link("https://x.com/yozakura_mia/status/1199571856996491264")[告知ツイート（@yozakura_mia）],
       link("https://x.com/megu_shinonome/status/1207589596743094272")[めぐちゃんの紹介ツイート],
       link("https://x.com/yozakura_mia/status/1212195500226531328")[おせちの写真],
