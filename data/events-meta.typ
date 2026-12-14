@@ -92,6 +92,16 @@
       link("https://x.com/yozakura_mia/status/1079754096066940931"),
     )
   ),
+  iriamDebut: (
+    title: "IRIAMデビュー",
+    date: datetime(year: 2019, month: 6, day: 1),
+    links: (),
+  ),
+  iriamDebut: (
+    title: "よざくらちゃんねるっ解散 ＆ みあちゃんねるっ始動",
+    date: datetime(year: 2019, month: 6, day: 29),
+    links: (),
+  ),
   youtube720p: (
     title: "配信解像度が720pに",
     date: datetime(year: 2020, month: 4, day: 12),
