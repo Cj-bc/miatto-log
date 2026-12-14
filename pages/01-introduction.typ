@@ -34,15 +34,17 @@ YouTubeを中心に、IRIAMやTwitterのSpaceなどでも配信を行ってい�
 
 === グループ・ユニット
 
-#for unit in relations.units.values().sorted(by: (a, b) => a.since < b.since) [
-  ==== #unit.name
+#for unit in relations.units.values().sorted(by: (a, b) => a.since < b.since) {
+  block(breakable: false)[
+    ==== #unit.name
 
-  #table(
-    columns: 2,
-    [メンバー], unit.members.join(", "),
-    [開始時], unit.since.display(),
-  )
+    #table(
+      columns: 2,
+      [メンバー], unit.members.join(", "),
+      [開始時], unit.since.display(),
+    )
 
-  #unit.description
-]
+    #unit.description
+  ]
+}
 
