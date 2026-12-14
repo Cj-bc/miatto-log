@@ -75,7 +75,7 @@
       sparkle(4pt, fill: p.gold))
     // 本文の字下げ（first-line-indent）が帯の中に効かないようにする
     set par(first-line-indent: 0pt)
-    text(size: 17pt, weight: "bold", tracking: 2pt, fill: p.on-ink, body)
+    text(size: 25pt, weight: "bold", tracking: 2pt, fill: p.on-ink, body)
   })
   let trail = box(width: 1fr, height: 10pt, {
     place(horizon, line(length: 100%, stroke: (paint: p.ink, thickness: 0.8pt, dash: "loosely-dotted")))
