@@ -48,7 +48,7 @@
 
 不備・テキストの乱れ・事実との相違・抜け・漏れその他問題を発見した場合、以下のいずれかの方法でご連絡ください。
 
-- github issue: https://github.com/Cj-cb/miatto-log
+- github issue: https://github.com/Cj-bc/miatto-log
 - Twitter(現X): 
 - bluesky:
 - misskey
