@@ -97,7 +97,7 @@
     date: datetime(year: 2019, month: 6, day: 1),
     links: (),
   ),
-  iriamDebut: (
+  channelSeparation: (
     title: "よざくらちゃんねるっ解散 ＆ みあちゃんねるっ始動",
     date: datetime(year: 2019, month: 6, day: 29),
     links: (),
