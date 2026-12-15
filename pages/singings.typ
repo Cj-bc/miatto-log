@@ -1,4 +1,5 @@
 #import "../lib.typ": displayLink
+#import "../data/streams.typ": coverSongs
 
 = おうた
 
@@ -50,6 +51,11 @@ https://www.youtube.com/live/w_DPLjQYHbo?t=4697&si=5ufsx2UWCA9EpJjw
 
 == 歌ってみた動画系
 
+#for song in coverSongs [
+  === #song.名前
+
+  #displayLink(song.URL, song.名前)
+]
 
 
 == 歌枠 Pickup!
