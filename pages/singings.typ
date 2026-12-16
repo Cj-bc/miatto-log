@@ -54,7 +54,7 @@ https://www.youtube.com/live/w_DPLjQYHbo?t=4697&si=5ufsx2UWCA9EpJjw
 #for song in coverSongs [
   === #song.名前
 
-  #displayLink(song.URL, song.名前)
+  #displayLink(song.URL, song.名前, "")
 ]
 
 
