@@ -12,6 +12,7 @@
 #import "data/fonts.typ"
 #import "packages/timeline/lib.typ": default-palette, mono-palette, mia-palette
 #import "packages/timeline/src/motifs.typ": *
+#import "packages/qrcode/lib.typ": qrcode, qrcode-themed
 
 // フルカラーの配色。"mia"（みあちゃんカラー：髪・服・目の色）か "default"（濃紺）
 #let color-scheme = "mia"
@@ -205,6 +206,18 @@
   block(width: 100%, radius: 3pt, stroke: (paint: p.ink, thickness: 0.4pt, dash: "densely-dotted"),
     inset: (x: 12pt, top: if title != none { 16pt } else { 10pt }, bottom: 10pt), body)
 })
+
+// QR コード。style: "themed"（丸ドット＋桜。配色はテーマに合わせる）か "plain"（四角いモジュール）
+//   plain はフルカラーでは黒、一色刷りでは刷り色（ink）で描く。
+//   残りの引数（logo・quiet-zone・ecl など）は packages/qrcode の関数にそのまま渡す
+#let qr(data, size: 48pt, style: "themed", ..args) = {
+  assert(style in ("themed", "plain"), message: "theme: qr の style は themed か plain です: " + repr(style))
+  if style == "themed" {
+    qrcode-themed(data, size: size, palette: p, ..args)
+  } else {
+    qrcode(data, size: size, dark: if is-mono { p.ink } else { black }, light: p.paper, ..args)
+  }
+}
 
 // ---------- まとめて適用 ----------
 //   #show: theme.apply
