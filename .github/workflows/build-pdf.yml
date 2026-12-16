@@ -23,6 +23,7 @@ jobs:
           nix build -L
           cp result/master.pdf master.pdf
           cp result/master-mono.pdf master-mono.pdf
+          cp result/cover.pdf cover.pdf
 
       - name: Upload PDF
         uses: actions/upload-artifact@v7
@@ -31,4 +32,5 @@ jobs:
           path: |
             master.pdf
             master-mono.pdf
+            cover.pdf
           if-no-files-found: error

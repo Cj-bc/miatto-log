@@ -1,4 +1,5 @@
 #import "../data/relations.typ"
+#import "../theme.typ"
 
 = 夜桜みあ
 
@@ -18,7 +19,7 @@
   [身長], [147.3cm],
   [誕生日], [6月3日],
   [ファン名称], [黒猫さん（夜桜のあちゃんと共通）],
-  [ファンマーク], [🌸🐾 （夜桜のあちゃんと共通）],
+  [ファンマーク], [#box(baseline: 25%, height: 0.9em, theme.fanmark(0.65em, fill: theme.p.sakura, paw-fill: theme.p.ink)) （夜桜のあちゃんと共通）],
 )
 
 == 主な活動内容

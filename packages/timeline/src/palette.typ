@@ -42,3 +42,28 @@
   cat-eye: white,
   hat-band: ink.lighten(70%),
 )
+
+// みあちゃんカラー。本人の髪色・服の色・目の色から取った配色。
+//   （元は rofi のテーマ mia-chan-alike!.rasi。括弧内はそこでの名前）
+#let mia-colors = (
+  hair: rgb("#f9ddae"),        // 髪の色（hairgold）
+  hair-light: rgb("#e9cd9e"),  // 髪の色を少し落ち着かせた色（hair-light）
+  hair-shadow: rgb("#f0ad69"), // 髪の影の色。白地でも見える金色として使う
+  pink: rgb("#ffaee0"),        // メインカラーのピンク（mainColor）
+  brown: rgb("#3d3332"),       // 服の茶色（subColor）
+  sky: rgb("#9bb9db"),         // 水色（normal-fg）
+  magenta: rgb("#ee0dd0"),     // 濃いマゼンタ（pink-light）
+  eye: rgb("#c8132f"),         // 目の色。差し色として少しだけ使う
+)
+// 本文（白い紙）向けの割り当て
+#let mia-palette = (
+  ink: mia-colors.brown,
+  paper: white,
+  card: white,
+  on-ink: mia-colors.hair,
+  sakura: mia-colors.pink,
+  lavender: mia-colors.sky,
+  gold: mia-colors.hair-shadow,
+  cat-eye: mia-colors.hair,
+  hat-band: mia-colors.eye,
+)

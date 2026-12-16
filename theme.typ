@@ -9,8 +9,16 @@
 // 一色刷りでは全色が ink の濃淡になる。色だけに頼らず、形（アイコン・模様）でも
 // 区別できるようにしてあるので、どちらでも読める。
 
-#import "packages/timeline/lib.typ": default-palette, mono-palette
+#import "data/fonts.typ"
+#import "packages/timeline/lib.typ": default-palette, mono-palette, mia-palette
 #import "packages/timeline/src/motifs.typ": *
+
+// フルカラーの配色。"mia"（みあちゃんカラー：髪・服・目の色）か "default"（濃紺）
+#let color-scheme = "mia"
+#assert(color-scheme in ("default", "mia"), message: "theme: color-scheme は default か mia です: " + repr(color-scheme))
+
+// 本のタイトル（みあっとろぐ！）に使うフォント
+#let title-font = fonts.jkgothic.name
 
 #let mode = sys.inputs.at("print", default: "color")
 #assert(mode in ("color", "mono"), message: "theme: --input print は color か mono です: " + repr(mode))
@@ -19,7 +27,9 @@
 #let palette = if is-mono {
   let ink = sys.inputs.at("ink", default: none)
   mono-palette(ink: if ink == none { luma(0) } else { rgb(ink) })
-} else { default-palette }
+} else {
+  if color-scheme == "mia" { mia-palette } else { default-palette }
+}
 #let p = palette
 
 // 薄い地色。フルカラーでは淡い色、一色刷りでは薄い網になる
@@ -175,7 +185,7 @@
 #let running-head(title) = context {
   let n = here().page()
   if n <= 1 { return }
-  let head = text(size: 7pt, weight: "bold", tracking: 1.5pt, fill: p.ink, title)
+  let head = text(font: title-font, size: 7.5pt, tracking: 1.5pt, fill: p.ink, title)
   let moon = box(baseline: -1pt, crescent(3pt, fill: p.gold, bg: p.paper))
   let rule = box(width: 1fr, line(length: 100%, stroke: (paint: p.ink, thickness: 0.4pt, dash: "loosely-dotted")))
   if calc.odd(n) { [#rule #h(4pt) #moon #h(2pt) #head] } else { [#head #h(2pt) #moon #h(4pt) #rule] }

@@ -12,7 +12,7 @@
         f: nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      # `nix build` で result/master.pdf（フルカラー）と result/master-mono.pdf（一色刷り）が生成される
+      # `nix build` で result/master.pdf（フルカラー）、result/master-mono.pdf（一色刷り）、result/cover.pdf（表紙）が生成される
       packages = forAllSystems (pkgs: {
         default = pkgs.stdenvNoCC.mkDerivation {
           pname = "miatto-log-pdf";
@@ -28,6 +28,8 @@
             # フルカラー版と一色刷り版（theme.typ の print 入力で切り替え）
             typst compile --font-path assets/fonts master.typ master.pdf
             typst compile --font-path assets/fonts --input print=mono master.typ master-mono.pdf
+            # 表紙・背表紙・裏表紙（cover.typ）
+            typst compile --font-path assets/fonts cover.typ cover.pdf
             runHook postBuild
           '';
 
@@ -35,6 +37,7 @@
             runHook preInstall
             install -Dm644 master.pdf "$out/master.pdf"
             install -Dm644 master-mono.pdf "$out/master-mono.pdf"
+            install -Dm644 cover.pdf "$out/cover.pdf"
             runHook postInstall
           '';
         };
