@@ -65,7 +65,7 @@
   #text(
     size: 12pt, // フォントサイズ
     lang: "jp", // 言語
-  )[#box(baseline: 2pt, theme.sitting-cat(22pt, fill: theme.p.ink, eye: theme.p.cat-eye, hat: theme.witch-hat(12pt, fill: theme.p.ink, band: theme.p.hat-band))) #h(4pt) みあっとろぐ! vol. 0.1 #box(baseline: -6pt, theme.crescent(4pt, fill: theme.p.gold, bg: theme.p.paper))]
+  )[#box(baseline: 2pt, theme.sitting-cat(22pt, fill: theme.p.ink, eye: theme.p.cat-eye, hat: theme.witch-hat(12pt, fill: theme.p.ink, band: theme.p.hat-band))) #h(4pt) #text(font: theme.title-font)[みあっとろぐ！] vol. 0.1 #box(baseline: -6pt, theme.crescent(4pt, fill: theme.p.gold, bg: theme.p.paper))]
   #line(length: 38em, stroke: 1pt + theme.p.ink) // 罫線
   #table(
     columns: (6em, auto),
