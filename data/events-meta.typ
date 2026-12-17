@@ -92,6 +92,13 @@
       link("https://x.com/yozakura_mia/status/1079754096066940931"),
     )
   ),
+  firstVideo: (
+    title: "初めての動画投稿",
+    date: datetime(year: 2019, month: 3, day: 2),
+    links: (
+      link("https://youtu.be/YkcXAGBLQgY"),
+    )
+  ),
   iriamDebut: (
     title: "IRIAMデビュー",
     date: datetime(year: 2019, month: 6, day: 1),
@@ -100,7 +107,9 @@
   channelSeparation: (
     title: "よざくらちゃんねるっ解散 ＆ みあちゃんねるっ始動",
     date: datetime(year: 2019, month: 6, day: 29),
-    links: (),
+    links: (
+        link("https://youtu.be/u-rWg8JcMEs")[解散会見動画],
+    ),
   ),
   youtube720p: (
     title: "配信解像度が720pに",
