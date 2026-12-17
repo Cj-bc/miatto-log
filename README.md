@@ -37,3 +37,15 @@ typst compile --font-path assets/fonts cover.typ                                
 
 - 1つ目の引数は YouTube の動画 ID（URL でも可）です。配信は `data/notion_export/streams.json`（Notion の配信データベース）から引きます。配信が見つからない・配信日やタイトルがないときはコンパイルがエラーになるので、Notion 側に追加してください。
 - 見てほしい動画は `lib.typ` の `displayLink`（QR 付きのカード）を使います。`t:` を付けるとその時刻から再生されます。
+
+SNS の投稿を出典にするときは `post` を使います。目印は投稿日とアカウントで、巻末の「SNS の投稿」に載ります。
+
+```typ
+#import "../sources.typ": post
+
+#post("https://x.com/yozakura_mia/status/1226471739783168002", note: [告知ツイート])
+```
+
+- X と Bluesky は、URL から投稿日とアカウントを取ります。
+- それ以外の SNS では `date: "YYYY-MM-DD"`・`by:`（アカウント）・`platform:`（SNS の名前）が必要です。足りないとコンパイルがエラーになります。
+- `note:` は巻末に添える説明です（省略可）。
