@@ -9,7 +9,10 @@
     { self, nixpkgs }:
     let
       forAllSystems =
-        f: nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (system: f nixpkgs.legacyPackages.${system});
+        f:
+        nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (system: f nixpkgs.legacyPackages.${system});
+      # 使う Typst パッケージ（@preview/...）は nixpkgs から入れる（サンドボックスではダウンロードできないため）
+      typstWithPackages = pkgs: pkgs.typst.withPackages (ps: [ ps.tiaoma ]);
     in
     {
       # `nix build` で result/master.pdf（フルカラー）、result/master-mono.pdf（一色刷り）、result/cover.pdf（表紙）が生成される
@@ -19,7 +22,7 @@
           version = "0.1.0";
           src = self;
 
-          nativeBuildInputs = [ pkgs.typst ];
+          nativeBuildInputs = [ (typstWithPackages pkgs) ];
 
           buildPhase = ''
             runHook preBuild
@@ -46,7 +49,7 @@
       # `nix develop` で typst が使えるシェル
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = [ pkgs.typst ];
+          packages = [ (typstWithPackages pkgs) ];
         };
       });
 
