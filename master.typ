@@ -4,10 +4,15 @@
 #import "theme.typ"
 
 #set page(
-  // TODO paper: "a5",
+  paper: "jis-b5",
   flipped: false,
   binding: left,
-  // TODO margin,
+  margin: (
+    top: 20mm,
+    bottom: 25mm,
+    inside: 15mm,
+    outside: 25mm,
+  ),
   columns: 1,
   numbering: "1",
 )

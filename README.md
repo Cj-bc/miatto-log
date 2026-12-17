@@ -20,6 +20,9 @@ typst compile --font-path assets/fonts cover.typ                                
 配色・モチーフは `packages/timeline` と共通です。
 フルカラーの配色は `theme.typ` の `color-scheme` で選びます（`"mia"`：みあちゃんカラー／`"default"`：濃紺）。
 
+リンクカード（`lib.typ` の `displayLink`）の QR コードは `packages/qrcode` で作ります。
+見た目は `qr-style`（`"themed"`：テーマに合わせた見た目／`"plain"`：ふつうの見た目／`none`：なし）、大きさは `qr-size` で変えます。
+
 表紙は `cover.typ` です。背幅・魔法陣の画像・外枠の太さ・裏表紙の文言などは、ファイル冒頭の「設定」「文言」の変数で変えます。
 
 ## 出典の書き方

@@ -1,0 +1,7 @@
+[package]
+name = "miatto-qrcode"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Cj.BC_SD"]
+license = "MIT"
+description = "みあっとろぐ！用の QR コード（ノーマル／魔法×桜×黒猫テーマ）"
