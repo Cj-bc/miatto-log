@@ -1,5 +1,3 @@
-#import "extra-streams.typ": extra-streams
-
 #let raw = json("./notion_export/streams.json")
 
 #let coverSongs = raw.filter(e => e.at("動画タイプ") == "動画" and e.at("配信カテゴリ").contains("歌ってみた"))
@@ -25,7 +23,7 @@
 // 鍵 → (key, url, title, date) の辞書
 #let streams-by-key = {
   let result = (:)
-  for e in (..raw, ..extra-streams) {
+  for e in raw {
     let url = e.at("URL", default: none)
     if url == none or url == "" { continue }
     let key = stream-key(url)

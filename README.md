@@ -35,5 +35,5 @@ typst compile --font-path assets/fonts cover.typ                                
 #quote(attribution: [夜桜みあ ― #src("w_DPLjQYHbo", t: "1:18:17")])[...]
 ```
 
-- 1つ目の引数は YouTube の動画 ID（URL でも可）です。配信は `data/notion_export/streams.json` から引きます。Notion にない配信は `data/extra-streams.typ` に書き足します。
+- 1つ目の引数は YouTube の動画 ID（URL でも可）です。配信は `data/notion_export/streams.json`（Notion の配信データベース）から引きます。配信が見つからない・配信日やタイトルがないときはコンパイルがエラーになるので、Notion 側に追加してください。
 - 見てほしい動画は `lib.typ` の `displayLink`（QR 付きのカード）を使います。`t:` を付けるとその時刻から再生されます。

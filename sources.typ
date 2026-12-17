@@ -2,7 +2,8 @@
 //
 // 本文では配信日を目印にする:
 //   #quote(attribution: [夜桜みあ ― #src("w_DPLjQYHbo", t: "1:18:17")])[...]
-// 1つ目の引数は YouTube の動画 ID（または URL）。data/streams.typ の配信から引く。
+// 1つ目の引数は YouTube の動画 ID（または URL）。data/streams.typ の配信（Notion から書き出したもの）から引く。
+// 配信が見つからない・配信日がないときはエラーになる。
 // 本文で使った配信だけが、巻末の #source-list() に日付順で載る（配信ごとに QR 1つ）。
 #import "theme.typ": p, sparkle, qr
 #import "data/streams.typ": stream-key, streams-by-key, youtube-id
@@ -41,7 +42,7 @@
   rect(width: 100%, height: 100%, radius: h * 0.25, fill: p.ink, inset: 0pt,
     align(center + horizon, polygon(fill: p.paper, (0pt, 0pt), (h * 0.42, h * 0.25), (0pt, h * 0.5)))))
 
-#let _date-text(d) = if d == none { "????.??.??" } else { d.display("[year].[month].[day]") }
+#let _date-text(d) = d.display("[year].[month].[day]")
 
 #let _src-label(key) = label("src-stream-" + key)
 
@@ -51,16 +52,21 @@
   keys.map(k => streams-by-key.at(k))
 }
 #let _suffix(stream, cited) = {
-  if stream.date == none { return "" }
   let same = cited.filter(s => s.date == stream.date).sorted(key: s => s.title)
   if same.len() < 2 { "" } else { "abcdefghijklmnopqrstuvwxyz".at(same.position(s => s.key == stream.key)) }
 }
 
+// 出典にする配信を引く。見つからない・配信日やタイトルがないときはコンパイルを止める
 #let _lookup(id-or-url) = {
   let key = stream-key(id-or-url)
   assert(key in streams-by-key,
-    message: "src: 配信が見つかりません: " + id-or-url + "（data/notion_export/streams.json か data/extra-streams.typ に追加してください）")
-  streams-by-key.at(key)
+    message: "src: 配信が見つかりません: " + id-or-url + "（Notion の配信データベースに追加してください）")
+  let stream = streams-by-key.at(key)
+  assert(stream.date != none,
+    message: "src: 配信日がありません: " + stream.key + " " + stream.title + "（Notion で配信日を設定してください）")
+  assert(stream.title != none and stream.title != "",
+    message: "src: タイトルがありません: " + stream.key + "（Notion で名前を設定してください）")
+  stream
 }
 
 // 出典の目印。▶ 2021.03.01 1:18:17〜
@@ -86,7 +92,7 @@
 #let source-list() = context {
   let refs = query(<miatto-src>)
   let cited = _cited-streams().sorted(key: s => (
-    if s.date == none { "9999" } else { s.date.display() }, s.title))
+    s.date.display(), s.title))
 
   for stream in cited {
     let uses = refs.filter(m => m.value.key == stream.key)
@@ -105,7 +111,6 @@
         {
           set par(first-line-indent: 0pt, leading: 0.5em)
           text(size: 11pt, weight: "bold")[#play-icon(0.75em) #h(0.2em) #_date-text(stream.date)#_suffix(stream, cited)]
-          if stream.date == none { text(size: 7pt, fill: p.ink.lighten(30%))[（配信日未確認）] }
           linebreak()
           link(stream-url(stream.url), text(size: 8.5pt, stream.title))
           linebreak()
