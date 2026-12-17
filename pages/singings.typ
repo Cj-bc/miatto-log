@@ -45,7 +45,7 @@
 1番だけはここで聴けます#footnote[これを執筆していて、2番以降はどこの枠にも無さそうなことに気がついてびっくりしています。まじで…いい曲なんだ…ほんとに……]↓
 
 
-https://www.youtube.com/live/w_DPLjQYHbo?t=4697&si=5ufsx2UWCA9EpJjw
+#displayLink("https://www.youtube.com/live/w_DPLjQYHbo", "Bloomin magic（1番）", "", t: "1:18:17")
 
 あとはオタクの心のなかに
 

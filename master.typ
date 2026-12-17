@@ -40,7 +40,8 @@
   "pages/02-timeline.typ",
   "pages/03-clothes.typ",
   "pages/04-events.typ",
-  "pages/singings.typ"
+  "pages/singings.typ",
+  "pages/sources.typ",
   ) [
 
   #pagebreak()
