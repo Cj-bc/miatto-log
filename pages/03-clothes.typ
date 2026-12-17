@@ -14,7 +14,7 @@
 
 正確には『衣装』の一部ではないが、この衣装の時はツインテにしている。
 
-YouTubeがみあのあそれぞれに分離した後最初の配信（2019/07/06）にて、お仕立て直しがされている。
+YouTubeがみあのあそれぞれに分離した後最初の配信（#src("8LEtuemIlTA")）にて、お仕立て直しがされている。
 
 
 == 第二衣装
@@ -42,16 +42,18 @@ YouTubeがみあのあそれぞれに分離した後最初の配信（2019/07/06
 何がとは言わないが、"大きい"のがよく分かる。…度々本人が主張してるんだもん！ﾜﾀｼﾜﾙｸﾅｲﾖ…
 
 ちなみにPixiv factoryさんでアクリルキーホルダーになっているので今でも買えます！よ！どうですか！！！
+
 https://yozakura-mia.booth.pm/items/2329190
 
 === ウェディングドレス
 
-2022年のお誕生日の際に着用。BORUMETE先生によるものと、上村ひいろ先生によるものとがある。
+2022年のお誕生日の際に着用#src("WuDRN1ZWP0s", t: "2:58:12")。BORUMETE先生によるものと、上村ひいろ先生によるものとがある。
 
 ジューンブライドアイテムは
-https://yozakura-mia.booth.pm/items/5792571
-https://yozakura-mia.booth.pm/items/5792527
-https://yozakura-mia.booth.pm/items/5792591
+
+- https://yozakura-mia.booth.pm/items/5792571
+- https://yozakura-mia.booth.pm/items/5792527
+- https://yozakura-mia.booth.pm/items/5792591
 
 === magical candy life
 https://yozakura-mia.booth.pm/items/1902166
