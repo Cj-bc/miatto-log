@@ -4,8 +4,7 @@
 //   #quote(attribution: [夜桜みあ ― #src("w_DPLjQYHbo", t: "1:18:17")])[...]
 // 1つ目の引数は YouTube の動画 ID（または URL）。data/streams.typ の配信から引く。
 // 本文で使った配信だけが、巻末の #source-list() に日付順で載る（配信ごとに QR 1つ）。
-#import "@preview/tiaoma:0.3.0"
-#import "theme.typ": p, sparkle
+#import "theme.typ": p, sparkle, qr
 #import "data/streams.typ": stream-key, streams-by-key, youtube-id
 
 // ---------- URL ----------
@@ -34,9 +33,6 @@
     _strip-si(url)
   }
 }
-
-// QR コード（一色刷りでも読めるよう、ink の色で刷る）
-#let qr(url, size) = tiaoma.qrcode(url, width: size, options: (fg-color: p.ink, bg-color: p.paper))
 
 // ---------- 本文の目印 ----------
 
@@ -105,7 +101,7 @@
     [#block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, inset: (bottom: 6pt),
       stroke: (bottom: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted")),
       grid(columns: (44pt, 1fr), column-gutter: 10pt, align: top,
-        qr(stream-url(stream.url), 44pt),
+        qr(stream-url(stream.url), size: 44pt, quiet-zone: 1),
         {
           set par(first-line-indent: 0pt, leading: 0.5em)
           text(size: 11pt, weight: "bold")[#play-icon(0.75em) #h(0.2em) #_date-text(stream.date)#_suffix(stream, cited)]
