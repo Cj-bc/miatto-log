@@ -21,3 +21,16 @@ typst compile --font-path assets/fonts cover.typ                                
 フルカラーの配色は `theme.typ` の `color-scheme` で選びます（`"mia"`：みあちゃんカラー／`"default"`：濃紺）。
 
 表紙は `cover.typ` です。背幅・魔法陣の画像・外枠の太さ・裏表紙の文言などは、ファイル冒頭の「設定」「文言」の変数で変えます。
+
+## 出典の書き方
+
+本文で配信を出典にするときは `sources.typ` の `src` を使います。目印は配信日（と時刻）で、巻末の「出典」に、本文で使った配信が日付順に QR コード付きで載ります。
+
+```typ
+#import "../sources.typ": src
+
+#quote(attribution: [夜桜みあ ― #src("w_DPLjQYHbo", t: "1:18:17")])[...]
+```
+
+- 1つ目の引数は YouTube の動画 ID（URL でも可）です。配信は `data/notion_export/streams.json` から引きます。Notion にない配信は `data/extra-streams.typ` に書き足します。
+- 見てほしい動画は `lib.typ` の `displayLink`（QR 付きのカード）を使います。`t:` を付けるとその時刻から再生されます。
