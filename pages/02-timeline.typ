@@ -14,7 +14,7 @@
     ref: label("event-" + key))),
   ..online_events.values().map(o => event(o.started_at, o.title,
     end: o.at("ended_at", default: none), desc: o.at("short_desc", default: none), kind: "online")),
-  ..memorials.map(o => event(o.at("配信日"), o.at("名前"),
+  ..memorials.map(o => event(o.date, o.at("名前"),
     end: none, desc:  "", kind: "milestone")),
 )
 
