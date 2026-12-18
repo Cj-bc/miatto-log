@@ -1,5 +1,6 @@
 #import "../data/relations.typ"
 #import "../theme.typ"
+#import "../sources.typ": src
 
 = 夜桜みあ
 
