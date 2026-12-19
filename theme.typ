@@ -259,6 +259,9 @@
   show table: it => block(above: 0.8em, below: 0.8em, stroke: if it.stroke == none { none } else { (bottom: 1pt + p.ink) }, it)
 
   set footnote.entry(separator: footnote-separator)
+  // MOBO の上付き数字（OpenType の sups）は 0・5〜9 のグリフが空で、脚注番号が表示されない。
+  // フォントの上付きグリフを使わず、通常の数字を縮小・持ち上げて描く
+  set super(typographic: false)
   show link: it => if type(it.dest) == str {
     underline(stroke: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted"), offset: 2pt, it)
   } else { it }
