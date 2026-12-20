@@ -4,6 +4,5 @@
 
 本文中で出てきた配信などの参照をまとめています。QRコードから各リンクに飛べます。
 
-== 配信
-
-#source-list()
+#source-list(kind: "stream", heading: [配信])
+#source-list(kind: "post", heading: [SNS の投稿])
