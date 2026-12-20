@@ -85,6 +85,15 @@
       link("https://www.youtube.com/watch?v=nNPHUdWrKd0")[【Splatoon2】Vtuber対抗スプラトゥーン2-春の陣-　🦁戦闘民族アニマルピンク🌷夜桜みあ視点【\#Vtuber】],
     ),
   ),
+  miaimo: (
+    name: "み♡も",
+    members: ("フラット寿明",),
+    description: "",
+    since: datetime(year: 2022, month: 5, day: 12),
+    links: (
+      link("https://www.youtube.com/watch?v=iP0eZqrorZc")[【雑談】初こらぼ&ましゅまろぱくぱく！\#み♡も やります！【Vtuber】],
+    ),
+  ),
 )
 
 #let communities = (
