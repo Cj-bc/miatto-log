@@ -37,3 +37,4 @@ typst compile --font-path assets/fonts cover.typ                                
 
 - 1つ目の引数は YouTube の動画 ID（URL でも可）です。配信は `data/notion_export/streams.json`（Notion の配信データベース）から引きます。配信が見つからない・配信日やタイトルがないときはコンパイルがエラーになるので、Notion 側に追加してください。
 - 見てほしい動画は `lib.typ` の `displayLink`（QR 付きのカード）を使います。`t:` を付けるとその時刻から再生されます。
+- 本文中の `link("https://...")[...]`（URL をそのまま書いたものや `displayLink` も含む）は、巻末の「出典」の「参考リンク」に、最初に出てきた順で QR コード付きで載ります。リンクの文字が題になります。「配信」に載る配信へのリンクは載りません。

@@ -119,3 +119,60 @@
       ))#_src-label(stream.key)]
   }
 }
+
+// ---------- 巻末の参考リンク一覧 ----------
+// 本文中の link（URL へのもの）は theme.typ の show link で <miatto-link> として記録される。
+// そのうち、この一覧より前に出てきたものを、最初に出てきた順に載せる（リンクごとに QR 1つ）。
+// 上の「配信」に載る配信へのリンクは載せない。
+
+// リンクの本文を文字列にする。文字だけでできていなければ none（リンクカード全体を包む link など）
+#let _plain-text(it) = {
+  if type(it) == str { return it }
+  let f = it.func()
+  if it.has("text") { it.text }  // text・raw・記号（-- など）
+  else if f == [ ].func() or f == linebreak { " " }
+  else if f == smartquote { if it.double { "\"" } else { "'" } }
+  else if f in (strong, emph, underline, highlight, smallcaps, box, link) { _plain-text(it.body) }
+  else if it.has("child") { _plain-text(it.child) }  // text(size: ..)[..] などの書式付き
+  else if it.has("children") {
+    let parts = it.children.map(_plain-text)
+    if parts.contains(none) { none } else { parts.join() }
+  }
+  else { none }
+}
+
+// リンクの本文から一覧に出す題を選ぶ。URL をそのまま書いたものしかなければ none
+#let _link-title(bodies) = {
+  let titles = bodies.map(_plain-text).filter(t => t != none).map(t => t.trim()).filter(t => (
+    t != "" and not t.starts-with(regex("https?://"))))
+  titles.at(0, default: none)
+}
+
+#let link-list() = context {
+  let cited-keys = _cited-streams().map(s => s.key)
+  let refs = query(selector(<miatto-link>).before(here()))
+    .filter(m => stream-key(m.value.url) not in cited-keys)
+  // 同じ先へのリンクをまとめる（追跡用パラメータや youtube.com / youtu.be の違いは無視する）
+  let urls = refs.map(m => stream-url(m.value.url)).dedup()
+
+  for url in urls {
+    let uses = refs.filter(m => stream-url(m.value.url) == url)
+    let title = _link-title(uses.map(m => m.value.body))
+    let pages = uses.map(m => (page: counter(page).at(m.location()).first(), loc: m.location()))
+      .dedup(key: u => u.page)
+    let page-refs = pages.map(u => link(u.loc, "p." + str(u.page))).join("、")
+
+    block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, inset: (bottom: 6pt),
+      stroke: (bottom: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted")),
+      grid(columns: (44pt, 1fr), column-gutter: 10pt, align: top,
+        qr(url, size: 44pt, quiet-zone: 1),
+        {
+          set par(first-line-indent: 0pt, leading: 0.5em, justify: false)
+          if title != none { text(size: 9pt, weight: "bold", title); linebreak() }
+          text(size: 7.5pt, link(url, url))
+          linebreak()
+          text(size: 7.5pt)[#box(baseline: -1pt, sparkle(2.5pt, fill: p.ink)) #page-refs]
+        },
+      ))
+  }
+}
