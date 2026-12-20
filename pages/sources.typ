@@ -1,4 +1,4 @@
-#import "../sources.typ": source-list, play-icon
+#import "../sources.typ": source-list, link-list, play-icon
 
 = 出典
 
@@ -7,3 +7,7 @@
 == 配信
 
 #source-list()
+
+== 参考リンク
+
+#link-list()
