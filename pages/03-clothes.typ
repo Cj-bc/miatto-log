@@ -29,7 +29,7 @@ YouTubeがみあのあそれぞれに分離した後最初の配信（#src("8LEt
 髪を下ろし目のキラキラも増え、お姉さんみが増した。
 
 #quote(attribution: [1周年記念配信 #src("l9nmg9zMDBA")])[
-  夜桜のあ「とてもお姉さんっぽくなってしまった」
+  夜桜のあ「とてもお姉さんっぽくなってしまった」\
   夜桜みあ「なって"しまった"ってなに？！元からお姉さんなんだけどね！！」
 ]
 
@@ -39,11 +39,11 @@ YouTubeがみあのあそれぞれに分離した後最初の配信（#src("8LEt
 === 水着
 
 珍しくとてもせくしーぷりてぃーなお写真。ポニテに結っている。
-何がとは言わないが、"大きい"のがよく分かる。…度々本人が主張してるんだもん！ﾜﾀｼﾜﾙｸﾅｲﾖ…
+何がとは言わないが、"大きい"のがよく分かる。#footnote[…度々本人が主張してるんだもん！ﾜﾀｼﾜﾙｸﾅｲﾖ…]
 
 ちなみにPixiv factoryさんでアクリルキーホルダーになっているので今でも買えます！よ！どうですか！！！
 
-https://yozakura-mia.booth.pm/items/2329190
+#displayLink("https://yozakura-mia.booth.pm/items/2329190", "水着みあに水鉄砲でばきゅん！夏のあくりるきーほるだー", "@セリーシア王国みあ雑貨店")
 
 === ウェディングドレス
 
@@ -51,11 +51,15 @@ https://yozakura-mia.booth.pm/items/2329190
 
 ジューンブライドアイテムは
 
-- https://yozakura-mia.booth.pm/items/5792571
-- https://yozakura-mia.booth.pm/items/5792527
-- https://yozakura-mia.booth.pm/items/5792591
+#displayLink("https://yozakura-mia.booth.pm/items/5792571", "6月3日ついに結婚式だね…アクリルフィギュア", "@セリーシア王国みあ雑貨店")
+#displayLink("https://yozakura-mia.booth.pm/items/5792527", "みあとジューンブライドしよっ？アクリルキーホルダー", "@セリーシア王国みあ雑貨店")
+#displayLink("https://yozakura-mia.booth.pm/items/5792591", "夜桜みあとジューンブライドの夢", "@セリーシア王国みあ雑貨店")
 
-=== magical candy life
-https://yozakura-mia.booth.pm/items/1902166
+=== magical candy lifeアイドル衣装
+
+オリジナル曲Magical candy lifeのMVにて、アイドルのようなドレス衣装を着用していた。
+このデザインのアクリルバッジも実は、買えます↓
+
+#displayLink("https://yozakura-mia.booth.pm/items/1902166", "【オリ曲MV記念】ふわふわアクリルバッジ with 夜桜みあ", "@セリーシア王国みあ雑貨店")
 
 === 5周年記念時のお写真
