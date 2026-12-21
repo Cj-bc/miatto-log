@@ -1,5 +1,5 @@
 #import "theme.typ": p, sakura, sparkle, paw, qr
-#import "sources.typ": src, stream-url, to-seconds
+#import "sources.typ": src, stream-url, to-seconds, no-link-marks
 #import "data/streams.typ": stream-key, streams-by-key
 
 // 動画などへのリンクカード（左に QR コード、右にタイトル）
@@ -11,7 +11,8 @@
   let t = if t == none { none } else { to-seconds(t) }
   let known = stream-key(url) in streams-by-key
   let target = stream-url(url, t: t)
-  link(url)[
+  // カードには QR があるので、巻末の参考リンク一覧には載せない（番号も振らない）
+  no-link-marks(link(url)[
     #block(width: 100%, breakable: false, above: 0.8em, below: 0.8em,
       stroke: 1pt + p.ink, radius: 4pt, fill: p.card, inset: 6pt, {
       place(top + right, dx: 4pt, dy: -12pt, sakura(6pt, fill: p.sakura, stroke: 0.6pt + p.ink))
@@ -30,5 +31,5 @@
           qr(target, size: qr-size, style: qr-style, quiet-zone: 1), label)
       }
     })
-  ]
+  ])
 }
