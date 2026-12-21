@@ -121,9 +121,10 @@
 }
 
 // ---------- 巻末の参考リンク一覧 ----------
-// 本文中の link（URL へのもの）は theme.typ の show link で <miatto-link> として記録される。
-// そのうち、この一覧より前に出てきたものを、最初に出てきた順に載せる（リンクごとに QR 1つ）。
-// 上の「配信」に載る配信へのリンクは載せない。
+// 本文中の link（URL へのもの）は link-marks（master.typ で #show: link-marks）で <miatto-link> として記録し、
+// 巻末の link-list に、最初に出てきた順の通し番号を付けて載せる（リンクごとに QR 1つ）。
+// 本文のリンクの後ろには同じ番号の目印を付け、一覧のその項目に飛べるようにする。
+// 「配信」に載る配信へのリンクと、一覧より後ろのリンクは載せない（番号も付けない）。
 
 // リンクの本文を文字列にする。文字だけでできていなければ none（リンクカード全体を包む link など）
 #let _plain-text(it) = {
@@ -148,27 +149,60 @@
   titles.at(0, default: none)
 }
 
-#let link-list() = context {
+// 一覧に載せるリンクの記録（一覧より前、配信以外）と、まとめた先の URL（通し番号の順）
+#let _link-entries() = {
   let cited-keys = _cited-streams().map(s => s.key)
-  let refs = query(selector(<miatto-link>).before(here()))
-    .filter(m => stream-key(m.value.url) not in cited-keys)
+  let lists = query(<miatto-link-list>)
+  let sel = if lists.len() > 0 { selector(<miatto-link>).before(lists.first().location()) } else { <miatto-link> }
+  let refs = query(sel).filter(m => stream-key(m.value.url) not in cited-keys)
   // 同じ先へのリンクをまとめる（追跡用パラメータや youtube.com / youtu.be の違いは無視する）
-  let urls = refs.map(m => stream-url(m.value.url)).dedup()
+  (refs: refs, urls: refs.map(m => stream-url(m.value.url)).dedup())
+}
 
-  for url in urls {
+#let _link-label(n) = label("miatto-link-" + str(n))
+
+// 通し番号の目印（本文と一覧で同じ見た目）
+#let link-number(n) = box(baseline: 0.1em, rect(fill: p.ink, radius: 0.25em, inset: (x: 0.25em, y: 0.12em),
+  text(size: 0.7em, weight: "bold", fill: p.paper, str(n))))
+
+// 本文中のリンクを記録し、後ろに通し番号の目印を付ける
+#let link-marks(body) = {
+  show link: it => {
+    if type(it.dest) != str { return it }
+    [#metadata((url: it.dest, body: it.body))<miatto-link>]
+    it
+    // リンクカード全体を包むリンク（本文が文字でない）や、リンクの中のリンクには目印を付けない
+    let marked = _plain-text(it.body) != none and it.body.func() != link
+    if marked {
+      context {
+        if query(selector(<miatto-link-list>).before(here())).len() > 0 { return }
+        let n = _link-entries().urls.position(u => u == stream-url(it.dest))
+        if n != none { box(link(_link-label(n + 1), text(size: 0.85em, link-number(n + 1)))) }
+      }
+    }
+  }
+  body
+}
+
+#let link-list() = [#metadata(none)<miatto-link-list>] + context {
+  let (refs, urls) = _link-entries()
+
+  for (i, url) in urls.enumerate() {
     let uses = refs.filter(m => stream-url(m.value.url) == url)
     let title = _link-title(uses.map(m => m.value.body))
     let pages = uses.map(m => (page: counter(page).at(m.location()).first(), loc: m.location()))
       .dedup(key: u => u.page)
     let page-refs = pages.map(u => link(u.loc, "p." + str(u.page))).join("、")
 
+    [#metadata(none)#_link-label(i + 1)]
     block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, inset: (bottom: 6pt),
       stroke: (bottom: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted")),
       grid(columns: (44pt, 1fr), column-gutter: 10pt, align: top,
         qr(url, size: 44pt, quiet-zone: 1),
         {
           set par(first-line-indent: 0pt, leading: 0.5em, justify: false)
-          if title != none { text(size: 9pt, weight: "bold", title); linebreak() }
+          text(size: 9pt, weight: "bold")[#link-number(i + 1) #h(0.2em) #if title != none { title }]
+          linebreak()
           text(size: 7.5pt, link(url, url))
           linebreak()
           text(size: 7.5pt)[#box(baseline: -1pt, sparkle(2.5pt, fill: p.ink)) #page-refs]

@@ -259,9 +259,8 @@
   show table: it => block(above: 0.8em, below: 0.8em, stroke: if it.stroke == none { none } else { (bottom: 1pt + p.ink) }, it)
 
   set footnote.entry(separator: footnote-separator)
-  // 外部へのリンク（URL）は下線を引き、巻末の出典一覧（sources.typ の link-list）に載せるために記録する
+  // 外部へのリンク（URL）は下線を引く（巻末の参考リンク一覧への記録と番号は sources.typ の link-marks）
   show link: it => if type(it.dest) == str {
-    [#metadata((url: it.dest, body: it.body))<miatto-link>]
     underline(stroke: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted"), offset: 2pt, it)
   } else { it }
 
