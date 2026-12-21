@@ -24,7 +24,7 @@
 
 // 表紙の魔法陣の画像。none なら仮の魔法陣を描く。
 //   公式の魔法陣に差し替えるときは、画像を assets/ に置いてパスを書く。例: "assets/magic-circle.svg"
-#let emblem-path = none
+#let emblem-path = "assets/mahoujin.svg"
 // 表紙の魔法陣の大きさ（直径）
 #let emblem-size = 84mm
 

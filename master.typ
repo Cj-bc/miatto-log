@@ -2,6 +2,7 @@
 #import "data/people.typ"
 
 #import "theme.typ"
+#import "sources.typ": link-marks
 
 #set page(
   paper: "jis-b5",
@@ -24,6 +25,8 @@
 
 // 見出し・引用・表・ノンブルなどの装飾（フルカラー／一色刷りは theme.typ を参照）
 #show: theme.apply
+// 本文中のリンクに通し番号を付け、巻末の「参考リンク」に載せる
+#show: link-marks
 
 #show regex("\<"+people.TAG+".+?\>"): it => people.resolve(it.text)
 

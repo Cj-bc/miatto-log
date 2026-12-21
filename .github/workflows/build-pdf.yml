@@ -13,9 +13,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32.1.0
 
       # flake.nix の packages.default (typst compile --font-path assets/fonts master.typ) でビルドする
       - name: Build PDF with Nix
@@ -26,7 +26,7 @@ jobs:
           cp result/cover.pdf cover.pdf
 
       - name: Upload PDF
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: master-pdf
           path: |

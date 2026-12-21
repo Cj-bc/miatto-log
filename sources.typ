@@ -119,3 +119,96 @@
       ))#_src-label(stream.key)]
   }
 }
+
+// ---------- 巻末の参考リンク一覧 ----------
+// 本文中の link（URL へのもの）は link-marks（master.typ で #show: link-marks）で番号を振って <miatto-link> として記録し、
+// 巻末の link-list に、同じ先へのリンクをまとめて載せる（リンク先ごとに QR 1つ）。
+// 番号は本全体の通し番号で、リンク先が本文に初めて出てきた順に振る（同じ先へのリンクは同じ番号）。
+// 本文のリンクの後ろに番号の目印を付け、一覧のその項目に飛べるようにする。
+// 「配信」に載る配信へのリンク、displayLink のカードの中のリンク（no-link-marks の中）、一覧より後ろのリンクには番号を振らず、一覧にも載せない。
+
+#let _no-marks = state("miatto-no-link-marks", false)
+
+// この中のリンクには番号を振らず、一覧にも載せない（displayLink のカードなど）
+#let no-link-marks(body) = _no-marks.update(true) + body + _no-marks.update(false)
+
+// リンクの本文を文字列にする。文字だけでできていなければ none（リンクカード全体を包む link など）
+#let _plain-text(it) = {
+  if type(it) == str { return it }
+  let f = it.func()
+  if it.has("text") { it.text }  // text・raw・記号（-- など）
+  else if f == [ ].func() or f == linebreak { " " }
+  else if f == smartquote { if it.double { "\"" } else { "'" } }
+  else if f in (strong, emph, underline, highlight, smallcaps, box, link) { _plain-text(it.body) }
+  else if it.has("child") { _plain-text(it.child) }  // text(size: ..)[..] などの書式付き
+  else if it.has("children") {
+    let parts = it.children.map(_plain-text)
+    if parts.contains(none) { none } else { parts.join() }
+  }
+  else { none }
+}
+
+// リンクの本文から一覧に出す題を選ぶ。URL をそのまま書いたものしかなければ none
+#let _link-title(bodies) = {
+  let titles = bodies.map(_plain-text).filter(t => t != none).map(t => t.trim()).filter(t => (
+    t != "" and not t.starts-with(regex("https?://"))))
+  titles.at(0, default: none)
+}
+
+// 同じ先へのリンクをまとめるときの URL（追跡用パラメータや youtube.com / youtu.be の違いは無視する）
+#let _link-key(url) = stream-url(url)
+#let _link-label(url) = label("miatto-link-" + _link-key(url))
+// 番号を振ったリンク先（番号の順）
+#let _link-keys() = query(<miatto-link>).map(m => _link-key(m.value.url)).dedup()
+
+// 番号の目印（本文と一覧で同じ見た目）
+#let link-number(n) = box(baseline: 0.1em, rect(fill: p.ink, radius: 0.25em, inset: (x: 0.25em, y: 0.12em),
+  text(size: 0.7em, weight: "bold", fill: p.paper, str(n))))
+
+// 本文中のリンクに番号を振って記録し、後ろに番号の目印を付ける
+#let link-marks(body) = {
+  show link: it => {
+    if type(it.dest) != str { return it }
+    it
+    // 本文が文字でないリンクや、リンクの中のリンクには番号を振らない
+    if _plain-text(it.body) == none or it.body.func() == link { return }
+    context {
+      if _no-marks.get() { return }
+      if query(selector(<miatto-link-list>).before(here())).len() > 0 { return }
+      if stream-key(it.dest) in _cited-streams().map(s => s.key) { return }
+      [#metadata((url: it.dest, body: it.body))<miatto-link>]
+      let n = _link-keys().position(k => k == _link-key(it.dest))
+      if n != none { box(link(_link-label(it.dest), text(size: 0.85em, link-number(n + 1)))) }
+    }
+  }
+  body
+}
+
+#let link-list() = [#metadata(none)<miatto-link-list>] + context {
+  let refs = query(<miatto-link>)
+  let urls = _link-keys()
+
+  for (i, url) in urls.enumerate() {
+    let uses = refs.filter(m => _link-key(m.value.url) == url)
+    let title = _link-title(uses.map(m => m.value.body))
+    // このリンク先を参照しているページ
+    let pages = uses.map(m => (page: counter(page).at(m.location()).first(), loc: m.location()))
+      .dedup(key: u => u.page)
+    let page-refs = pages.map(u => link(u.loc, "p." + str(u.page))).join("、")
+
+    [#metadata(none)#_link-label(url)]
+    block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, inset: (bottom: 6pt),
+      stroke: (bottom: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted")),
+      grid(columns: (44pt, 1fr), column-gutter: 10pt, align: top,
+        qr(url, size: 44pt, quiet-zone: 1),
+        {
+          set par(first-line-indent: 0pt, leading: 0.5em, justify: false)
+          text(size: 9pt, weight: "bold")[#link-number(i + 1) #h(0.2em) #if title != none { title }]
+          linebreak()
+          text(size: 7.5pt, link(url, url))
+          linebreak()
+          text(size: 7.5pt)[#box(baseline: -1pt, sparkle(2.5pt, fill: p.ink)) #page-refs]
+        },
+      ))
+  }
+}

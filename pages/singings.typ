@@ -53,7 +53,6 @@
 
 #for song in coverSongs [
   === #song.名前
-
   #displayLink(song.URL, song.名前, "")
 ]
 
@@ -63,7 +62,8 @@
 編纂者の独断と偏見（と趣味）で歌枠からピックアップ
 
 === かわいい部門: ビーストダンス
-https://www.youtube.com/live/puJkwbEIll4?t=10095
 
-がおがおがおがおがおがおがお！
+#displayLink("https://www.youtube.com/live/puJkwbEIll4?t=10095", "ビーストダンス", "がおがおがおがおがおがおがお！")
+
+
 === 
