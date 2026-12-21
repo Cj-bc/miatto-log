@@ -123,11 +123,10 @@
 // ---------- 巻末の参考リンク一覧 ----------
 // 本文中の link（URL へのもの）は link-marks（master.typ で #show: link-marks）で番号を振って <miatto-link> として記録し、
 // 巻末の link-list に、同じ先へのリンクをまとめて載せる（リンク先ごとに QR 1つ）。
-// 番号は本全体の通し番号で、本文に出てきた順にリンクごとに 1 つずつ増える。本文のリンクの後ろに番号の目印を付け、
-// 一覧のその項目に飛べるようにする。
+// 番号は本全体の通し番号で、リンク先が本文に初めて出てきた順に振る（同じ先へのリンクは同じ番号）。
+// 本文のリンクの後ろに番号の目印を付け、一覧のその項目に飛べるようにする。
 // 「配信」に載る配信へのリンク、displayLink のカードの中のリンク（no-link-marks の中）、一覧より後ろのリンクには番号を振らず、一覧にも載せない。
 
-#let _link-counter = counter("miatto-link")
 #let _no-marks = state("miatto-no-link-marks", false)
 
 // この中のリンクには番号を振らず、一覧にも載せない（displayLink のカードなど）
@@ -159,6 +158,8 @@
 // 同じ先へのリンクをまとめるときの URL（追跡用パラメータや youtube.com / youtu.be の違いは無視する）
 #let _link-key(url) = stream-url(url)
 #let _link-label(url) = label("miatto-link-" + _link-key(url))
+// 番号を振ったリンク先（番号の順）
+#let _link-keys() = query(<miatto-link>).map(m => _link-key(m.value.url)).dedup()
 
 // 番号の目印（本文と一覧で同じ見た目）
 #let link-number(n) = box(baseline: 0.1em, rect(fill: p.ink, radius: 0.25em, inset: (x: 0.25em, y: 0.12em),
@@ -175,12 +176,9 @@
       if _no-marks.get() { return }
       if query(selector(<miatto-link-list>).before(here())).len() > 0 { return }
       if stream-key(it.dest) in _cited-streams().map(s => s.key) { return }
-      _link-counter.step()
       [#metadata((url: it.dest, body: it.body))<miatto-link>]
-      context {
-        let n = _link-counter.get().first()
-        box(link(_link-label(it.dest), text(size: 0.85em, link-number(n))))
-      }
+      let n = _link-keys().position(k => k == _link-key(it.dest))
+      if n != none { box(link(_link-label(it.dest), text(size: 0.85em, link-number(n + 1)))) }
     }
   }
   body
@@ -188,14 +186,15 @@
 
 #let link-list() = [#metadata(none)<miatto-link-list>] + context {
   let refs = query(<miatto-link>)
-  let urls = refs.map(m => _link-key(m.value.url)).dedup()
+  let urls = _link-keys()
 
-  for url in urls {
+  for (i, url) in urls.enumerate() {
     let uses = refs.filter(m => _link-key(m.value.url) == url)
     let title = _link-title(uses.map(m => m.value.body))
-    // このリンク先を参照している番号と、そのページ
-    let page-refs = uses.map(m => link(m.location(),
-      [#link-number(_link-counter.at(m.location()).first()) p.#counter(page).at(m.location()).first()])).join("、")
+    // このリンク先を参照しているページ
+    let pages = uses.map(m => (page: counter(page).at(m.location()).first(), loc: m.location()))
+      .dedup(key: u => u.page)
+    let page-refs = pages.map(u => link(u.loc, "p." + str(u.page))).join("、")
 
     [#metadata(none)#_link-label(url)]
     block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, inset: (bottom: 6pt),
@@ -204,7 +203,8 @@
         qr(url, size: 44pt, quiet-zone: 1),
         {
           set par(first-line-indent: 0pt, leading: 0.5em, justify: false)
-          if title != none { text(size: 9pt, weight: "bold", title); linebreak() }
+          text(size: 9pt, weight: "bold")[#link-number(i + 1) #h(0.2em) #if title != none { title }]
+          linebreak()
           text(size: 7.5pt, link(url, url))
           linebreak()
           text(size: 7.5pt)[#box(baseline: -1pt, sparkle(2.5pt, fill: p.ink)) #page-refs]
