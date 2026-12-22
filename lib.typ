@@ -1,5 +1,5 @@
 #import "theme.typ": p, sakura, sparkle, paw, qr
-#import "sources.typ": src, stream-url, to-seconds, no-link-marks
+#import "sources.typ": src, stream-url, to-seconds, no-link-marks, play-icon
 #import "data/streams.typ": stream-key, streams-by-key
 
 // 動画などへのリンクカード（左に QR コード、右にタイトル）
@@ -33,3 +33,32 @@
     })
   ])
 }
+
+// 小さな X（旧 Twitter）のアイコン。play-icon と同じ大きさ・形の地に × を描く
+#let x-icon(h) = box(width: h * 1.3, height: h, baseline: h * 0.12,
+  rect(width: 100%, height: 100%, radius: h * 0.25, fill: p.ink, inset: 0pt,
+    align(center + horizon, box(width: h * 0.5, height: h * 0.5, {
+      let stroke = (paint: p.paper, thickness: h * 0.12)
+      place(top + left, line(start: (0pt, 0pt), end: (h * 0.5, h * 0.5), stroke: stroke))
+      place(top + left, line(start: (h * 0.5, 0pt), end: (0pt, h * 0.5), stroke: stroke))
+    }))))
+
+// チャンネルやアカウントへの小さなリンクカード（左に QR コード、右にサービス名と名前）
+//   icon: サービス名の前に置くアイコン（play-icon・x-icon など）
+#let account-card(url, service, name, icon: none, qr-size: 52pt) = no-link-marks(link(url,
+  // カードには QR があるので、巻末の参考リンク一覧には載せない（番号も振らない）
+  block(width: 100%, breakable: false, stroke: 1pt + p.ink, radius: 4pt, fill: p.card, inset: 6pt, {
+    place(top + right, dx: 4pt, dy: -12pt, sakura(6pt, fill: p.sakura, stroke: 0.6pt + p.ink))
+    place(top + right, dx: -10pt, dy: -7pt, sparkle(3pt, fill: p.gold))
+    set par(first-line-indent: 0pt)
+    grid(columns: (qr-size, 1fr), column-gutter: 8pt, align: horizon,
+      qr(url, size: qr-size, quiet-zone: 1), {
+        text(size: 7pt, weight: "bold", tracking: 0.5pt)[#icon #service]
+        linebreak()
+        link(url, text(size: 11pt, weight: "bold", name))
+      })
+  })))
+
+// account-card を横に並べる
+#let account-cards(..cards) = block(width: 100%, breakable: false, above: 1.4em, below: 1em,
+  grid(columns: (1fr,) * cards.pos().len(), column-gutter: 12pt, ..cards.pos()))
