@@ -43,6 +43,14 @@
       place(top + left, line(start: (h * 0.5, 0pt), end: (0pt, h * 0.5), stroke: stroke))
     }))))
 
+// 小さなお店（買い物袋）のアイコン。play-icon と同じ大きさ・形の地に描く
+#let shop-icon(h) = box(width: h * 1.3, height: h, baseline: h * 0.12,
+  rect(width: 100%, height: 100%, radius: h * 0.25, fill: p.ink, inset: 0pt, {
+    place(top + left, dx: h * 0.5, dy: h * 0.17,
+      rect(width: h * 0.3, height: h * 0.35, radius: h * 0.15, stroke: h * 0.09 + p.paper))
+    place(top + left, dx: h * 0.36, dy: h * 0.38, rect(width: h * 0.58, height: h * 0.44, radius: h * 0.06, fill: p.paper))
+  }))
+
 // チャンネルやアカウントへの小さなリンクカード（左に QR コード、右にサービス名と名前）
 //   icon: サービス名の前に置くアイコン（play-icon・x-icon など）
 #let account-card(url, service, name, icon: none, qr-size: 52pt) = no-link-marks(link(url,
@@ -59,6 +67,9 @@
       })
   })))
 
-// account-card を横に並べる
-#let account-cards(..cards) = block(width: 100%, breakable: false, above: 1.4em, below: 1em,
-  grid(columns: (1fr,) * cards.pos().len(), column-gutter: 12pt, ..cards.pos()))
+// account-card を2枚ずつ並べる。奇数枚なら最後の1枚は横幅いっぱいにする
+#let account-cards(..cards) = block(width: 100%, breakable: false, above: 1.4em, below: 1em, {
+  let cards = cards.pos()
+  let last = if calc.odd(cards.len()) { (grid.cell(colspan: 2, cards.pop()),) } else { () }
+  grid(columns: (1fr, 1fr), column-gutter: 12pt, row-gutter: 12pt, ..cards, ..last)
+})
