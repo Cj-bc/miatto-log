@@ -912,5 +912,20 @@
       "映像",
       "配信者"
     ]
+  },
+  {
+    "IRIAM": null,
+    "OpenRec": null,
+    "_id": "43e50168-be5d-802d-82a8-ca64898da429",
+    "_url": "https://app.notion.com/p/43e50168be5d802d82a8ca64898da429",
+    "bilibili": null,
+    "twitch": null,
+    "twitter id": "https://x.com/maiaimoko",
+    "youtube": "https://youtube.com/@maiaimoko",
+    "よみがな": "まいあい もこ",
+    "名前": "舞藍もこ",
+    "活動種別": [
+      "配信者"
+    ]
   }
 ]
