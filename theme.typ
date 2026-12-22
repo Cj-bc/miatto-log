@@ -266,7 +266,8 @@
   // Source Sans 3 で描く。字形が空でも文字自体はあるため、Typst のフォールバックは効かない
   show "Lumière voilée": text(font: fonts.sourcesans.name)[Lumière voilée]
   show heading.where(level: 1): it => {
-    show "Lumière voilée": text(weight: "bold")["Lumière voilée"]
+    show "Lumière voilée": text(weight: "bold")[Lumière voilée]
+    it
   }
   // 外部へのリンク（URL）は下線を引く（巻末の参考リンク一覧への記録と番号は sources.typ の link-marks）
   show link: it => if type(it.dest) == str {
