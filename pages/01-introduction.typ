@@ -1,7 +1,7 @@
 #import "../data/relations.typ"
 #import "../theme.typ"
 #import "../sources.typ": src, play-icon
-#import "../lib.typ": account-card, account-cards, x-icon
+#import "../lib.typ": account-card, account-cards, shop-icon, x-icon
 
 = 夜桜みあ
 
@@ -18,8 +18,12 @@
 #table(
   columns: 2,
 
+  [活動期間], [2019年1月1日〜2024年5月31日],
   [身長], [147.3cm],
   [誕生日], [6月3日],
+  [あいさつ], [フローレ！#box(baseline: 15%, theme.sakura(0.45em, fill: theme.p.sakura, stroke: 0.5pt + theme.p.ink))],
+  [家族], [夜桜のあ（妹）],
+  [ママ・パパ], [ママ：nasii ／ パパ：本人],
   [ファン名称], [黒猫さん（夜桜のあちゃんと共通）],
   [ファンマーク], [#box(baseline: 25%, height: 0.9em, theme.fanmark(0.65em, fill: theme.p.sakura, paw-fill: theme.p.ink)) （夜桜のあちゃんと共通）],
 )
@@ -27,6 +31,7 @@
 #account-cards(
   account-card("https://youtube.com/@yozakura_mia", [YouTube], [みあちゃんねるっ], icon: play-icon(0.9em)),
   account-card("https://x.com/yozakura_mia", [Twitter（現X）], [\@yozakura_mia], icon: x-icon(0.9em)),
+  account-card("https://yozakura-mia.booth.pm/", [BOOTH], [セリーシア王国みあ雑貨店], icon: shop-icon(0.9em)),
 )
 
 == 主な活動内容
