@@ -260,8 +260,14 @@
 
   set footnote.entry(separator: footnote-separator)
   // MOBO の上付き数字（OpenType の sups）は 0・5〜9 のグリフが空で、脚注番号が表示されない。
-  // フォントの上付きグリフを使わず、通常の数字を縮小・持ち上げて描く
-  set super(typographic: false)
+  // 上付き（脚注番号）は Source Sans 3 の上付き数字で描く
+  show super: set text(font: fonts.sourcesans.name)
+  // MOBO の太字は è・é などのグリフが空なので、アクセント付きの欧文字（À〜ɏ。× と ÷ は除く）は
+  // Source Sans 3 で描く。字形が空でも文字自体はあるため、Typst のフォールバックは効かない
+  show "Lumière voilée": text(font: fonts.sourcesans.name)[Lumière voilée]
+  show heading.where(level: 1): it => {
+    show "Lumière voilée": text(weight: "bold")["Lumière voilée"]
+  }
   // 外部へのリンク（URL）は下線を引く（巻末の参考リンク一覧への記録と番号は sources.typ の link-marks）
   show link: it => if type(it.dest) == str {
     underline(stroke: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted"), offset: 2pt, it)
