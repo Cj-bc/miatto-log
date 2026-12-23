@@ -107,7 +107,7 @@ https://www.youtube.com/watch?v=ye5NR10kZyY&t=7659s 2:09:56
 ==== その他すきなもの
 
 謎解きがすきで、配信でも何度か行っている(「Hotelブルーローズの99の部屋#src("-NY749po_Ak")」、マイクラ謎解き「命令」#src("ZCVYdmO27q0")、
-マイクラ謎解き「ほくそ笑むリャマ」#src("S5Vu6UIm-Jc")#footnote[ほくそ笑むリャマの作者、プラム太郎さんのマップは結構やっているらしい]、「the past within#src("g-Jbt-h3W6w")」など)。
+マイクラ謎解き「ほくそ笑むリャマ」#src("S5Vu6UIm-Jc")#footnote[ほくそ笑むリャマの作者、プラム太郎さんのマップは結構やっているらしい]、「小さな絵本の名もなき世界#src("sI8rrvmeML4")」「the past within#src("g-Jbt-h3W6w")」など)。
 
 花札もすきらしい。麻雀は国士無双ばっかやっていた#footnote[というか、それしか知らなかったらしい。今はもっと知ってるんじゃろか]。
 
