@@ -94,6 +94,11 @@
       link("https://www.youtube.com/watch?v=iP0eZqrorZc")[【雑談】初こらぼ&ましゅまろぱくぱく！\#み♡も やります！【Vtuber】],
     ),
   ),
+  jinmyaku_saishu: (
+    name: 人脈最終兵器",
+    members: ("夕凪刹那", "井戸端呪", ),
+    links: https://x.com/Mqsaki_Masaharu/status/1613838275420237825?a=8E-Lf1oKv2torkvtgmY&s=19
+  )
 )
 
 #let communities = (
