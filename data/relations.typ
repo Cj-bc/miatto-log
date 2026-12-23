@@ -102,7 +102,8 @@
     links: (
       link("https://x.com/Mqsaki_Masaharu/status/1613838275420237825")[主催（@Mqsaki_Masaharu）からのチーム紹介ツイート],
       link("https://x.com/yozakura_mia/status/1618812727069392896")[本番前ツイート],
-  )
+    ),
+  ),
 )
 
 #let communities = (
