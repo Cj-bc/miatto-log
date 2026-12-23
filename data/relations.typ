@@ -95,9 +95,10 @@
     ),
   ),
   jinmyaku_saishu: (
-    name: 人脈最終兵器",
+    name: "人脈最終兵器",
     members: ("夕凪刹那", "井戸端呪", "泉海みちる", "鬼瓦無畏", "くろ。"),
     description: "Valorantのコミュニティ大会「第２回MMC 正木雅治誕生杯」に参加した時のチーム。",
+    since: datetime(year: 2023, month: 1, day: 27),
     links: (
       link("https://x.com/Mqsaki_Masaharu/status/1613838275420237825")[主催（@Mqsaki_Masaharu）からのチーム紹介ツイート],
       link("https://x.com/yozakura_mia/status/1618812727069392896")[本番前ツイート],
