@@ -927,5 +927,78 @@
     "活動種別": [
       "配信者"
     ]
+  },
+  {
+    "IRIAM": null,
+    "OpenRec": null,
+    "_id": "43e50168-be5d-809a-9acb-e82b3e8f221d",
+    "_url": "https://app.notion.com/p/43e50168be5d809a9acbe82b3e8f221d",
+    "bilibili": null,
+    "twitch": null,
+    "twitter id": "https://x.com/C_tan2525",
+    "youtube": "https://youtube.com/@syitan",
+    "よみがな": "かくれび くろ",
+    "名前": "隠日黒",
+    "活動種別": [
+      "配信者"
+    ]
+  },
+  {
+    "IRIAM": null,
+    "OpenRec": null,
+    "_id": "43e50168-be5d-803e-822e-d4d8fb530221",
+    "_url": "https://app.notion.com/p/43e50168be5d803e822ed4d8fb530221",
+    "bilibili": null,
+    "twitch": null,
+    "twitter id": null,
+    "youtube": null,
+    "よみがな": "",
+    "名前": "鳥栖讃焚",
+    "活動種別": [
+      "配信者"
+    ]
+  },
+  {
+    "IRIAM": null,
+    "OpenRec": null,
+    "_id": "43e50168-be5d-8044-9ce5-ec07ba61682f",
+    "_url": "https://app.notion.com/p/43e50168be5d80449ce5ec07ba61682f",
+    "bilibili": null,
+    "twitch": null,
+    "twitter id": "https://x.com/koizuka_meguru",
+    "youtube": "https://youtube.com/@koimegu",
+    "よみがな": "こいづか めぐる",
+    "名前": "恋塚めぐる",
+    "活動種別": [
+      "配信者"
+    ]
+  },
+  {
+    "IRIAM": null,
+    "OpenRec": null,
+    "_id": "43e50168-be5d-806c-b13c-ca2371a9d16f",
+    "_url": "https://app.notion.com/p/43e50168be5d806cb13cca2371a9d16f",
+    "bilibili": null,
+    "twitch": null,
+    "twitter id": "https://x.com/Sata_Hisyoko",
+    "youtube": null,
+    "よみがな": "さた ひしょこ",
+    "名前": "沙汰ひしょこ",
+    "活動種別": []
+  },
+  {
+    "IRIAM": null,
+    "OpenRec": null,
+    "_id": "43e50168-be5d-800d-a912-e6d27f188c4a",
+    "_url": "https://app.notion.com/p/43e50168be5d800da912e6d27f188c4a",
+    "bilibili": null,
+    "twitch": null,
+    "twitter id": "https://x.com/yunanadesun",
+    "youtube": "https://youtube.com/@hadukiyunana-7",
+    "よみがな": "はづき ゆなな",
+    "名前": "羽月ゆなな",
+    "活動種別": [
+      "配信者"
+    ]
   }
 ]
