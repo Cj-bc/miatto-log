@@ -82,6 +82,16 @@
       link("https://www.youtube.com/watch?v=gP6AMX-HqbY")[配信URL],
     )
   ),
+  christmas_us: (
+    title: "くりすまあすV",
+    short_desc: "夜桜みあ・七瀬ゆの・夕凪刹那共同主催のamong usコラボ。クリスマス仕様のamong usを",
+    started_at: datetime(year: 2020, month: 12, day: 21),
+    ended_at: datetime(year: 2020, month: 12, day: 21),
+    links: (
+      link("https://www.youtube.com/live/2WSIEw4Nsj4")[配信URL],
+      link("https://x.com/yozakura_mia/status/1340629744404946945")[告知ツイート],
+    )
+  ),
 )
 
 #let milestones = (
