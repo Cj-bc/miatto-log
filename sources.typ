@@ -1,10 +1,10 @@
 // 出典（配信アーカイブ）の目印と、巻末の出典一覧。
 //
-// 本文では配信日を目印にする:
+// 本文では巻末の一覧の番号を目印にする:
 //   #quote(attribution: [夜桜みあ ― #src("w_DPLjQYHbo", t: "1:18:17")])[...]
 // 1つ目の引数は YouTube の動画 ID（または URL）。data/streams.typ の配信（Notion から書き出したもの）から引く。
 // 配信が見つからない・配信日がないときはエラーになる。
-// 本文で使った配信だけが、巻末の #source-list() に日付順で載る（配信ごとに QR 1つ）。
+// 本文で使った配信だけが、巻末の #source-list() に日付順で載る（配信ごとに QR 1つ）。番号もその順に振る。
 #import "theme.typ": p, sparkle, qr
 #import "data/streams.typ": stream-key, streams-by-key, youtube-id
 
@@ -46,15 +46,27 @@
 
 #let _src-label(key) = label("src-stream-" + key)
 
-// 同じ日に配信が複数あれば、目印の末尾に a, b, … を付けて区別する（本文で使ったものの中でだけ）
+// 本文で使った配信を日付順（同じ日ならタイトル順）に並べたもの。この順番が目印の番号になる
 #let _cited-streams() = {
   let keys = query(<miatto-src>).map(m => m.value.key).dedup()
-  keys.map(k => streams-by-key.at(k))
+  keys.map(k => streams-by-key.at(k)).sorted(key: s => (s.date.display(), s.title))
 }
-#let _suffix(stream, cited) = {
-  let same = cited.filter(s => s.date == stream.date).sorted(key: s => s.title)
-  if same.len() < 2 { "" } else { "abcdefghijklmnopqrstuvwxyz".at(same.position(s => s.key == stream.key)) }
+
+// 配信の中の時刻に付ける枝番（a, b, …。時刻の早い順）。
+// 本文で参照している箇所（時刻、または配信全体）が1つだけなら区別は要らないので付けない。配信全体への参照にも付けない
+#let _branch(key, t) = {
+  let spots = query(<miatto-src>).filter(m => m.value.key == key).map(m => m.value.t).dedup()
+  if t == none or spots.len() < 2 { "" } else {
+    numbering("a", spots.filter(s => s != none).sorted().position(s => s == t) + 1)
+  }
 }
+
+// 番号の目印（本文と一覧で同じ見た目）。参考リンクの番号（link-number）とは再生ボタンの有無で見分ける
+#let stream-number(n, branch: "") = box({
+  play-icon(0.7em)
+  h(0.15em)
+  text(weight: "bold", fill: p.ink, str(n) + branch)
+})
 
 // 出典にする配信を引く。見つからない・配信日やタイトルがないときはコンパイルを止める
 #let _lookup(id-or-url) = {
@@ -69,20 +81,20 @@
   stream
 }
 
-// 出典の目印。▶ 2021.03.01 1:18:17〜
-//   紙では日付と時刻で配信を探せる。PDF では巻末の一覧に飛ぶ。
+// 出典の目印。▶12（同じ配信の複数の箇所を参照しているときは ▶12a, ▶12b, …）
+//   番号と枝番で巻末の一覧を引くと、配信日・タイトル・時刻が分かる。PDF では一覧のその項目に飛ぶ。
 #let src(id-or-url, t: none) = {
   let stream = _lookup(id-or-url)
   let t = if t == none { none } else { to-seconds(t) }
   [#metadata((kind: "stream", key: stream.key, t: t))<miatto-src>]
   context {
-    let mark = text(size: 0.85em, weight: "bold", fill: p.ink, {
-      play-icon(0.7em)
-      h(0.2em)
-      _date-text(stream.date) + _suffix(stream, _cited-streams())
-      if t != none { h(0.3em) + format-seconds(t) + "〜" }
-    })
-    box(link(_src-label(stream.key), mark))
+    // 組版の途中（query がまだ揃っていない間）は見つからないことがある
+    let i = _cited-streams().position(s => s.key == stream.key)
+    if i != none {
+      // 前後の文字とくっついて見えないように、左右を少し空ける
+      box(inset: (x: 0.15em), link(_src-label(stream.key),
+        text(size: 0.85em, stream-number(i + 1, branch: _branch(stream.key, t)))))
+    }
   }
 }
 
@@ -91,18 +103,21 @@
 // 本文で使った配信の一覧（日付順）。見出しは呼ぶ側で付ける（pages/sources.typ）
 #let source-list() = context {
   let refs = query(<miatto-src>)
-  let cited = _cited-streams().sorted(key: s => (
-    s.date.display(), s.title))
 
-  for stream in cited {
+  for (i, stream) in _cited-streams().enumerate() {
     let uses = refs.filter(m => m.value.key == stream.key)
-    // この配信を参照している時刻と、そのページ
-    let times = uses.map(m => (t: m.value.t, page: counter(page).at(m.location()).first(), loc: m.location()))
-    let page-ref(u) = link(u.loc, "p." + str(u.page))
-    let lines = times.filter(u => u.t != none).sorted(key: u => u.t).map(u =>
-      [#link(stream-url(stream.url, t: u.t), format-seconds(u.t) + "〜")（#page-ref(u)）])
-    let no-time = times.filter(u => u.t == none)
-    if no-time.len() > 0 { lines.push([配信全体（#no-time.map(page-ref).join("、")）]) }
+    // この配信のある箇所（時刻。none なら配信全体）を参照しているページ
+    let page-refs(t) = uses.filter(m => m.value.t == t)
+      .map(m => (page: counter(page).at(m.location()).first(), loc: m.location()))
+      .dedup(key: u => u.page)
+      .map(u => link(u.loc, "p." + str(u.page))).join("、")
+    let spots = uses.map(m => m.value.t).dedup()
+    let lines = spots.filter(t => t != none).sorted().map(t => {
+      let branch = _branch(stream.key, t)
+      if branch != "" { strong(branch) + h(0.3em) }
+      [#link(stream-url(stream.url, t: t), format-seconds(t) + "〜")（#page-refs(t)）]
+    })
+    if none in spots { lines.push([配信全体（#page-refs(none)）]) }
 
     [#block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, inset: (bottom: 6pt),
       stroke: (bottom: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted")),
@@ -110,7 +125,7 @@
         qr(stream-url(stream.url), size: 44pt, quiet-zone: 1),
         {
           set par(first-line-indent: 0pt, leading: 0.5em)
-          text(size: 11pt, weight: "bold")[#play-icon(0.75em) #h(0.2em) #_date-text(stream.date)#_suffix(stream, cited)]
+          text(size: 11pt, weight: "bold")[#stream-number(i + 1) #h(0.4em) #_date-text(stream.date)]
           linebreak()
           link(stream-url(stream.url), text(size: 8.5pt, stream.title))
           linebreak()
