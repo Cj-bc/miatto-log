@@ -117,14 +117,35 @@
 }
 
 // 節見出し：桜アイコン ＋ 蛍光ペン風の帯 ＋ 点線
-#let section-heading(body) = block(width: 100%, above: 1.6em, below: 0.8em, sticky: true, {
-  box(baseline: 1pt, sakura(5.5pt, fill: p.sakura, stroke: 0.6pt + p.ink))
-  h(5pt)
-  highlight(fill: tint(p.sakura, amount: 35%), top-edge: 0.35em, bottom-edge: -0.15em, extent: 2pt,
-    text(size: 13pt, weight: "bold", tracking: 0.5pt, body))
-  h(6pt)
+//   highlight は、フォントが切り替わるごとに「帯→文字」の順で描くので、左右にはみ出させた帯が
+//   直前の文字に重なり、文字の右下が欠けて見える。そこで1行に収まる見出しでは、
+//   全体で1枚の帯を先に敷いてから文字を描く。
+//   折り返す長い見出しだけは highlight を使い、はみ出しをなくして重なりを防ぐ。
+#let section-size = 13pt
+#let section-heading(body) = block(width: 100%, above: 1.6em, below: 0.8em, sticky: true, layout(area => {
+  let fs = section-size
+  let band-fill = tint(p.sakura, amount: 35%)
+  let (over, under, extent) = (0.35 * fs, 0.15 * fs, 2pt) // 帯の、ベースラインから上・下と、左右のはみ出し
+  let (icon-gap, line-gap) = (5pt, 6pt)
+  let icon = box(baseline: 1pt, sakura(5.5pt, fill: p.sakura, stroke: 0.6pt + p.ink))
+  let title = text(size: fs, weight: "bold", tracking: 0.5pt, bottom-edge: "baseline", body)
+  let w = measure({ set par(first-line-indent: 0pt); title }).width
+
+  icon
+  h(icon-gap)
+  if measure(icon).width + icon-gap + w + line-gap <= area.width {
+    box({
+      // 本文の字下げ（first-line-indent）が box の中に効かないようにする
+      set par(first-line-indent: 0pt)
+      place(bottom + left, dx: -extent, dy: under, rect(width: w + 2 * extent, height: over + under, fill: band-fill))
+      title
+    })
+  } else {
+    highlight(fill: band-fill, top-edge: over, bottom-edge: -under, extent: 0pt, title)
+  }
+  h(line-gap)
   box(width: 1fr, line(length: 100%, stroke: (paint: p.ink, thickness: 0.6pt, dash: "loosely-dotted")))
-})
+}))
 
 // 小見出し：肉球アイコン
 #let subsection-heading(body) = block(above: 1.3em, below: 0.6em, sticky: true, {
