@@ -124,10 +124,10 @@
       grid(columns: (44pt, 1fr), column-gutter: 10pt, align: top,
         qr(stream-url(stream.url), size: 44pt, quiet-zone: 1),
         {
-          set par(first-line-indent: 0pt, leading: 0.5em)
-          text(size: 11pt, weight: "bold")[#stream-number(i + 1) #h(0.4em) #_date-text(stream.date)]
+          set par(first-line-indent: 0pt, leading: 0.5em, justify: false)
+          text(size: 10.5pt, weight: "bold")[#stream-number(i + 1) #h(0.2em) #link(stream-url(stream.url), stream.title)]
           linebreak()
-          link(stream-url(stream.url), text(size: 8.5pt, stream.title))
+          text(size: 8.5pt, _date-text(stream.date))
           linebreak()
           text(size: 7.5pt)[#box(baseline: -1pt, sparkle(2.5pt, fill: p.ink)) #lines.join(" / ")]
         },
