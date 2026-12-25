@@ -20,7 +20,7 @@
 ))
 ```
 
-### `event(date, title, desc: none, end: none, kind: "milestone", ref: none)`
+### `event(date, title, desc: none, end: none, kind: "milestone", ref: none, major: true)`
 
 | 引数 | 内容 |
 |---|---|
@@ -30,8 +30,11 @@
 | `end` | 終了日。開始日と同じ日なら単発扱い |
 | `kind` | `"milestone"` / `"real"` / `"online"`（`kinds` で追加可） |
 | `ref` | ラベルならページ番号を自動表示。それ以外の content はそのまま表示 |
+| `major` | `false` なら枠なしの短い行にする（期間イベントは常にチケット） |
 
-### `timeline(events, palette: (:), kinds: (:), pass-label: "MAGIC PASS")`
+### `timeline(events, palette: (:), kinds: (:), pass-label: "MAGIC PASS", legend: false)`
+
+`legend: true` で、最初に種類（アイコン）の凡例が付きます。
 
 色はすべて `palette` で上書きできます。指定したキーだけ差し替わります。
 既定値は `src/palette.typ` の `default-palette` を参照してください。
@@ -60,6 +63,7 @@
 
 種類の追加・変更は `kinds` で行います。`color` は palette のキー名か色、
 `icon` は `"star" | "sakura" | "paw" | "cat"`、`pattern` は `"solid" | "stripe" | "dot"`。
+`tag: false` を付けた種類は、カードにタグを出しません（既定では `milestone` だけ）。
 
 ```typst
 #timeline(events, kinds: (

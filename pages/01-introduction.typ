@@ -177,17 +177,18 @@ Live2Dはあまり表立って発表はしていなかったものの、ちら�
 
 == グループ・ユニット
 
-#for unit in relations.units.values().sorted(by: (a, b) => a.since < b.since) {
-block(breakable: false)[
-==== #unit.name
-
-#table(
-columns: 2,
-[メンバー], unit.members.join(", "),
-[開始時], unit.since.display(),
-)
-
-#unit.description
-]
+#{
+  set text(size: 9pt)
+  table(
+    columns: (22%, 19%, auto, 1fr),
+    fill: (x, y) => if y == 0 { theme.p.ink } else if x == 0 { theme.tint(theme.p.sakura, amount: 55%) } else { theme.p.card },
+    table.header(..([名前], [メンバー], [開始時], [説明]).map(c => text(fill: theme.p.on-ink, weight: "bold", c))),
+    ..relations.units.values().sorted(by: (a, b) => a.since < b.since).map(unit => (
+      unit.name,
+      // メンバーの名前の途中で折り返さない
+      unit.members.map(m => box(m)).join([、]),
+      unit.since.display(),
+      unit.description,
+    )).flatten().map(c => table.cell(breakable: false, c)),
+  )
 }
-

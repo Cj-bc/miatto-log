@@ -49,19 +49,31 @@
   } else { face(ref) }
 }
 
+#let has-desc(e) = e.desc not in (none, "", [])
+
 #let body(p, kinds, e, extra: none) = [
-  #tag(p, kinds, e.kind) #extra
-  #v(-1pt)
-  #text(size: 11pt, weight: "bold", e.title)
-  #if e.desc != none [\ #text(size: 8pt, e.desc)]
+  #if kind-of(kinds, e.kind).at("tag", default: true) or extra != none [
+    #tag(p, kinds, e.kind) #extra
+    #v(-1pt)
+  ]
+  #text(size: 12pt, weight: "bold", e.title)
+  #if has-desc(e) [\ #text(size: 8.5pt, e.desc)]
   #if e.ref != none { linebreak(); h(1fr); stamp(p, e.ref) }
 ]
 
-// 単発イベント：桜ときらめきを添えたカード
+// 小さな出来事：枠なしの短い行。文字の1行目が、左の日付・アイコンの高さとそろう
+#let compact(p, kinds, e) = block(width: 100%, inset: (left: 8pt, y: 3pt), breakable: false)[
+  #text(size: 11pt, e.title)
+  #if has-desc(e) [\ #text(size: 8.5pt, e.desc)]
+  #if e.ref != none { linebreak(); h(1fr); stamp(p, e.ref) }
+]
+
+// 種類の凡例
+#let legend(p, kinds) = block(above: 0pt, below: 0pt, text(size: 8.5pt,
+  kinds.keys().map(k => box[#box(baseline: 1.5pt, icon(p, kinds, k, 4.5pt)) #kind-of(kinds, k).label]).join(h(14pt))))
+
+// 単発イベントのカード
 #let card(p, kinds, e) = block(width: 100%, inset: 8pt, radius: 4pt, fill: p.card, stroke: 1pt + p.ink, breakable: false)[
-  #place(top + right, dx: 3pt, dy: -13pt, sakura(7pt, fill: p.sakura, stroke: 0.6pt + p.ink))
-  #place(top + right, dx: -13pt, dy: -9pt, sparkle(4pt, fill: p.ink))
-  #place(top + right, dx: -22pt, dy: -2pt, sparkle(2.5pt, fill: p.gold))
   #body(p, kinds, e)
 ]
 
@@ -92,7 +104,7 @@
   place(dx: 8pt, dy: 8pt, sakura(6pt, fill: p.sakura, stroke: 0.6pt + p.ink))
 })
 #let year-heading(p, y) = {
-  v(14pt)
+  v(8pt)
   box(baseline: 0pt, sitting-cat(30pt, fill: p.ink, eye: p.cat-eye, hat: witch-hat(16pt, fill: p.ink, band: p.hat-band)))
   h(6pt)
   text(size: 22pt, weight: "bold", tracking: 2pt, str(y))

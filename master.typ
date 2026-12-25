@@ -14,11 +14,14 @@
     inside: 15mm,
     outside: 25mm,
   ),
+  // 塗り足し（四辺）。margin は仕上がり線（JIS B5）から測る
+  bleed: 5mm,
   columns: 1,
   numbering: "1",
 )
 
-#set par(first-line-indent: (amount: 1.0em, all: true))
+// 行送りは文字サイズの約 1.6 倍（1行が約36字と長いので、広めにとる）
+#set par(first-line-indent: (amount: 1.0em, all: true), leading: 0.88em, spacing: 1.25em)
 #set quote(block: true)
 
 #set text(font: fonts.mobo.name, lang: "ja")
@@ -62,6 +65,10 @@
   ])
 }))
 
+#pagebreak()
+
+#theme.toc()
+
 #for page in (
   "pages/01-introduction.typ",
   "pages/world-of-yozakura.typ",
@@ -98,9 +105,9 @@
   #place(top + left,dx: -20pt,dy: -30pt,rect(fill: theme.p.paper, width:130%))
   #text(
     size: 12pt, // フォントサイズ
-    lang: "jp", // 言語
+    lang: "ja", // 言語
   )[#box(baseline: 2pt, theme.sitting-cat(22pt, fill: theme.p.ink, eye: theme.p.cat-eye, hat: theme.witch-hat(12pt, fill: theme.p.ink, band: theme.p.hat-band))) #h(4pt) #text(font: theme.title-font)[みあっとろぐ！] vol. 0.1 #box(baseline: -6pt, theme.crescent(4pt, fill: theme.p.gold, bg: theme.p.paper))]
-  #line(length: 38em, stroke: 1pt + theme.p.ink) // 罫線
+  #line(length: 100%, stroke: 1pt + theme.p.ink) // 罫線
   #table(
     columns: (6em, auto),
     stroke: none,
@@ -112,7 +119,7 @@
   [連絡先], [𝕏(旧Twitter): \@cj_bc_sd, email: cj.bc-sd\@outlook.jp],
   [印刷会社], [TODO],
   )
-  #line(length: 38em, stroke: 1pt + theme.p.ink) // 罫線
+  #line(length: 100%, stroke: 1pt + theme.p.ink) // 罫線
 ]
 
 #display_colophon();

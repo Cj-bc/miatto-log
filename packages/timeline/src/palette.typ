@@ -21,8 +21,9 @@
 //   color   : palette のキー名、または色そのもの
 //   icon    : "star" | "sakura" | "paw" | "cat"
 //   pattern : "solid" | "stripe" | "dot"
+//   tag     : カードに種類のタグを付けるか（省略時は付ける）。レールのアイコンだけで足りる種類は false にする
 #let default-kinds = (
-  milestone: (label: "マイルストーン", color: "gold", icon: "star", pattern: "solid"),
+  milestone: (label: "マイルストーン", color: "gold", icon: "star", pattern: "solid", tag: false),
   real: (label: "リアル", color: "sakura", icon: "sakura", pattern: "stripe"),
   online: (label: "オンライン", color: "lavender", icon: "paw", pattern: "dot"),
 )

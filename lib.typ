@@ -1,13 +1,24 @@
-#import "theme.typ": p, sakura, sparkle, paw, qr
+#import "theme.typ": p, paw, qr
 #import "sources.typ": src, stream-url, to-seconds, no-link-marks, play-icon
 #import "data/streams.typ": stream-key, streams-by-key
+
+// 小さなお店（買い物袋）のアイコン。play-icon と同じ大きさ・形の地に描く
+#let shop-icon(h) = box(width: h * 1.3, height: h, baseline: h * 0.12,
+  rect(width: 100%, height: 100%, radius: h * 0.25, fill: p.ink, inset: 0pt, {
+    place(top + left, dx: h * 0.5, dy: h * 0.17,
+      rect(width: h * 0.3, height: h * 0.35, radius: h * 0.15, stroke: h * 0.09 + p.paper))
+    place(top + left, dx: h * 0.36, dy: h * 0.38, rect(width: h * 0.58, height: h * 0.44, radius: h * 0.06, fill: p.paper))
+  }))
 
 // 動画などへのリンクカード（左に QR コード、右にタイトル）
 //   qr-style: "themed"（テーマに合わせた見た目）| "plain"（ふつうの見た目）| none（QR なし）
 //   qr-size: QR コードの一辺
 //   t: 再生を始める時刻（"1:18:17" か秒数）。QR とリンクもその時刻からになる
+//   kind: "watch"（動画）| "shop"（販売ページ）| auto（BOOTH の URL なら shop、ほかは watch）
 //   配信データにある動画なら、出典の目印（番号）も出し、巻末の出典一覧に載せる
-#let displayLink(url, title, credit, qr-style: "themed", qr-size: 48pt, t: none) = {
+#let displayLink(url, title, credit, qr-style: "themed", qr-size: 48pt, t: none, kind: auto) = {
+  let kind = if kind != auto { kind } else if url.contains("booth.pm") { "shop" } else { "watch" }
+  assert(kind in ("watch", "shop"), message: "displayLink: kind は watch か shop です: " + repr(kind))
   let t = if t == none { none } else { to-seconds(t) }
   let known = stream-key(url) in streams-by-key
   let target = stream-url(url, t: t)
@@ -15,14 +26,13 @@
   no-link-marks(link(url)[
     #block(width: 100%, breakable: false, above: 0.8em, below: 0.8em,
       stroke: 1pt + p.ink, radius: 4pt, fill: p.card, inset: 6pt, {
-      place(top + right, dx: 4pt, dy: -12pt, sakura(6pt, fill: p.sakura, stroke: 0.6pt + p.ink))
-      place(top + right, dx: -10pt, dy: -7pt, sparkle(3pt, fill: p.gold))
+      set par(leading: 0.6em)
       let label = {
         set par(first-line-indent: 0pt)
-        text(size: 6.5pt, weight: "bold", tracking: 1pt)[#box(baseline: 0pt, paw(3pt, fill: p.ink)) WATCH]
+        text(size: 7.5pt, weight: "bold", tracking: 1pt)[#if kind == "shop" [#shop-icon(0.9em) SHOP] else [#box(baseline: 0pt, paw(3pt, fill: p.ink)) WATCH]]
         if known { h(6pt); text(size: 8pt, src(url, t: t)) }
         linebreak()
-        link(target, text(size: 15pt, weight: "bold", title))
+        link(target, text(size: 13pt, weight: "bold", title))
         if credit != none and credit != "" { linebreak(); text(size: 8pt, credit) }
       }
       if qr-style == none { label } else {
@@ -43,25 +53,15 @@
       place(top + left, line(start: (h * 0.5, 0pt), end: (0pt, h * 0.5), stroke: stroke))
     }))))
 
-// 小さなお店（買い物袋）のアイコン。play-icon と同じ大きさ・形の地に描く
-#let shop-icon(h) = box(width: h * 1.3, height: h, baseline: h * 0.12,
-  rect(width: 100%, height: 100%, radius: h * 0.25, fill: p.ink, inset: 0pt, {
-    place(top + left, dx: h * 0.5, dy: h * 0.17,
-      rect(width: h * 0.3, height: h * 0.35, radius: h * 0.15, stroke: h * 0.09 + p.paper))
-    place(top + left, dx: h * 0.36, dy: h * 0.38, rect(width: h * 0.58, height: h * 0.44, radius: h * 0.06, fill: p.paper))
-  }))
-
 // チャンネルやアカウントへの小さなリンクカード（左に QR コード、右にサービス名と名前）
 //   icon: サービス名の前に置くアイコン（play-icon・x-icon など）
 #let account-card(url, service, name, icon: none, qr-size: 52pt) = no-link-marks(link(url,
   // カードには QR があるので、巻末の参考リンク一覧には載せない（番号も振らない）
   block(width: 100%, breakable: false, stroke: 1pt + p.ink, radius: 4pt, fill: p.card, inset: 6pt, {
-    place(top + right, dx: 4pt, dy: -12pt, sakura(6pt, fill: p.sakura, stroke: 0.6pt + p.ink))
-    place(top + right, dx: -10pt, dy: -7pt, sparkle(3pt, fill: p.gold))
-    set par(first-line-indent: 0pt)
+    set par(first-line-indent: 0pt, leading: 0.6em)
     grid(columns: (qr-size, 1fr), column-gutter: 8pt, align: horizon,
       qr(url, size: qr-size, quiet-zone: 1), {
-        text(size: 7pt, weight: "bold", tracking: 0.5pt)[#icon #service]
+        text(size: 7.5pt, weight: "bold", tracking: 0.5pt)[#icon #service]
         linebreak()
         link(url, text(size: 11pt, weight: "bold", name))
       })

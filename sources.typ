@@ -183,11 +183,12 @@
 #let _link-keys() = query(<miatto-link>).map(m => _link-key(m.value.url)).dedup()
 
 // 番号の目印（本文と一覧で同じ見た目）
-#let link-number(n) = box(baseline: 0.1em, rect(fill: p.ink, radius: 0.25em, inset: (x: 0.25em, y: 0.12em),
-  text(size: 0.7em, weight: "bold", fill: p.paper, str(n))))
+//   白抜きの数字は小さいと印刷でつぶれるので、周りの文字サイズによらず 7.5pt にする
+#let link-number(n) = box(baseline: 1.5pt, rect(fill: p.ink, radius: 2pt, inset: (x: 2.5pt, y: 1.6pt),
+  text(size: 7.5pt, weight: "bold", fill: p.paper, str(n))))
 
 // 本文のリンクの後ろに付ける番号
-#let _link-mark(n) = text(size: 0.85em, link-number(n))
+#let _link-mark(n) = h(1.5pt) + link-number(n)
 
 // 凡例に載せるリンクの見本。見た目は本文のリンクと同じで、番号の記録はせず、巻末の一覧にも載らない
 #let link-sample(body, n) = box(link-underline(body) + _link-mark(n))

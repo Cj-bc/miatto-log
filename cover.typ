@@ -12,26 +12,29 @@
 
 // ---------- 設定 ----------
 
-// 仕上がりサイズ（A5）と塗り足し
-#let W = 148mm
-#let H = 210mm
-#let bleed = 3mm
+// 仕上がりサイズ（JIS B5。本文の master.typ と揃える）と塗り足し（四辺）
+#let W = 182mm
+#let H = 257mm
+#let bleed = 5mm
 // 背幅。ページ数と紙の厚さで決まるので、印刷所の計算に合わせて書き換える（今は仮）
 #let spine = 5mm
 
-// 仕上がり線・背の折り位置の破線を描くか（入稿データでは false にする）
-#let guides = true
+// 仕上がり線・背の折り位置の破線を描くか（位置を確かめるときだけ true にする。
+//   false でも、仕上がり線と塗り足しは PDF の TrimBox・BleedBox に入る）
+#let guides = false
 
 // 表紙の魔法陣の画像。none なら仮の魔法陣を描く。
 //   公式の魔法陣に差し替えるときは、画像を assets/ に置いてパスを書く。例: "assets/magic-circle.svg"
 #let emblem-path = "assets/mahoujin.svg"
 // 表紙の魔法陣の大きさ（直径）
-#let emblem-size = 84mm
+#let emblem-size = 104mm
+// 魔法陣の線の色（SVG の線の色をこの色に置き換える）。地色の上で沈まない明るさにする
+#let emblem-color = rgb("#f583c3")
 
 // 外枠（角のえぐれた細い枠）
 #let frame-thickness = 0.9pt // 線の太さ
-#let frame-inset = 8mm       // 仕上がり線から枠までの距離
-#let frame-corner = 7mm      // 角のえぐれの半径
+#let frame-inset = 10mm      // 仕上がり線から枠までの距離
+#let frame-corner = 8.5mm     // 角のえぐれの半径
 
 // 色（みあちゃんカラー）
 #let c = mia-colors
@@ -40,7 +43,7 @@
 #let title-color = c.pink          // タイトル
 #let text-color = c.hair           // 副題・本文（髪の色）
 #let paw-on-pink = rgb("#444444")  // ファンマークの肉球
-#let trail-color = rgb("#4c4646")  // 地に残る足あと
+#let trail-color = rgb("#756866")  // 地に残る足あと
 
 // ---------- 文言 ----------
 
@@ -61,13 +64,13 @@
 
 // ---------- ここから下はレイアウト ----------
 
-#let bx = bleed             // 裏表紙の左端
-#let sx = bleed + W         // 背の左端
-#let fx = bleed + W + spine // 表紙の左端
-#let TW = 2 * W + spine + 2 * bleed
-#let TH = H + 2 * bleed
+// 座標はすべて仕上がり線の左上から測る（塗り足しは page の bleed が外側に足す）
+#let bx = 0mm       // 裏表紙の左端
+#let sx = W         // 背の左端
+#let fx = W + spine // 表紙の左端
+#let TW = 2 * W + spine
 
-#set page(width: TW, height: TH, margin: 0pt, fill: bg)
+#set page(width: TW, height: H, margin: 0pt, bleed: bleed, fill: bg)
 #set text(font: fonts.mobo.name, lang: "ja")
 #set par(first-line-indent: 0pt)
 
@@ -115,7 +118,8 @@
 })
 
 #let emblem = if emblem-path != none {
-  image(emblem-path, width: emblem-size, height: emblem-size, fit: "contain")
+  let svg = read(emblem-path).replace("#e0489d", emblem-color.to-hex())
+  image(bytes(svg), format: "svg", width: emblem-size, height: emblem-size, fit: "contain")
 } else {
   placeholder-magic-circle(emblem-size, frame-color)
 }
@@ -124,47 +128,47 @@
 
 // 外枠（裏表紙・表紙）
 #for x0 in (bx, fx) {
-  at(x0 + frame-inset, bleed + frame-inset,
+  at(x0 + frame-inset, frame-inset,
     notched-frame(W - 2 * frame-inset, H - 2 * frame-inset, r: frame-corner, paint: frame-color, thickness: frame-thickness))
 }
 
 // 表紙：魔法陣・タイトル・発行元
-#at(fx + (W - emblem-size) / 2, bleed + 22mm, emblem)
-#at(fx + 16mm, bleed + 118mm, align(center, block(width: W - 32mm, {
-  text(size: 8.5pt, fill: text-color, tracking: 3pt, weight: "bold", subtitle)
+#at(fx + (W - emblem-size) / 2, 29mm, emblem)
+#at(fx + 18mm, 147mm, align(center, block(width: W - 36mm, {
+  text(size: 10.5pt, fill: text-color, tracking: 3pt, weight: "bold", subtitle)
+  v(4mm)
+  text(font: title-font, size: 45pt, fill: title-color, tracking: 2pt, title)
   v(3mm)
-  text(font: title-font, size: 36pt, fill: title-color, tracking: 2pt, title)
-  v(2mm)
-  text(size: 10pt, fill: text-color, tracking: 2pt, volume)
+  text(size: 12pt, fill: text-color, tracking: 2pt, volume)
 })))
-#at(fx, bleed + H - frame-inset - 14mm, align(center, block(width: W,
-  text(size: 7.5pt, fill: text-color.transparentize(20%), tracking: 1pt, publisher))))
+#at(fx, H - frame-inset - 17mm, align(center, block(width: W,
+  text(size: 9pt, fill: text-color.transparentize(20%), tracking: 1pt, publisher))))
 
 // 裏表紙：ファンマーク・紹介文・足あと
-#at(bx + W / 2 - 9mm, bleed + 40mm, fanmark(9mm, fill: c.pink, paw-fill: paw-on-pink))
-#at(bx + 22mm, bleed + 72mm, align(center, block(width: W - 44mm, {
-  set text(size: 8.5pt, fill: text-color)
+#at(bx + W / 2 - 11mm, 50mm, fanmark(11mm, fill: c.pink, paw-fill: paw-on-pink))
+#at(bx + 30mm, 89mm, align(center, block(width: W - 60mm, {
+  set text(size: 10pt, fill: text-color)
   set par(leading: 1.1em)
-  text(size: 10pt, fill: c.pink, weight: "bold", back-catch)
+  text(size: 12pt, fill: c.pink, weight: "bold", back-catch)
   v(4mm)
   back-body
   v(5mm)
-  text(size: 7.5pt, fill: c.sky, back-contents)
+  text(size: 9pt, fill: c.sky, back-contents)
 })))
 #for i in range(5) {
-  at(bx + 30mm + i * 22mm, bleed + H - 36mm + if calc.even(i) { 0mm } else { 5mm },
-    rotate(90deg, paw(2.6mm, fill: trail-color)))
+  at(bx + 37mm + i * 27mm, H - 44mm + if calc.even(i) { 0mm } else { 6mm },
+    rotate(90deg, paw(3.2mm, fill: trail-color)))
 }
 
 // 背：ファンマーク・タイトル・発行元
-#at(sx + spine / 2 - 2mm, bleed + 10mm, fanmark(2mm, fill: c.pink, paw-fill: bg))
-#at(sx + (spine - 9pt) / 2, bleed + 20mm, tate(title, size: 9pt, fill: title-color, font: title-font))
-#at(sx + (spine - 6pt) / 2, bleed + H - 42mm, tate(publisher, size: 6pt, fill: text-color))
+#at(sx + spine / 2 - 2mm, 12mm, fanmark(2mm, fill: c.pink, paw-fill: bg))
+#at(sx + (spine - 9pt) / 2, 24mm, tate(title, size: 9pt, fill: title-color, font: title-font))
+#at(sx + (spine - 6pt) / 2, H - 44mm, tate(publisher, size: 6pt, fill: text-color))
 
 // 仕上がり線・背の折り位置
 #if guides {
   let st = (paint: frame-color.transparentize(60%), thickness: 0.3pt, dash: "dashed")
-  at(0pt, bleed, line(length: TW, stroke: st))
-  at(0pt, bleed + H, line(length: TW, stroke: st))
-  for x in (bx, sx, fx, fx + W) { at(x, 0pt, line(length: TH, angle: 90deg, stroke: st)) }
+  at(-bleed, 0pt, line(length: TW + 2 * bleed, stroke: st))
+  at(-bleed, H, line(length: TW + 2 * bleed, stroke: st))
+  for x in (bx, sx, fx, fx + W) { at(x, -bleed, line(length: H + 2 * bleed, angle: 90deg, stroke: st)) }
 }
