@@ -19,9 +19,10 @@
 /// - end: 終了日。あれば期間イベントとして扱う。開始日と同じ日なら単発扱い
 /// - kind: 種類（kinds のキー）
 /// - ref: 参照先。ラベルならページ番号を自動表示、それ以外はそのまま表示
-#let event(date, title, desc: none, end: none, kind: "milestone", ref: none) = {
+/// - major: false なら枠なしの短い行にする（期間イベントは常にチケット）
+#let event(date, title, desc: none, end: none, kind: "milestone", ref: none, major: true) = {
   let d = _truncate(date)
-  let e = (date: d, title: title, desc: desc, kind: kind, ref: ref)
+  let e = (date: d, title: title, desc: desc, kind: kind, ref: ref, major: major)
   if end != none {
     let t = _truncate(end)
     assert(t >= d, message: "timeline: 終了日が開始日より前です: " + repr(title))
@@ -35,7 +36,8 @@
 /// - palette: 色の上書き（default-palette の一部キーだけでよい）
 /// - kinds: 種類の定義の上書き・追加（default-kinds とマージ）
 /// - pass-label: 期間チケットに添える文字（none で非表示）
-#let timeline(events, palette: (:), kinds: (:), pass-label: "MAGIC PASS") = {
+/// - legend: 最初に種類（アイコン）の凡例を出すか
+#let timeline(events, palette: (:), kinds: (:), pass-label: "MAGIC PASS", legend: false) = {
   let p = default-palette + palette
   let ks = default-kinds + kinds
 
@@ -65,33 +67,36 @@
     if l == none { lanes.push(t); l = lanes.len() - 1 } else { lanes.at(l) = t }
     bars.push((lane: l, s: s, t: t, e: e))
   }
+  let row-gap = 7pt // 行と行（年見出しとグリッド）の間隔
   let nl = calc.max(lanes.len(), 1)
   let rail = 1 + nl
 
   // 列: 日付 | 帯レーン… | レール | カード
-  let (date-w, date-gap, lane-w, lane-gap, rail-w, rail-gap) = (34pt, 6pt, 7pt, 2pt, 16pt, 6pt)
+  let (date-w, date-gap, lane-w, lane-gap, rail-w, rail-gap) = (36pt, 9pt, 7pt, 2pt, 16pt, 8pt)
   let lane-x(l) = date-w + date-gap + l * (lane-w + lane-gap)
   let rail-x = lane-x(nl) + rail-w  // vline は列の境界線上（線の中心）に引かれる
   let rail-stroke = (paint: p.ink, thickness: 1.5pt, dash: (2pt, 3pt))
 
+  // 行の上端から文字の1行目までの距離（日付とアイコンをそろえる）
+  let first-line(e) = if e.major or "end" in e { 8pt } else { 3pt }
   let event-cells(e) = (
-    align(right, text(size: 13pt, weight: "bold", theme.md(e.date))),
+    pad(top: first-line(e), align(right, text(size: 12pt, weight: "bold", theme.md(e.date)))),
     ..range(nl).map(_ => []),
-    place(center + top, dx: rail-w / 2, dy: 3pt, box(fill: p.paper, inset: 1.5pt, theme.icon(p, ks, e.kind, 5.5pt))),
-    if "end" in e { theme.ticket(p, ks, e, pass-label) } else { theme.card(p, ks, e) },
+    place(center + top, dx: rail-w / 2, dy: first-line(e) - 2.5pt, box(fill: p.paper, inset: 1.5pt, theme.icon(p, ks, e.kind, 5.5pt))),
+    if "end" in e { theme.ticket(p, ks, e, pass-label) } else if not e.major { theme.compact(p, ks, e) } else { theme.card(p, ks, e) },
   )
 
   // 年見出し。次のブロックにくっつけて、ページ末に取り残されないようにする
   let year-block(y, row, first) = {
-    let h = 62pt  // 上の 10pt は前のグリッドとの間隔
-    block(sticky: true, width: 100%, height: h, above: 0pt, below: 10pt, {
+    let h = 50pt
+    block(sticky: true, width: 100%, height: h, above: 0pt, below: row-gap, {
       // 年をまたいで続く帯
       for b in bars.filter(b => b.s < row and row < b.t) {
-        place(dx: lane-x(b.lane) - lane-w / 2, rect(width: lane-w, height: h + 10pt, fill: theme.band-paint(p, ks, b.e.kind)))
+        place(dx: lane-x(b.lane) - lane-w / 2, rect(width: lane-w, height: h + row-gap, fill: theme.band-paint(p, ks, b.e.kind)))
       }
       // 先頭の年はレールを魔法陣から始める
       let top = if first { h / 2 } else { 0pt }
-      place(dx: rail-x, dy: top, line(length: h + 10pt - top, angle: 90deg, stroke: rail-stroke))
+      place(dx: rail-x, dy: top, line(length: h + row-gap - top, angle: 90deg, stroke: rail-stroke))
       place(horizon, dx: rail-x - 14pt, dy: 5pt, theme.year-mark(p))
       place(bottom, dx: rail-x + rail-gap + 10pt, box(width: 100% - rail-x - rail-gap - 10pt, theme.year-heading(p, y)))
     })
@@ -104,7 +109,7 @@
     block(above: 0pt, below: 0pt, grid(
       columns: (date-w, ..range(nl).map(_ => lane-w), rail-w, 1fr),
       column-gutter: (date-gap, ..range(nl).map(_ => lane-gap), rail-gap),
-      row-gutter: 10pt,
+      row-gutter: row-gap,
       grid.vline(x: rail, stroke: rail-stroke, position: end),
       ..bars.filter(b => b.s < to and b.t >= from).map(b => grid.vline(x: 1 + b.lane,
         start: calc.max(b.s, from) - from, end: calc.min(b.t, to - 1) - from + 1,
@@ -114,7 +119,8 @@
   }
 
   set text(fill: p.ink)
-  set par(first-line-indent: 0pt, justify: false)
+  set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
+  if legend { theme.legend(p, ks) }
   let years = rows.enumerate().filter(((j, r)) => r.kind == "year").map(((j, r)) => j)
   for (n, j) in years.enumerate() {
     let to = if n + 1 < years.len() { years.at(n + 1) } else { rows.len() }

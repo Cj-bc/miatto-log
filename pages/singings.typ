@@ -52,7 +52,7 @@
 == 歌ってみた動画系
 
 #for song in coverSongs [
-  === #song.名前
+  // 題はカードに出るので、見出しは付けない
   #displayLink(song.URL, song.名前, "")
 ]
 

@@ -121,7 +121,7 @@
 //   直前の文字に重なり、文字の右下が欠けて見える。そこで1行に収まる見出しでは、
 //   全体で1枚の帯を先に敷いてから文字を描く。
 //   折り返す長い見出しだけは highlight を使い、はみ出しをなくして重なりを防ぐ。
-#let section-size = 13pt
+#let section-size = 14.5pt
 #let section-heading(body) = block(width: 100%, above: 1.6em, below: 0.8em, sticky: true, layout(area => {
   let fs = section-size
   let band-fill = tint(p.sakura, amount: 35%)
@@ -148,29 +148,27 @@
 }))
 
 // 小見出し：肉球アイコン
-#let subsection-heading(body) = block(above: 1.3em, below: 0.6em, sticky: true, {
+#let subsection-heading(body) = block(above: 1.7em, below: 0.9em, sticky: true, {
   box(baseline: 0pt, paw(4.5pt, fill: p.ink))
   h(5pt)
-  text(size: 11pt, weight: "bold", body)
+  text(size: 12.5pt, weight: "bold", body)
   h(4pt)
   box(baseline: -4pt, sparkle(2.5pt, fill: p.gold))
 })
 
 // それより下：きらめき
-#let minor-heading(body) = block(above: 1.1em, below: 0.5em, sticky: true, {
+#let minor-heading(body) = block(above: 1.7em, below: 0.8em, sticky: true, {
   box(baseline: -1pt, sparkle(3.5pt, fill: p.ink))
   h(4pt)
-  text(size: 10pt, weight: "bold", body)
+  text(size: 11.5pt, weight: "bold", body)
 })
 
-// 引用：角丸カード ＋ 大きな引用符 ＋ 桜
+// 引用：角丸カード ＋ 大きな引用符
 #let quote-card(it) = block(width: 100%, breakable: true, above: 1em, below: 1em,
   fill: tint(p.lavender, amount: 70%), stroke: (left: 2.5pt + p.ink, rest: 0.6pt + p.ink), radius: (right: 4pt),
-  // 上の余白は引用符・桜の飾りと1行目が近づきすぎないよう広めにとる
+  // 上の余白は引用符と1行目が近づきすぎないよう広めにとる
   inset: (top: 20pt, bottom: 9pt, left: 16pt, right: 12pt), {
   place(top + left, dx: -11pt, dy: -18pt, text(size: 22pt, weight: "bold", fill: p.ink, "“"))
-  place(top + right, dx: 8pt, dy: -14pt, sakura(6pt, fill: p.sakura, stroke: 0.6pt + p.ink))
-  place(top + right, dx: -6pt, dy: -8pt, sparkle(3pt, fill: p.gold))
   set text(fill: p.ink.lighten(15%))
   set par(first-line-indent: 0pt)
   it.body
@@ -203,14 +201,59 @@
   }
 }
 
-// 柱（ヘッダー）：外側に本のタイトル
+// 柱（ヘッダー）：外側に、偶数ページは本のタイトル、奇数ページはそのページの章名
 #let running-head(title) = context {
   let n = here().page()
   if n <= 1 { return }
-  let head = text(font: title-font, size: 7.5pt, tracking: 1.5pt, fill: p.ink, title)
+  // このページまでに始まった最後の章（ページの途中で始まる章も含む）
+  let chapter = query(heading.where(level: 1)).filter(h => h.location().page() <= n).at(-1, default: none)
+  let head = if calc.odd(n) and chapter != none {
+    text(size: 8pt, weight: "bold", tracking: 0.5pt, fill: p.ink, chapter.body)
+  } else {
+    text(font: title-font, size: 7.5pt, tracking: 1.5pt, fill: p.ink, title)
+  }
   let moon = box(baseline: -1pt, crescent(3pt, fill: p.gold, bg: p.paper))
   let rule = box(width: 1fr, line(length: 100%, stroke: (paint: p.ink, thickness: 0.4pt, dash: "loosely-dotted")))
   if calc.odd(n) { [#rule #h(4pt) #moon #h(2pt) #head] } else { [#head #h(2pt) #moon #h(4pt) #rule] }
+}
+
+// 目次：章（太字・桜つき）と節。PDF では各項目からそのページに飛べる
+#let toc() = {
+  show outline.entry: it => {
+    let chapter = it.level == 1
+    let fill = box(width: 1fr, line(length: 100%, stroke: (paint: p.ink.lighten(40%), thickness: 0.5pt, dash: "loosely-dotted")))
+    let icon = if chapter { box(baseline: 1pt, sakura(5pt, fill: p.sakura, stroke: 0.6pt + p.ink)) + h(5pt) }
+    block(width: 100%, above: if chapter { 1.3em } else { 0.65em }, below: 0pt, sticky: chapter,
+      inset: (left: if chapter { 0pt } else { 15pt }), {
+      set par(first-line-indent: 0pt)
+      set text(size: if chapter { 12pt } else { 10pt }, weight: if chapter { "bold" } else { "regular" })
+      link(it.element.location(), [#icon#it.element.body #h(5pt) #fill #h(5pt) #it.page()])
+    })
+  }
+  outline(title: [目次], depth: 2)
+}
+
+// 絵文字は、配色に合わせて描いた図形に置き換える。
+//   絵文字のままだと、一色刷りでもカラーで刷られ、絵文字フォントのない環境（nix build）では消えてしまうため。
+//   図形を用意していない絵文字は、きらめきで代用する
+#let _crown = box(width: 1em, height: 0.8em, {
+  let fill = if is-mono { p.ink } else { p.gold }
+  place(polygon(fill: fill, stroke: 0.5pt + p.ink, (0.05em, 0.1em), (0.28em, 0.4em), (0.5em, 0em), (0.72em, 0.4em), (0.95em, 0.1em), (0.85em, 0.65em), (0.15em, 0.65em)))
+  place(dx: 0.15em, dy: 0.7em, rect(width: 0.7em, height: 0.1em, fill: p.ink))
+})
+#let _cake = box(width: 1em, height: 0.85em, {
+  place(dx: 0.4em, circle(radius: 0.1em, fill: p.ink))
+  place(dx: 0.08em, dy: 0.24em, rect(width: 0.84em, height: 0.59em, radius: 0.06em, fill: p.sakura, stroke: 0.6pt + p.ink))
+  place(dx: 0.08em, dy: 0.48em, rect(width: 0.84em, height: 0.12em, fill: p.ink))
+})
+#let emoji-icon(ch) = {
+  let icons = (
+    "🌸": box(baseline: 0.1em, sakura(0.48em, fill: p.sakura, stroke: 0.6pt + p.ink)),
+    "🐾": box(baseline: 0.1em, paw(0.45em, fill: p.ink)),
+    "👑": _crown,
+    "🍰": _cake,
+  )
+  h(0.1em, weak: true) + icons.at(ch, default: box(sparkle(0.4em, fill: p.ink))) + h(0.1em, weak: true)
 }
 
 // 囲み（はじめに・奥付など）：二重枠（実線＋点線）と四隅の飾り
@@ -271,7 +314,9 @@
   set text(fill: p.ink)
 
   // cat-tilt() の指定はその見出し1つだけに効かせ、使ったら戻す
-  show heading.where(level: 1): it => if it.body == [目次] { it } else { chapter-heading(it.body); _cat-tilt-state.update(none) }
+  show heading.where(level: 1): it => { chapter-heading(it.body); _cat-tilt-state.update(none) }
+  // 見出しが折り返すときは、本文より行間を詰める
+  show heading: set par(leading: 0.6em)
   show heading.where(level: 2): it => section-heading(it.body)
   show heading.where(level: 3): it => subsection-heading(it.body)
   show heading: it => if it.level >= 4 { minor-heading(it.body) } else { it }
@@ -295,11 +340,20 @@
     inset: (x: 6pt, y: 4pt),
   )
   show table.cell.where(x: 0): set text(weight: "bold")
+  show table: set par(leading: 0.65em)
   // 最下段の線は表全体を囲む block で引く（stroke 関数では最終行が分からないため）
   // stroke: none を明示した表（奥付など）には引かない
-  show table: it => block(above: 0.8em, below: 0.8em, stroke: if it.stroke == none { none } else { (bottom: 1pt + p.ink) }, it)
+  // 小さな表はページをまたがせない。見出し行（table.header）のある長い表だけ、行の間で分ける
+  show table: it => block(breakable: it.children.any(c => c.func() == table.header), above: 0.8em, below: 0.8em, stroke: if it.stroke == none { none } else { (bottom: 1pt + p.ink) }, it)
 
   set footnote.entry(separator: footnote-separator)
+  show footnote.entry: set par(leading: 0.65em)
+  // 脚注番号が行頭に落ちないように、直前の文字とつなぐ（U+2060 WORD JOINER）
+  show footnote: it => sym.wj + it
+
+  // ソースの改行は空白になる。句読点の後ろの空白は余計なので取り除く
+  show regex("[。、] +"): it => it.text.first()
+  show regex("\p{Emoji_Presentation}"): it => emoji-icon(it.text)
   // MOBO の上付き数字（OpenType の sups）は 0・5〜9 のグリフが空で、脚注番号が表示されない。
   // 上付き（脚注番号）は Source Sans 3 の上付き数字で描く
   show super: set text(font: fonts.sourcesans.name)

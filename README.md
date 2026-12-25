@@ -7,6 +7,8 @@
 nix build   # result/master.pdf（フルカラー）、result/master-mono.pdf（一色刷り）、result/cover.pdf（表紙）
 ```
 
+判型は JIS B5、塗り足しは四辺 5mm です。PDF のページは塗り足しを含む大きさで、仕上がり線は TrimBox に入ります。
+
 直接 typst を使う場合:
 
 ```sh
@@ -22,6 +24,11 @@ typst compile --font-path assets/fonts cover.typ                                
 
 リンクカード（`lib.typ` の `displayLink`）の QR コードは `packages/qrcode` で作ります。
 見た目は `qr-style`（`"themed"`：テーマに合わせた見た目／`"plain"`：ふつうの見た目／`none`：なし）、大きさは `qr-size` で変えます。
+カードの「WATCH」「SHOP」は URL から選びます（BOOTH なら SHOP）。`kind: "watch"`／`"shop"` で指定もできます。
+
+絵文字は、配色に合わせた図形に置き換えます（`theme.typ` の `emoji-icon`。図形のない絵文字はきらめきになります）。
+
+年表（`pages/02-timeline.typ`）でカードにするのは、`major-milestones`・`major-streams` に書いた節目とリアルイベントです。ほかは枠なしの短い行になります。
 
 表紙は `cover.typ` です。背幅・魔法陣の画像・外枠の太さ・裏表紙の文言などは、ファイル冒頭の「設定」「文言」の変数で変えます。
 
