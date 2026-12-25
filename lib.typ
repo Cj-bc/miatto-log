@@ -6,7 +6,7 @@
 //   qr-style: "themed"（テーマに合わせた見た目）| "plain"（ふつうの見た目）| none（QR なし）
 //   qr-size: QR コードの一辺
 //   t: 再生を始める時刻（"1:18:17" か秒数）。QR とリンクもその時刻からになる
-//   配信データにある動画なら、配信日の目印も出し、巻末の出典一覧に載せる
+//   配信データにある動画なら、出典の目印（番号）も出し、巻末の出典一覧に載せる
 #let displayLink(url, title, credit, qr-style: "themed", qr-size: 48pt, t: none) = {
   let t = if t == none { none } else { to-seconds(t) }
   let known = stream-key(url) in streams-by-key
