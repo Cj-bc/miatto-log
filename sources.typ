@@ -5,7 +5,7 @@
 // 1つ目の引数は YouTube の動画 ID（または URL）。data/streams.typ の配信（Notion から書き出したもの）から引く。
 // 配信が見つからない・配信日がないときはエラーになる。
 // 本文で使った配信だけが、巻末の #source-list() に日付順で載る（配信ごとに QR 1つ）。
-#import "theme.typ": p, sparkle, qr
+#import "theme.typ": p, sparkle, qr, link-underline
 #import "data/streams.typ": stream-key, streams-by-key, youtube-id
 
 // ---------- URL ----------
@@ -69,6 +69,17 @@
   stream
 }
 
+// 目印の見た目。suffix は同じ日の配信を区別する a, b, …
+#let _src-mark(date, suffix: "", t: none) = text(size: 0.85em, weight: "bold", fill: p.ink, {
+  play-icon(0.7em)
+  h(0.2em)
+  _date-text(date) + suffix
+  if t != none { h(0.3em) + format-seconds(t) + "〜" }
+})
+
+// 凡例に載せる目印の見本。見た目は src と同じで、巻末の一覧には載らない
+#let src-sample(date, t: none) = box(_src-mark(date, t: if t == none { none } else { to-seconds(t) }))
+
 // 出典の目印。▶ 2021.03.01 1:18:17〜
 //   紙では日付と時刻で配信を探せる。PDF では巻末の一覧に飛ぶ。
 #let src(id-or-url, t: none) = {
@@ -76,12 +87,7 @@
   let t = if t == none { none } else { to-seconds(t) }
   [#metadata((kind: "stream", key: stream.key, t: t))<miatto-src>]
   context {
-    let mark = text(size: 0.85em, weight: "bold", fill: p.ink, {
-      play-icon(0.7em)
-      h(0.2em)
-      _date-text(stream.date) + _suffix(stream, _cited-streams())
-      if t != none { h(0.3em) + format-seconds(t) + "〜" }
-    })
+    let mark = _src-mark(stream.date, suffix: _suffix(stream, _cited-streams()), t: t)
     box(link(_src-label(stream.key), mark))
   }
 }
@@ -165,6 +171,12 @@
 #let link-number(n) = box(baseline: 0.1em, rect(fill: p.ink, radius: 0.25em, inset: (x: 0.25em, y: 0.12em),
   text(size: 0.7em, weight: "bold", fill: p.paper, str(n))))
 
+// 本文のリンクの後ろに付ける番号
+#let _link-mark(n) = text(size: 0.85em, link-number(n))
+
+// 凡例に載せるリンクの見本。見た目は本文のリンクと同じで、番号の記録はせず、巻末の一覧にも載らない
+#let link-sample(body, n) = box(link-underline(body) + _link-mark(n))
+
 // 本文中のリンクに番号を振って記録し、後ろに番号の目印を付ける
 #let link-marks(body) = {
   show link: it => {
@@ -178,7 +190,7 @@
       if stream-key(it.dest) in _cited-streams().map(s => s.key) { return }
       [#metadata((url: it.dest, body: it.body))<miatto-link>]
       let n = _link-keys().position(k => k == _link-key(it.dest))
-      if n != none { box(link(_link-label(it.dest), text(size: 0.85em, link-number(n + 1)))) }
+      if n != none { box(link(_link-label(it.dest), _link-mark(n + 1))) }
     }
   }
   body

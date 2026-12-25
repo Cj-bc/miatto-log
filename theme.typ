@@ -240,6 +240,26 @@
   }
 }
 
+// 外部へのリンクに引く下線
+#let link-underline = underline.with(stroke: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted"), offset: 2pt)
+
+// 凡例：左に目印の見本、右に説明。rows は (見本, 説明) の並び
+#let legend(..rows) = {
+  set par(first-line-indent: 0pt)
+  grid(columns: (auto, 1fr), column-gutter: 0pt, inset: (x, y) => (left: if x == 0 { 0pt } else { 12pt }, y: 7pt),
+    align: (center + horizon, left + horizon),
+    stroke: (x, y) => if y > 0 { (top: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted")) },
+    ..rows.pos().flatten())
+}
+
+// 黒猫のひとこと：薄い地色の囲みに、黒猫と見出しつきの短い注記
+#let cat-note(title, body) = block(width: 100%, breakable: false, fill: tint(p.lavender, amount: 70%), radius: 4pt, inset: 9pt, {
+  set par(first-line-indent: 0pt)
+  grid(columns: (auto, 1fr), column-gutter: 9pt, align: horizon,
+    sitting-cat(26pt, fill: p.ink, eye: p.cat-eye),
+    [#text(weight: "bold", title) \ #body])
+})
+
 // ---------- まとめて適用 ----------
 //   #show: theme.apply
 #let apply(title: "みあっとろぐ！", body) = {
@@ -292,7 +312,7 @@
   }
   // 外部へのリンク（URL）は下線を引く（巻末の参考リンク一覧への記録と番号は sources.typ の link-marks）
   show link: it => if type(it.dest) == str {
-    underline(stroke: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted"), offset: 2pt, it)
+    link-underline(it)
   } else { it }
 
   body
