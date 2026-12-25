@@ -2,6 +2,13 @@
 #import "motifs.typ": *
 
 #let md(d) = d.display("[month padding:none]/[day padding:none]")
+// 左の列の日付。「/」が縦にそろうように、月は右寄せ・日は左寄せで、どちらも2桁分の幅に置く
+#let date-label(d) = context {
+  let w = measure[00].width
+  box(width: w, align(right, d.display("[month padding:none]")))
+  [/]
+  box(width: w, align(left, d.display("[day padding:none]")))
+}
 #let span-days(e) = int((e.end - e.date).days()) + 1
 
 #let resolve-color(p, c) = if type(c) == str { p.at(c) } else { c }

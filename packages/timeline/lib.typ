@@ -80,7 +80,7 @@
   // 行の上端から文字の1行目までの距離（日付とアイコンをそろえる）
   let first-line(e) = if e.major or "end" in e { 8pt } else { 3pt }
   let event-cells(e) = (
-    pad(top: first-line(e), align(right, text(size: 12pt, weight: "bold", theme.md(e.date)))),
+    pad(top: first-line(e), align(right, text(size: 12pt, weight: "bold", theme.date-label(e.date)))),
     ..range(nl).map(_ => []),
     place(center + top, dx: rail-w / 2, dy: first-line(e) - 2.5pt, box(fill: p.paper, inset: 1.5pt, theme.icon(p, ks, e.kind, 5.5pt))),
     if "end" in e { theme.ticket(p, ks, e, pass-label) } else if not e.major { theme.compact(p, ks, e) } else { theme.card(p, ks, e) },
