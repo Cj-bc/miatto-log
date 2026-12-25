@@ -5,7 +5,7 @@
 // 1つ目の引数は YouTube の動画 ID（または URL）。data/streams.typ の配信（Notion から書き出したもの）から引く。
 // 配信が見つからない・配信日がないときはエラーになる。
 // 本文で使った配信だけが、巻末の #source-list() に日付順で載る（配信ごとに QR 1つ）。番号もその順に振る。
-#import "theme.typ": p, sparkle, qr
+#import "theme.typ": p, sparkle, qr, link-underline
 #import "data/streams.typ": stream-key, streams-by-key, youtube-id
 
 // ---------- URL ----------
@@ -81,6 +81,12 @@
   stream
 }
 
+// 本文の目印の見た目（文字より少し小さい番号）
+#let _src-mark(n, branch: "") = text(size: 0.85em, stream-number(n, branch: branch))
+
+// 凡例に載せる目印の見本。見た目は src と同じで、巻末の一覧には載らない
+#let src-sample(n, branch: "") = box(_src-mark(n, branch: branch))
+
 // 出典の目印。▶12（同じ配信の複数の箇所を参照しているときは ▶12a, ▶12b, …）
 //   番号と枝番で巻末の一覧を引くと、配信日・タイトル・時刻が分かる。PDF では一覧のその項目に飛ぶ。
 #let src(id-or-url, t: none) = {
@@ -93,7 +99,7 @@
     if i != none {
       // 前後の文字とくっついて見えないように、左右を少し空ける
       box(inset: (x: 0.15em), link(_src-label(stream.key),
-        text(size: 0.85em, stream-number(i + 1, branch: _branch(stream.key, t)))))
+        _src-mark(i + 1, branch: _branch(stream.key, t))))
     }
   }
 }
@@ -180,6 +186,12 @@
 #let link-number(n) = box(baseline: 0.1em, rect(fill: p.ink, radius: 0.25em, inset: (x: 0.25em, y: 0.12em),
   text(size: 0.7em, weight: "bold", fill: p.paper, str(n))))
 
+// 本文のリンクの後ろに付ける番号
+#let _link-mark(n) = text(size: 0.85em, link-number(n))
+
+// 凡例に載せるリンクの見本。見た目は本文のリンクと同じで、番号の記録はせず、巻末の一覧にも載らない
+#let link-sample(body, n) = box(link-underline(body) + _link-mark(n))
+
 // 本文中のリンクに番号を振って記録し、後ろに番号の目印を付ける
 #let link-marks(body) = {
   show link: it => {
@@ -193,7 +205,7 @@
       if stream-key(it.dest) in _cited-streams().map(s => s.key) { return }
       [#metadata((url: it.dest, body: it.body))<miatto-link>]
       let n = _link-keys().position(k => k == _link-key(it.dest))
-      if n != none { box(link(_link-label(it.dest), text(size: 0.85em, link-number(n + 1)))) }
+      if n != none { box(link(_link-label(it.dest), _link-mark(n + 1))) }
     }
   }
   body

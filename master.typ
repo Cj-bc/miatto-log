@@ -2,7 +2,7 @@
 #import "data/people.typ"
 
 #import "theme.typ"
-#import "sources.typ": link-marks
+#import "sources.typ": link-marks, link-sample, src-sample
 
 #set page(
   paper: "jis-b5",
@@ -30,14 +30,37 @@
 
 #show regex("\<"+people.TAG+".+?\>"): it => people.resolve(it.text)
 
-#align(center + horizon, theme.frame(title: [はじめに], width: 85%)[
-  #set par(first-line-indent: 0pt)
-  この度は「みあっとろぐ！」を手に取っていただきありがとうございます。本誌は、1黒猫（リスナー）による非公式の活動記録本です。情報の抜け・漏れがあったりする可能性があります。ご了承ください。
+// 最初のページ：はじめに・凡例・AIの利用について
+#align(center + horizon, block(width: 92%, {
+  set align(left)
+  set par(first-line-indent: 0pt)
 
-  v1.x.xを超えるまでの間の版はプレリリース版となります。お気づきの点がございましたら、ご連絡ください（後述）。
+  theme.frame(title: [はじめに])[
+    この度は「みあっとろぐ！」を手に取っていただきありがとうございます。本誌は、1黒猫（リスナー）による非公式の活動記録本です。情報の抜け・漏れがあったりする可能性があります。ご了承ください。
 
-  尚、各種人名は敬称略で書かせていただきます。
-])
+    v1.x.xを超えるまでの間の版はプレリリース版となります。お気づきの点がございましたら、ご連絡ください（後述）。
+
+    尚、各種人名は敬称略で書かせていただきます。
+  ]
+
+  v(24pt)
+
+  theme.frame(title: [凡例], {
+    set text(size: 9.5pt)
+    theme.legend(
+      (src-sample(12, branch: "a"),
+        [*出典の配信*：番号は、巻末の「配信」の番号と同じです。英字は、その配信の中の時刻を表します。]),
+      (link-sample([リンク], 3),
+        [*参考リンク*：番号は、巻末の「参考リンク」の番号と同じです。]),
+    )
+  })
+
+  v(14pt)
+
+  theme.cat-note([AIの利用について], text(size: 9pt)[
+    本誌は、紙面デザインと組版用パッケージ（タイムライン・QRコードなど）の作成の一部に、生成AIを利用しています。本文では一部の固定のデータ（活動記録・あいさつなど）の記入に使用されていますが、その他の文章は人間が記述しています。
+  ])
+}))
 
 #for page in (
   "pages/01-introduction.typ",
