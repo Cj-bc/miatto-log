@@ -24,6 +24,8 @@ jobs:
           cp result/master.pdf master.pdf
           cp result/master-mono.pdf master-mono.pdf
           cp result/cover.pdf cover.pdf
+          # 文字をアウトライン化した入稿用の PDF
+          cp -r result/outlined outlined
 
       - name: Upload PDF
         uses: actions/upload-artifact@v7.0.2
@@ -33,4 +35,5 @@ jobs:
             master.pdf
             master-mono.pdf
             cover.pdf
+            outlined/*.pdf
           if-no-files-found: error
