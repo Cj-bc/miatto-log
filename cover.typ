@@ -80,18 +80,6 @@
 
 #let at(x, y, body) = place(top + left, dx: x, dy: y, body)
 
-// 背の縦書き（1文字ずつ積む）。小書きの仮名は右上に寄せ、長音などは回す
-#let tate(s, size: 10pt, fill: black, weight: "regular", font: none) = {
-  set text(size: size, fill: fill, weight: weight)
-  set text(font: font) if font != none
-  stack(dir: ttb, spacing: 0.05em, ..s.clusters().map(ch => {
-    let small = ch in ("っ", "ゃ", "ゅ", "ょ", "ぁ", "ぃ", "ぅ", "ぇ", "ぉ")
-    let turn = ch in ("ー", "〜", "…")
-    box(width: 1em, height: 1em, align(center + horizon,
-      if small { move(dx: 0.12em, dy: -0.12em, ch) } else if turn { rotate(90deg, ch) } else { ch }))
-  }))
-}
-
 // 円周に沿って文字を並べる
 #let ring-text(s, r, size: 6pt, fill: black) = box(width: 2 * r, height: 2 * r, {
   let cs = s.clusters()
@@ -191,10 +179,7 @@
   at(cx - 11mm, cy - 11mm, fanmark(11mm, fill: c.pink, paw-fill: paw-on-pink))
 }
 
-// 背：ファンマーク・タイトル・発行元
-#at(sx + spine / 2 - 2mm, 12mm, fanmark(2mm, fill: c.pink, paw-fill: bg))
-#at(sx + (spine - 9pt) / 2, 24mm, tate(title, size: 9pt, fill: title-color, font: title-font))
-#at(sx + (spine - 6pt) / 2, H - 44mm, tate(publisher, size: 6pt, fill: text-color))
+// 背は無地（背幅が狭く、文字や絵を置くと表紙・裏表紙にはみ出すため）
 
 // 仕上がり線・背の折り位置
 #if guides {
