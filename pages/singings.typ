@@ -1,6 +1,9 @@
 #import "../lib.typ": displayLink, displayLinks
 #import "../data/streams.typ": coverSongs
 
+// 曲ごとのひとまとまり（見出し・カード・制作者の表・説明）。途中でページをまたがせない
+#let song(body) = block(width: 100%, breakable: false, above: 1.7em, body)
+
 = おうた
 
 めちゃくちゃ歌に力を入れて活動しているわけではありませんでしたが、歌を歌うのもすきな子です。配信中ふとした時によく口ずさんでいます。
@@ -14,6 +17,7 @@
 
 みあのあ姉妹での曲が2曲、ソロ曲が1曲で計3曲あります。
 
+#song[
 === 桜色Confiserie
 
 #displayLink("https://youtu.be/6JYwdhN4-QQ?si=K_r_qO7G9s6pn3vV", "桜色Confiserie", "")
@@ -25,7 +29,9 @@
 )
 
 みあのあ姉妹での初のオリジナル曲の1曲目です。VTuberオリ曲コンピにて制作された曲の1つです。
+]
 
+#song[
 === Magical Candy life
 
 #displayLink("https://youtu.be/tAw0UV6bKRU?si=j7jEsuZwwbfLnI9t", "Magical Candy life", "")
@@ -37,8 +43,10 @@
 )
 
 みあのあ姉妹での初のオリジナル曲の2曲目です。桜色Confiserieと同様、VTuberオリ曲コンピにて制作されました。
+]
 
 
+#song[
 === Bloomin magic
 
 #table(columns: 2,
@@ -51,6 +59,7 @@
 残念ながらストリーミングはいつの間にか止まっており、公式の動画等はないため、現在聴けるのは歌枠の中or物理で買っていたリスナーを捕まえるしかありません#footnote[私はストリーミングで聞いていたのでいつの間にか聞けなくなりました。ストリーミングは悪…みんなはちゃんと物理媒体を買おうな…]。 1番だけはここで聴けます#footnote[これを執筆していて、2番以降はどこの枠にも無さそうなことに気がついてびっくりしています。まじで…いい曲なんだ…ほんとに……]↓
 
 #displayLink("https://www.youtube.com/live/w_DPLjQYHbo", "Bloomin magic（1番）", "", t: "1:18:17")
+]
 
 あとはオタクの心のなかに
 
