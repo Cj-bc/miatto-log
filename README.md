@@ -26,6 +26,7 @@ typst compile --font-path assets/fonts cover.typ                                
 
 リンクカード（`lib.typ` の `displayLink`）の QR コードは `packages/qrcode` で作ります。
 見た目は `qr-style`（`"themed"`：テーマに合わせた見た目／`"plain"`：ふつうの見た目／`none`：なし）、大きさは `qr-size` で変えます。
+同じ種類のリンクが続くところは、控えめなカードを2枚ずつ並べる `displayLinks` を使います。
 カードの「WATCH」「SHOP」は URL から選びます（BOOTH なら SHOP）。`kind: "watch"`／`"shop"` で指定もできます。
 
 絵文字は、配色に合わせた図形に置き換えます（`theme.typ` の `emoji-icon`。図形のない絵文字はきらめきになります）。

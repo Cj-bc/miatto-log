@@ -1,4 +1,4 @@
-#import "../lib.typ": displayLink
+#import "../lib.typ": displayLink, displayLinks
 #import "../sources.typ": src
 
 = 衣装
@@ -54,9 +54,11 @@ YouTubeがみあのあそれぞれに分離した後最初の配信（#src("8LEt
 
 ジューンブライドアイテムはグッズ展開で今でも買えちゃう!
 
-#displayLink("https://yozakura-mia.booth.pm/items/5792571", "6月3日ついに結婚式だね…アクリルフィギュア", "@セリーシア王国みあ雑貨店")
-#displayLink("https://yozakura-mia.booth.pm/items/5792527", "みあとジューンブライドしよっ？アクリルキーホルダー", "@セリーシア王国みあ雑貨店")
-#displayLink("https://yozakura-mia.booth.pm/items/5792591", "夜桜みあとジューンブライドの夢", "@セリーシア王国みあ雑貨店")
+#displayLinks(
+  (url: "https://yozakura-mia.booth.pm/items/5792571", title: "6月3日ついに結婚式だね…アクリルフィギュア", credit: "@セリーシア王国みあ雑貨店"),
+  (url: "https://yozakura-mia.booth.pm/items/5792527", title: "みあとジューンブライドしよっ？アクリルキーホルダー", credit: "@セリーシア王国みあ雑貨店"),
+  (url: "https://yozakura-mia.booth.pm/items/5792591", title: "夜桜みあとジューンブライドの夢", credit: "@セリーシア王国みあ雑貨店"),
+)
 
 === magical candy lifeアイドル衣装
 
