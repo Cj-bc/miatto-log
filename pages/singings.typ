@@ -1,5 +1,5 @@
 #import "../lib.typ": displayLink, displayLinks
-#import "../data/streams.typ": coverSongs
+#import "../data/streams.typ": coverSongs, stream-key
 
 // 曲ごとのひとまとまり（見出し・カード・制作者の表・説明）。途中でページをまたがせない
 #let song(body) = block(width: 100%, breakable: false, above: 1.7em, body)
@@ -68,7 +68,11 @@
 == 歌ってみた動画系
 
 // 題はカードに出るので、見出しは付けない
-#displayLinks(..coverSongs.map(song => (url: song.URL, title: song.名前)))
+// まだNotionの配信データにない外部チャンネルの歌唱参加。後のエクスポートで追加されたら二重掲載しない。
+#let extra-cover-songs = if coverSongs.any(song => stream-key(song.URL) == "qyChJU2kw7c") { () } else { (
+  (url: "https://www.youtube.com/watch?v=qyChJU2kw7c", title: "Blessing（VTuber59人合唱）", credit: "2021.10.31 / 夕月ティア"),
+) }
+#displayLinks(..coverSongs.map(song => (url: song.URL, title: song.名前)), ..extra-cover-songs)
 
 
 == 歌枠 Pickup!
