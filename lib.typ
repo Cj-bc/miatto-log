@@ -3,20 +3,19 @@
 #import "data/streams.typ": stream-key, streams-by-key
 #import "@preview/rubby:0.10.2": get-ruby
 
-#let _ruby = get-ruby(
-  size: 0.5em,         // Ruby font size
-  dy: 0pt,             // Vertical offset of the ruby
-  pos: top,            // Ruby position (top or bottom)
-  alignment: "center", // Ruby alignment ("center", "start", "between", "around")
-  delimiter: "|",      // The delimiter between words
-  auto-spacing: false,  // Automatically add necessary space around words
-)
 // rubby は中身を箱の中の段落として組むため、本文の字下げ（master.typ の first-line-indent）が
 // 箱の中にも効いて、左に1字分の空きができる。ルビの中だけ字下げをなくす
 // （set par を box の外に出すと、そこで本文の段落が切れてしまう）
 #let ruby(..args) = box({
   set par(first-line-indent: 0pt)
-  _ruby(..args)
+  get-ruby(
+    size: 0.5em,         // Ruby font size
+    dy: 0pt,             // Vertical offset of the ruby
+    pos: top,            // Ruby position (top or bottom)
+    alignment: "center", // Ruby alignment ("center", "start", "between", "around")
+    delimiter: "|",      // The delimiter between words
+    auto-spacing: false,  // Automatically add necessary space around words
+  )(..args)
 })
 
 // 小さなお店（買い物袋）のアイコン。play-icon と同じ大きさ・形の地に描く
