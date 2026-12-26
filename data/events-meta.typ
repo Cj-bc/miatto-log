@@ -115,7 +115,7 @@
     links: (),
   ),
   channelSeparation: (
-    title: "よざくらちゃんねるっ解散 ＆ みあちゃんねるっ始動",
+    title: "よざくらチャンネルっ！解散 ＆ みあちゃんねるっ始動",
     date: datetime(year: 2019, month: 6, day: 29),
     links: (
         link("https://youtu.be/u-rWg8JcMEs")[解散会見動画],

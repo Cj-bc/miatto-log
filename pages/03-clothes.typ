@@ -60,9 +60,9 @@ YouTubeがみあのあそれぞれに分離した後最初の配信（#src("8LEt
   (url: "https://yozakura-mia.booth.pm/items/5792591", title: "夜桜みあとジューンブライドの夢", credit: "@セリーシア王国みあ雑貨店"),
 )
 
-=== magical candy lifeアイドル衣装
+=== Magical Candy lifeアイドル衣装
 
-オリジナル曲Magical candy lifeのMVにて、アイドルのようなドレス衣装を着用していた。
+オリジナル曲Magical Candy lifeのMVにて、アイドルのようなドレス衣装を着用していた。
 このデザインのアクリルバッジも実は、買えます↓
 
 #displayLink("https://yozakura-mia.booth.pm/items/1902166", "【オリ曲MV記念】ふわふわアクリルバッジ with 夜桜みあ", "@セリーシア王国みあ雑貨店")
