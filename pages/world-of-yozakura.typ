@@ -1,4 +1,4 @@
-#import "../lib.typ": displayLink, ruby
+#import "../lib.typ": displayLinks, ruby
 #import "../sources.typ": src
 
 = 夜桜みあの世界
@@ -114,6 +114,8 @@
 ほっぺは桜吹雪になっている。
 悪魔というにはかわいすぎる気がするが、まぁ、その方が悪に引き込むのには良いのかもしれない。
 
-#displayLink("https://x.com/yozakura_mia/status/1377234008640155650?I9=edBTFcuBABeeVHHxmyY", "ヴァンパイア歌ってみたツイート", "")
-#displayLink("https://www.youtube.com/watch?v=jAqm9sFMcf8", "【Halloween】カタカナ言ったら即終了！ヴァンパイア耐久🎃🦇【\#Vtuber】", "")
-#displayLink("https://www.youtube.com/watch?v=knR3zxAwcq8", "【Happy Halloween!】悪魔の動画…？【Vtuber / マシュマロ】", "")
+#displayLinks(
+  (url: "https://x.com/yozakura_mia/status/1377234008640155650?I9=edBTFcuBABeeVHHxmyY", title: "ヴァンパイア歌ってみたツイート"),
+  (url: "https://www.youtube.com/watch?v=jAqm9sFMcf8", title: "【Halloween】カタカナ言ったら即終了！ヴァンパイア耐久🎃🦇【#Vtuber】"),
+  (url: "https://www.youtube.com/watch?v=knR3zxAwcq8", title: "【Happy Halloween!】悪魔の動画…？【Vtuber / マシュマロ】"),
+)

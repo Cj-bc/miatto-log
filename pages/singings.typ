@@ -1,4 +1,4 @@
-#import "../lib.typ": displayLink
+#import "../lib.typ": displayLink, displayLinks
 #import "../data/streams.typ": coverSongs
 
 = おうた
@@ -56,10 +56,8 @@
 
 == 歌ってみた動画系
 
-#for song in coverSongs [
-  // 題はカードに出るので、見出しは付けない
-  #displayLink(song.URL, song.名前, "")
-]
+// 題はカードに出るので、見出しは付けない
+#displayLinks(..coverSongs.map(song => (url: song.URL, title: song.名前)))
 
 
 == 歌枠 Pickup!

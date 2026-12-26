@@ -32,7 +32,10 @@
 //   t: 再生を始める時刻（"1:18:17" か秒数）。QR とリンクもその時刻からになる
 //   kind: "watch"（動画）| "shop"（販売ページ）| auto（BOOTH の URL なら shop、ほかは watch）
 //   配信データにある動画なら、出典の目印（番号）も出し、巻末の出典一覧に載せる
-#let displayLink(url, title, credit, qr-style: "themed", qr-size: 48pt, t: none, kind: auto) = {
+//   small: true なら、細枠・小さめの文字の控えめなカードにする（ふつうは displayLinks から使う）
+//   height: カードの高さ
+#let displayLink(url, title, credit, qr-style: "themed", qr-size: auto, t: none, kind: auto, small: false, height: auto) = {
+  let qr-size = if qr-size != auto { qr-size } else if small { 44pt } else { 48pt }
   let kind = if kind != auto { kind } else if url.contains("booth.pm") { "shop" } else { "watch" }
   assert(kind in ("watch", "shop"), message: "displayLink: kind は watch か shop です: " + repr(kind))
   let t = if t == none { none } else { to-seconds(t) }
@@ -40,24 +43,41 @@
   let target = stream-url(url, t: t)
   // カードには QR があるので、巻末の参考リンク一覧には載せない（番号も振らない）
   no-link-marks(link(url)[
-    #block(width: 100%, breakable: false, above: 0.8em, below: 0.8em,
-      stroke: 1pt + p.ink, radius: 4pt, fill: p.card, inset: 6pt, {
+    #block(width: 100%, height: height, breakable: false, above: 0.8em, below: 0.8em,
+      stroke: if small { 0.5pt + p.ink } else { 1pt + p.ink }, radius: 4pt, fill: p.card, inset: if small { 5pt } else { 6pt }, {
       set par(leading: 0.6em)
       let label = {
         set par(first-line-indent: 0pt)
         text(size: 7.5pt, weight: "bold", tracking: 1pt)[#if kind == "shop" [#shop-icon(0.9em) SHOP] else [#box(baseline: 0pt, paw(3pt, fill: p.ink)) WATCH]]
         if known { h(6pt); text(size: 8pt, src(url, t: t)) }
         linebreak()
-        link(target, text(size: 13pt, weight: "bold", title))
+        link(target, text(size: if small { 9.5pt } else { 13pt }, weight: "bold", title))
         if credit != none and credit != "" { linebreak(); text(size: 8pt, credit) }
       }
       if qr-style == none { label } else {
         // カードの白地と内側の余白が QR コードの周りの余白を兼ねるので、QR コード自体の余白は 1 モジュールにする
-        grid(columns: (qr-size, 1fr), column-gutter: 10pt, align: horizon,
+        grid(columns: (qr-size, 1fr), column-gutter: if small { 7pt } else { 10pt }, align: horizon,
           qr(target, size: qr-size, style: qr-style, quiet-zone: 1), label)
       }
     })
   ])
+}
+
+// 控えめなリンクカードを2枚ずつ並べる。特に見てほしいものは displayLink（大きいカード）にし、
+// 同じ種類のリンクが続くところはこちらを使う。奇数枚なら最後の1枚は横幅いっぱいにする
+//   cards: (url: .., title: .., credit: .., t: .., kind: ..) の並び（credit 以降は省略可。意味は displayLink と同じ）
+#let displayLinks(..cards) = {
+  let gap = 8pt
+  let card(c, height: auto) = displayLink(c.url, c.title, c.at("credit", default: none),
+    t: c.at("t", default: none), kind: c.at("kind", default: auto), small: true, height: height)
+  for row in cards.pos().chunks(2) {
+    block(width: 100%, breakable: false, above: gap, below: gap, layout(area => {
+      let w = if row.len() == 2 { (area.width - gap) / 2 } else { area.width }
+      // 並んだ2枚の高さを、高いほうにそろえる
+      let h = calc.max(..row.map(c => measure(card(c), width: w).height))
+      grid(columns: row.map(_ => 1fr), column-gutter: gap, ..row.map(c => card(c, height: h)))
+    }))
+  }
 }
 
 // 小さな X（旧 Twitter）のアイコン。play-icon と同じ大きさ・形の地に × を描く
