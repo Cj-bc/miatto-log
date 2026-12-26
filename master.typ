@@ -71,8 +71,8 @@
 
 #for page in (
   "pages/01-introduction.typ",
-  "pages/world-of-yozakura.typ",
   "pages/02-timeline.typ",
+  "pages/world-of-yozakura.typ",
   "pages/03-clothes.typ",
   "pages/04-events.typ",
   "pages/singings.typ",
