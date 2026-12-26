@@ -100,7 +100,6 @@
 // 奥付表示
 //--------------------
 #let display_colophon() = [
-  #place(top + left,dx: -20pt,dy: -30pt,rect(fill: theme.p.paper, width:130%))
   #text(
     size: 12pt, // フォントサイズ
     lang: "ja", // 言語
