@@ -9,6 +9,8 @@ nix build   # result/master.pdf（フルカラー）、result/master-mono.pdf（
 
 判型は JIS B5、塗り足しは四辺 5mm です。PDF のページは塗り足しを含む大きさで、仕上がり線は TrimBox に入ります。
 
+印刷所に入稿するときは、`result/outlined/` の同じ名前の PDF を使います。文字をすべてアウトライン（図形）に変換してあり、フォントは含みません。文字の検索やコピーはできないので、画面で読む版にはアウトライン化していない PDF を使います。
+
 直接 typst を使う場合:
 
 ```sh
