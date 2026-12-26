@@ -84,7 +84,7 @@
   ),
   christmas_us: (
     title: "くりすまあすV",
-    short_desc: "夜桜みあ・七瀬ゆの・夕凪刹那共同主催のamong usコラボ。クリスマス仕様のamong usを",
+    short_desc: "夜桜みあ・七瀬ゆの・夕凪刹那共同主催のamong usコラボ。クリスマス仕様のamong usを、特別ルールで。",
     started_at: datetime(year: 2020, month: 12, day: 21),
     ended_at: datetime(year: 2020, month: 12, day: 21),
     links: (

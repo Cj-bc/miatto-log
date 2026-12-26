@@ -61,7 +61,7 @@
   amazakura: (
     name: "甘桜",
     members: ("甘姫まかろん",),
-    description: "TODO あまざくら？あまさくら？",
+    description: "甘姫まかろんちゃんとあつ森コラボをした時のタグ",
     since: datetime(year: 2020, month: 5, day: 17),
     links: (
       link("https://m.youtube.com/watch?v=JO5ZybxZK_o")["初出アーカイブ: 【Vtuber】まかろんちゃんとこらぼ！！陰キャ(ry ＃１４【\#あつまれどうぶつの森】"],
