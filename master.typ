@@ -120,4 +120,4 @@
   #line(length: 100%, stroke: 1pt + theme.p.ink) // 罫線
 ]
 
-#display_colophon();
+#align(bottom, display_colophon())
