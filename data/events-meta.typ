@@ -32,7 +32,7 @@
     title: "VOFFクリスマスSP",
     short_desc: "コラボカフェイベント。みあのあ姉妹2人との時間を過ごせた。",
     started_at: datetime(year: 2019, month: 12, day: 21, hour: 18, minute: 0, second: 0),
-    ended_at: datetime(year: 2019, month: 12, day: 21, hour: 19, minute: 0, second: 0),
+    ended_at: datetime(year: 2019, month: 12, day: 21, hour: 19, minute: 30, second: 0),
     other_participants: (
       "夜桜のあ", "馬車道はげみ", "柚子花"
     ),
