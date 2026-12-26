@@ -125,4 +125,6 @@
   #line(length: 100%, stroke: 1pt + theme.p.ink) // 罫線
 ]
 
+// 奥付は独立したページにする。本の最後（左ページ）に来るように、偶数ページに置く
+#pagebreak(to: "even")
 #align(bottom, display_colophon())
