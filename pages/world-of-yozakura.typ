@@ -83,3 +83,20 @@
 === 身長成長魔法
 
 (恐らく）身長を伸ばすための魔法。自分自身にかけているらしい。#strike[あんま得意ではなさそうですね。]
+
+== 他の仲間
+
+=== みあ・でびる・いーびる
+
+#quote(attribution: [みあ・でびる・いーびる])[
+  我は魔界から訪れし真の悪魔\
+  みあ・でびる・いーびるじゃ！！！
+]
+
+ハロウィンの季節にどこからともなくやってきては夜桜みあのアカウントを乗っ取っていく悪魔。
+ほっぺは桜吹雪になっている。
+悪魔というにはかわいすぎる気がするが、まぁ、逆に
+
+#displayLink("https://x.com/yozakura_mia/status/1377234008640155650?I9=edBTFcuBABeeVHHxmyY", "ヴァンパイア歌ってみたツイート", "")
+#displayLink("https://www.youtube.com/watch?v=jAqm9sFMcf8", "【Halloween】カタカナ言ったら即終了！ヴァンパイア耐久🎃🦇【\#Vtuber】", "")
+#displayLink("https://www.youtube.com/watch?v=knR3zxAwcq8", "【Happy Halloween!】悪魔の動画…？【Vtuber / マシュマロ】", "")
