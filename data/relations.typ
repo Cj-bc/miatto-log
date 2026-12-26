@@ -43,7 +43,7 @@
   bashamia: (
     name: "ばしゃみあ",
     members: ("馬車道はげみ",),
-    description: "TODO",
+    description: "馬車道はげみちゃんとの活動名",
     since: datetime(year: 2019, month: 9, day: 13),
     links: (
       link("https://x.com/yozakura_mia/status/1172281306735972354")[夜桜みあからの初出ツイート],
@@ -88,7 +88,7 @@
   miaimo: (
     name: "み♡も",
     members: ("フラット寿明",),
-    description: "TODO",
+    description: "対談マシュマロコラボの際に使用したタグ",
     since: datetime(year: 2022, month: 5, day: 12),
     links: (
       link("https://www.youtube.com/watch?v=iP0eZqrorZc")[【雑談】初こらぼ&ましゅまろぱくぱく！\#み♡も やります！【Vtuber】],

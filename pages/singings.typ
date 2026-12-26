@@ -19,9 +19,9 @@
 #displayLink("https://youtu.be/6JYwdhN4-QQ?si=K_r_qO7G9s6pn3vV", "桜色Confiserie", "")
 
 #table(columns: 2,
-  [作詞・作曲], [高級パン専門店],
-  [イラスト], [nasii],
-  [動画], [Aizawa Lua],
+[作詞・作曲], [高級パン専門店],
+[イラスト], [nasii],
+[動画], [Aizawa Lua],
 )
 
 みあのあ姉妹での初のオリジナル曲の1曲目です。VTuberオリ曲コンピにて制作された曲の1つです。
@@ -31,24 +31,24 @@
 #displayLink("https://youtu.be/tAw0UV6bKRU?si=j7jEsuZwwbfLnI9t", "Magical Candy life", "")
 
 #table(columns: 2,
-  [作詞・作曲], [さがはじめ],
-  [イラスト], [Ryuka],
-  [動画], [Aizawa Lua],
+[作詞・作曲], [さがはじめ],
+[イラスト], [Ryuka],
+[動画], [Aizawa Lua],
 )
 
 みあのあ姉妹での初のオリジナル曲の2曲目です。桜色Confiserieと同様、VTuberオリ曲コンピにて制作されました。
 
 
 === Bloomin magic
+
+#table(columns: 2,
+[作詞・作曲], link("https://sites.google.com/view/shikaku-dot-works")[シカクドット],
+)
+
 コール＆レスポンスのある元気な曲！2番の冒頭のラップも注目な曲です。
 とっとぅるとぅるる〜♪#footnote["よぅよぅ元気でやってる？"のとこで別にちょっと泣いたりしてないよ]
 
-
-残念ながらストリーミングはいつの間にか止まっており、公式の動画等はないため、現在聴けるのは歌枠の中or物理で買っていたリスナーを捕まえるしかありません#footnote[私はストリーミングで聞いていたのでいつの間にか聞けなくなりました。ストリーミングは悪…みんなはちゃんと物理媒体を買おうな…]。
-
-
-1番だけはここで聴けます#footnote[これを執筆していて、2番以降はどこの枠にも無さそうなことに気がついてびっくりしています。まじで…いい曲なんだ…ほんとに……]↓
-
+残念ながらストリーミングはいつの間にか止まっており、公式の動画等はないため、現在聴けるのは歌枠の中or物理で買っていたリスナーを捕まえるしかありません#footnote[私はストリーミングで聞いていたのでいつの間にか聞けなくなりました。ストリーミングは悪…みんなはちゃんと物理媒体を買おうな…]。 1番だけはここで聴けます#footnote[これを執筆していて、2番以降はどこの枠にも無さそうなことに気がついてびっくりしています。まじで…いい曲なんだ…ほんとに……]↓
 
 #displayLink("https://www.youtube.com/live/w_DPLjQYHbo", "Bloomin magic（1番）", "", t: "1:18:17")
 
@@ -68,7 +68,4 @@
 
 === かわいい部門: ビーストダンス
 
-#displayLink("https://www.youtube.com/live/puJkwbEIll4?t=10095", "ビーストダンス", "がおがおがおがおがおがおがお！")
-
-
-=== 
+#displayLink("https://www.youtube.com/live/puJkwbEIll4", "ビーストダンス", "がおがおがおがおがおがおがお！")
