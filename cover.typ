@@ -6,6 +6,7 @@
 // 値はすべて下の「設定」「文言」で決める（コンパイル時の --input では変えない）。
 
 #import "data/fonts.typ"
+#import "data/streams.typ": mia-streams
 #import "theme.typ": title-font
 #import "packages/timeline/lib.typ": mia-colors
 #import "packages/timeline/src/motifs.typ": *
@@ -36,6 +37,14 @@
 #let frame-inset = 10mm      // 仕上がり線から枠までの距離
 #let frame-corner = 8.5mm     // 角のえぐれの半径
 
+// 裏表紙の星図（配信1件が星1つ。輪が1年で、真上の1月1日から時計回りに進む）
+#let orbit-inner = 25mm       // いちばん内側の輪（最初の年）の半径
+#let orbit-gap = 9mm          // 輪と輪の間隔
+#let orbit-thickness = 0.5pt  // 輪の線の太さ
+#let orbit-end = datetime(year: 2024, month: 5, day: 31) // 活動の最終日。輪の線はここで途切れる
+#let star-size = 1.6mm        // 配信の星の大きさ（半径）
+#let memorial-size = 2.6mm    // 記念日の配信の星の大きさ（半径）
+
 // 色（みあちゃんカラー）
 #let c = mia-colors
 #let bg = c.brown                  // 地の色（服の茶色）
@@ -43,7 +52,9 @@
 #let title-color = c.pink          // タイトル
 #let text-color = c.hair           // 副題・本文（髪の色）
 #let paw-on-pink = rgb("#444444")  // ファンマークの肉球
-#let trail-color = rgb("#756866")  // 地に残る足あと
+#let orbit-color = rgb("#816471")  // 裏表紙の輪の線
+#let star-colors = (c.pink, c.hair, c.sky) // 配信の星（日付順に繰り返す）
+#let memorial-color = c.hair       // 記念日の配信の星
 
 // ---------- 文言 ----------
 
@@ -51,13 +62,6 @@
 #let subtitle = [夜桜みあ 非公式活動記録本]
 #let volume = [vol. 0.1]
 #let publisher = "いちくろ編纂室"
-
-// 裏表紙
-#let back-catch = [セリーシア王国からの、ちいさな記録。]
-#let back-body = [
-  セリーシア王国立魔法学校に通っていた魔法使い見習いの女の子、夜桜みあ。魔法学校の課題として配信活動をしていた彼女の歩みを、1黒猫（リスナー）がまとめました。
-]
-#let back-contents = [夜桜みあ／夜桜みあの世界／いままでのイベント／衣装／おうた]
 
 // 仮の魔法陣の外周に入れる文字（フローレの詠唱）
 #let incantation = "時の光の導きよ・星の雫の瞬きよ・舞う花びらに夢をのせ・桜咲きほこれ・Flore!・"
@@ -144,20 +148,46 @@
 #at(fx, H - frame-inset - 17mm, align(center, block(width: W,
   text(size: 9pt, fill: text-color.transparentize(20%), tracking: 1pt, publisher))))
 
-// 裏表紙：ファンマーク・紹介文・足あと
-#at(bx + W / 2 - 11mm, 50mm, fanmark(11mm, fill: c.pink, paw-fill: paw-on-pink))
-#at(bx + 30mm, 89mm, align(center, block(width: W - 60mm, {
-  set text(size: 10pt, fill: text-color)
-  set par(leading: 1.1em)
-  text(size: 12pt, fill: c.pink, weight: "bold", back-catch)
-  v(4mm)
-  back-body
-  v(5mm)
-  text(size: 9pt, fill: c.sky, back-contents)
-})))
-#for i in range(5) {
-  at(bx + 37mm + i * 27mm, H - 44mm + if calc.even(i) { 0mm } else { 6mm },
-    rotate(90deg, paw(3.2mm, fill: trail-color)))
+// 裏表紙：配信の星図。中心にファンマーク
+#{
+  let (cx, cy) = (bx + W / 2, H / 2)
+  let first-year = mia-streams.first().date.year()
+  let radius(year) = orbit-inner + (year - first-year) * orbit-gap
+  // 1月1日を 0deg とした、その年の中での角度
+  let turn(date) = {
+    let days = datetime(year: date.year(), month: 12, day: 31).ordinal()
+    360deg * (date.ordinal() - 1) / days
+  }
+  let on-orbit(r, t) = (cx + r * calc.sin(t), cy - r * calc.cos(t))
+
+  // 輪。最後の年は活動の最終日まで（それより後の配信は、輪のない星になる）
+  for year in range(first-year, orbit-end.year() + 1) {
+    let r = radius(year)
+    let stroke = orbit-thickness + orbit-color
+    if year < orbit-end.year() {
+      at(cx - r, cy - r, circle(radius: r, stroke: stroke))
+    } else {
+      let end = turn(orbit-end)
+      let steps = 180
+      let points = range(steps + 1).map(i => on-orbit(r, end * i / steps))
+      at(0mm, 0mm, curve(stroke: stroke, curve.move(points.first()), ..points.slice(1).map(p => curve.line(p))))
+    }
+  }
+
+  // 星。記念日は重なっても隠れないよう、最後に描く
+  let draw(e, size, body) = {
+    let (x, y) = on-orbit(radius(e.date.year()), turn(e.date))
+    at(x - size, y - size, body)
+  }
+  let is-memorial(e) = e.at("配信カテゴリ").contains("記念日")
+  for (i, e) in mia-streams.filter(e => not is-memorial(e)).enumerate() {
+    draw(e, star-size, sparkle(star-size, fill: star-colors.at(calc.rem(i, star-colors.len()))))
+  }
+  for e in mia-streams.filter(is-memorial) {
+    draw(e, memorial-size, star(memorial-size, fill: memorial-color))
+  }
+
+  at(cx - 11mm, cy - 11mm, fanmark(11mm, fill: c.pink, paw-fill: paw-on-pink))
 }
 
 // 背：ファンマーク・タイトル・発行元

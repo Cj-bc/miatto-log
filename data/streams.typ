@@ -1,3 +1,5 @@
+#import "people.typ": people
+
 #let raw = json("./notion_export/streams.json")
 
 // "YYYY-MM-DD" → datetime。none や空文字は none
@@ -11,6 +13,14 @@
 
 #let coverSongs = raw.filter(e => e.at("動画タイプ") == "動画" and e.at("配信カテゴリ").contains("歌ってみた"))
 #let memorials = all.filter(e => e.at("配信カテゴリ").contains("記念日"))
+
+// 夜桜みあが主配信者かコラボ者の配信（日付のあるものだけ、日付順）。主配信者が空欄なら夜桜みあとみなす
+#let mia-streams = {
+  let mia = people.at("夜桜みあ")._id
+  all.filter(e => e.date != none and (
+    e.at("主配信者").len() == 0 or e.at("主配信者").contains(mia) or e.at("コラボ者").contains(mia)
+  )).sorted(key: e => e.date)
+}
 
 // YouTube の URL（youtu.be/ID、/live/ID、watch?v=ID）から動画 ID を取り出す。YouTube でなければ none
 #let youtube-id(url) = {
