@@ -89,14 +89,12 @@
 
 不備・テキストの乱れ・事実との相違・抜け・漏れその他問題を発見した場合、以下のいずれかの方法でご連絡ください。
 
-- github issue: https://github.com/Cj-bc/miatto-log
-- Twitter(現X): 
-- bluesky:
-- misskey
-- email: 
-- discord:
-
-#pagebreak()
+- github issue: #link("https://github.com/Cj-bc/miatto-log")
+- Twitter(現X): #link("https://x.com/cj_bc_sd")
+- bluesky: #link("https://bsky.app/profile/cj-bc-sd.bsky.social")
+- misskey: #link("https://misskey.io/@cj_bc_sd")
+- email: cj.bc-sd\@outlook.jp
+- discord: cj.bc_sd
 
 //--------------------
 // 奥付表示
