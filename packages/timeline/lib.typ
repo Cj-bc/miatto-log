@@ -20,9 +20,10 @@
 /// - kind: 種類（kinds のキー）
 /// - ref: 参照先。ラベルならページ番号を自動表示、それ以外はそのまま表示
 /// - major: false なら枠なしの短い行にする（期間イベントは常にチケット）
-#let event(date, title, desc: none, end: none, kind: "milestone", ref: none, major: true) = {
+/// - marks: タイトルの後ろに添えるもの（出典の番号など）
+#let event(date, title, desc: none, end: none, kind: "milestone", ref: none, major: true, marks: none) = {
   let d = _truncate(date)
-  let e = (date: d, title: title, desc: desc, kind: kind, ref: ref, major: major)
+  let e = (date: d, title: title, desc: desc, kind: kind, ref: ref, major: major, marks: marks)
   if end != none {
     let t = _truncate(end)
     assert(t >= d, message: "timeline: 終了日が開始日より前です: " + repr(title))
@@ -67,7 +68,7 @@
     if l == none { lanes.push(t); l = lanes.len() - 1 } else { lanes.at(l) = t }
     bars.push((lane: l, s: s, t: t, e: e))
   }
-  let row-gap = 7pt // 行と行（年見出しとグリッド）の間隔
+  let row-gap = 5pt // 行と行（年見出しとグリッド）の間隔
   let nl = calc.max(lanes.len(), 1)
   let rail = 1 + nl
 

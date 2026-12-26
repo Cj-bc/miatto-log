@@ -20,7 +20,7 @@
 ))
 ```
 
-### `event(date, title, desc: none, end: none, kind: "milestone", ref: none, major: true)`
+### `event(date, title, desc: none, end: none, kind: "milestone", ref: none, major: true, marks: none)`
 
 | 引数 | 内容 |
 |---|---|
@@ -31,6 +31,7 @@
 | `kind` | `"milestone"` / `"real"` / `"online"`（`kinds` で追加可） |
 | `ref` | ラベルならページ番号を自動表示。それ以外の content はそのまま表示 |
 | `major` | `false` なら枠なしの短い行にする（期間イベントは常にチケット） |
+| `marks` | タイトルの後ろに添えるもの（出典の番号など。content） |
 
 ### `timeline(events, palette: (:), kinds: (:), pass-label: "MAGIC PASS", legend: false)`
 

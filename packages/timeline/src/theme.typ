@@ -63,14 +63,14 @@
     #tag(p, kinds, e.kind) #extra
     #v(-1pt)
   ]
-  #text(size: 12pt, weight: "bold", e.title)
+  #text(size: 12pt, weight: "bold", e.title)#e.marks
   #if has-desc(e) [\ #text(size: 8.5pt, e.desc)]
   #if e.ref != none { linebreak(); h(1fr); stamp(p, e.ref) }
 ]
 
 // 小さな出来事：枠なしの短い行。文字の1行目が、左の日付・アイコンの高さとそろう
 #let compact(p, kinds, e) = block(width: 100%, inset: (left: 8pt, y: 3pt), breakable: false)[
-  #text(size: 11pt, e.title)
+  #text(size: 10.5pt, e.title)#e.marks
   #if has-desc(e) [\ #text(size: 8.5pt, e.desc)]
   #if e.ref != none { linebreak(); h(1fr); stamp(p, e.ref) }
 ]

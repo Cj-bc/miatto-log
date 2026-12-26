@@ -35,6 +35,12 @@
   }
 }
 
+// URL の再生開始時刻（?t=2340 / ?t=2340s）。なければ none
+#let _url-time(url) = {
+  let m = url.match(regex("[?&]t=(\\d+)s?(?:[&#]|$)"))
+  if m == none { none } else { int(m.captures.at(0)) }
+}
+
 // ---------- 本文の目印 ----------
 
 // 小さな再生ボタン
@@ -193,6 +199,14 @@
 // 凡例に載せるリンクの見本。見た目は本文のリンクと同じで、番号の記録はせず、巻末の一覧にも載らない
 #let link-sample(body, n) = box(link-underline(body) + _link-mark(n))
 
+// リンク先を記録して番号を振り、番号の目印だけを出す（context の中で呼ぶ）。body は一覧に出す題
+#let _numbered-mark(url, body) = {
+  [#metadata((url: url, body: body))<miatto-link>]
+  // 組版の途中（query がまだ揃っていない間）は見つからないことがある
+  let n = _link-keys().position(k => k == _link-key(url))
+  if n != none { box(link(_link-label(url), _link-mark(n + 1))) }
+}
+
 // 本文中のリンクに番号を振って記録し、後ろに番号の目印を付ける
 #let link-marks(body) = {
   show link: it => {
@@ -204,13 +218,19 @@
       if _no-marks.get() { return }
       if query(selector(<miatto-link-list>).before(here())).len() > 0 { return }
       if stream-key(it.dest) in _cited-streams().map(s => s.key) { return }
-      [#metadata((url: it.dest, body: it.body))<miatto-link>]
-      let n = _link-keys().position(k => k == _link-key(it.dest))
-      if n != none { box(link(_link-label(it.dest), _link-mark(n + 1))) }
+      _numbered-mark(it.dest, it.body)
     }
   }
   body
 }
+
+// リンクの文字を出さずに、番号の目印だけを並べる（年表など、場所が狭いところ用）
+//   links: link(...) の配列。配信データにある動画は「配信」の番号（▶12）、ほかは「参考リンク」の番号になる
+//   title: リンクに題がない（URL だけの）ときに、一覧に出す題
+#let ref-marks(links, title: none) = links.map(l => {
+  if stream-key(l.dest) in streams-by-key { src(l.dest, t: _url-time(l.dest)) }
+  else { context _numbered-mark(l.dest, if _link-title((l.body,)) == none { title } else { l.body }) }
+}).join()
 
 #let link-list() = [#metadata(none)<miatto-link-list>] + context {
   let refs = query(<miatto-link>)
