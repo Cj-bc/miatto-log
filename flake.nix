@@ -10,6 +10,10 @@
     let
       forAllSystems =
         f: nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (system: f nixpkgs.legacyPackages.${system});
+      # typst 本体と、.typ から `@preview/...` で import している外部パッケージ。
+      # Nix サンドボックス内ではダウンロードできないため、ここで渡す。
+      # import を増やしたり版を変えたりしたら、ここも合わせる
+      typstFor = pkgs: pkgs.typst.withPackages (ps: [ ps.rubby_0_10_2 ]);
     in
     {
       # `nix build` で result/master.pdf（フルカラー）、result/master-mono.pdf（一色刷り）、result/cover.pdf（表紙）が生成される
@@ -19,7 +23,7 @@
           version = "0.1.0";
           src = self;
 
-          nativeBuildInputs = [ pkgs.typst ];
+          nativeBuildInputs = [ (typstFor pkgs) ];
 
           buildPhase = ''
             runHook preBuild
@@ -46,7 +50,7 @@
       # `nix develop` で typst が使えるシェル
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = [ pkgs.typst ];
+          packages = [ (typstFor pkgs) ];
         };
       });
 
