@@ -1,6 +1,16 @@
 #import "theme.typ": p, paw, qr
 #import "sources.typ": src, stream-url, to-seconds, no-link-marks, play-icon
 #import "data/streams.typ": stream-key, streams-by-key
+#import "@preview/rubby:0.10.2": get-ruby
+
+#let ruby = get-ruby(
+  size: 0.5em,         // Ruby font size
+  dy: 0pt,             // Vertical offset of the ruby
+  pos: top,            // Ruby position (top or bottom)
+  alignment: "center", // Ruby alignment ("center", "start", "between", "around")
+  delimiter: "|",      // The delimiter between words
+  auto-spacing: false,  // Automatically add necessary space around words
+)
 
 // 小さなお店（買い物袋）のアイコン。play-icon と同じ大きさ・形の地に描く
 #let shop-icon(h) = box(width: h * 1.3, height: h, baseline: h * 0.12,
