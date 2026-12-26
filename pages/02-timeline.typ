@@ -29,6 +29,6 @@
     kind: "milestone", major: stream-key(o.URL) in major-streams, marks: src(o.URL))),
 )
 
-= いままでのイベント
+= タイムライン
 
 #timeline(events, palette: palette, legend: true)
