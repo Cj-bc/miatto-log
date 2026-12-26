@@ -33,7 +33,13 @@
 
 #show regex("\<"+people.TAG+".+?\>"): it => people.resolve(it.text)
 
-// 最初のページ：はじめに・凡例・AIの利用について
+#theme.title-page(
+  subtitle: [夜桜みあ 非公式活動記録本],
+  volume: [vol. 0.1],
+  publisher: [いちくろ編纂室],
+)
+
+// 扉の次のページ：はじめに・凡例・AIの利用について
 #align(center + horizon, block(width: 92%, {
   set align(left)
   set par(first-line-indent: 0pt)

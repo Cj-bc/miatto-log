@@ -217,6 +217,26 @@
   if calc.odd(n) { [#rule #h(4pt) #moon #h(2pt) #head] } else { [#head #h(2pt) #moon #h(4pt) #rule] }
 }
 
+// 本扉：表紙と同じ魔法陣とタイトル。柱とノンブルは付けない（ページ番号には数える）。
+//   左右の余白を揃えて、紙の中央に置く
+#let title-page(title: "みあっとろぐ！", subtitle: none, volume: none, publisher: none) = page(header: none, footer: none, margin: (x: 20mm), {
+  set align(center)
+  set par(first-line-indent: 0pt)
+  // 魔法陣の SVG の線の色を、刷り色に合わせて置き換える
+  let line-color = if is-mono { p.ink } else { p.sakura.darken(12%) }
+  let emblem = read("assets/mahoujin.svg").replace("#e0489d", line-color.to-hex())
+  v(1fr)
+  image(bytes(emblem), format: "svg", width: 62mm)
+  v(14mm)
+  text(size: 10pt, weight: "bold", tracking: 2.5pt, script: "hani", subtitle)
+  v(3mm)
+  text(font: title-font, size: 36pt, tracking: 2pt, title)
+  v(2mm)
+  text(size: 10.5pt, tracking: 2pt, volume)
+  v(1.4fr)
+  text(size: 9pt, tracking: 1pt, publisher)
+})
+
 // 目次：章（太字・桜つき）と節。PDF では各項目からそのページに飛べる
 #let toc() = {
   show outline.entry: it => {
