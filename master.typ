@@ -109,12 +109,12 @@
     columns: (6em, auto),
     stroke: none,
     fill: none,
-    table.cell(colspan: 2)[2026年12月27日 初版発行],
+    table.cell(colspan: 2)[2026年12月30日 初版発行],
   [], [],
   [発行者], [いちくろ編纂室],
   [著者], [Cj.BC_SD],
   [連絡先], [𝕏(旧Twitter): \@cj_bc_sd, email: cj.bc-sd\@outlook.jp],
-  [印刷会社], [TODO],
+  [印刷会社], [株式会社ホープツーワン],
   )
   #line(length: 100%, stroke: 1pt + theme.p.ink) // 罫線
 ]
