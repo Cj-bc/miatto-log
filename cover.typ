@@ -135,7 +135,8 @@
 // 表紙：魔法陣・タイトル・発行元
 #at(fx + (W - emblem-size) / 2, 29mm, emblem)
 #at(fx + 18mm, 147mm, align(center, block(width: W - 36mm, {
-  text(size: 10.5pt, fill: text-color, tracking: 3pt, weight: "bold", subtitle)
+  // 漢字とかなの境目（桜｜み）で tracking が抜けて字間が詰まるので、script を固定してひと続きに組む
+  text(size: 10.5pt, fill: text-color, tracking: 3pt, weight: "bold", script: "hani", subtitle)
   v(4mm)
   text(font: title-font, size: 45pt, fill: title-color, tracking: 2pt, title)
   v(3mm)
