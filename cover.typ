@@ -51,7 +51,8 @@
 #let frame-color = c.pink          // 外枠
 #let title-color = c.pink          // タイトル
 #let text-color = c.hair           // 副題・本文（髪の色）
-#let paw-on-pink = rgb("#444444")  // ファンマークの肉球
+#let paw-on-pink = rgb("#444444")  // ファンマークの、花びらの上の足あと
+#let paw-trail = rgb("#b67f9f")     // ファンマークの、外側の足あと。地色の上で沈まない明るさにする
 #let orbit-color = rgb("#816471")  // 裏表紙の輪の線
 #let star-colors = (c.pink, c.hair, c.sky) // 配信の星（日付順に繰り返す）
 #let memorial-color = c.hair       // 記念日の配信の星
@@ -176,7 +177,7 @@
     draw(e, memorial-size, star(memorial-size, fill: memorial-color))
   }
 
-  at(cx - 11mm, cy - 11mm, fanmark(11mm, fill: c.pink, paw-fill: paw-on-pink))
+  at(cx - 11mm, cy - 11mm, fanmark(11mm, fill: c.pink, paw-fill: paw-on-pink, trail: paw-trail))
 }
 
 // 背は無地（背幅が狭く、文字や絵を置くと表紙・裏表紙にはみ出すため）
