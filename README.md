@@ -29,6 +29,7 @@ typst compile --font-path assets/fonts cover.typ                                
 絵文字は、配色に合わせた図形に置き換えます（`theme.typ` の `emoji-icon`。図形のない絵文字はきらめきになります）。
 
 年表（`pages/02-timeline.typ`）でカードにするのは、`major-milestones`・`major-streams` に書いた節目とリアルイベントです。ほかは枠なしの短い行になります。
+`data/events-meta.typ` の `links`（節目・オンライン）と記念日の配信の URL は、タイトルの後ろに番号で付き、巻末の「出典」に載ります。リアルイベントのリンクは詳細ページに載せます。
 
 表紙は `cover.typ` です。背幅・魔法陣の画像・外枠の太さ・裏表紙の文言などは、ファイル冒頭の「設定」「文言」の変数で変えます。
 

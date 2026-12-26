@@ -57,7 +57,7 @@
     links: (
       link("https://panora.tokyo/archives/1886")[panoraのイベント告知記事],
       link("https://vr-sampo.com/megu-omni7-2/")[VRさんぽの特別配信告知記事],
-      link("https://x.com/yozakura_mia/status/1199571856996491264")[告知ツイート（@yozakura_mia）],
+      link("https://x.com/yozakura_mia/status/1199571856996491264")[告知ツイート（\@yozakura_mia）],
       link("https://x.com/megu_shinonome/status/1207589596743094272")[めぐちゃんの紹介ツイート],
       link("https://x.com/yozakura_mia/status/1212195500226531328")[おせちの写真],
       link("https://x.com/yozakura_mia/status/1212242779025199104")[配信参加時のツイート（配信は非公開になってしまっています）],
