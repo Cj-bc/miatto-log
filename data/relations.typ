@@ -88,7 +88,7 @@
   miaimo: (
     name: "み♡も",
     members: ("フラット寿明",),
-    description: "",
+    description: "TODO",
     since: datetime(year: 2022, month: 5, day: 12),
     links: (
       link("https://www.youtube.com/watch?v=iP0eZqrorZc")[【雑談】初こらぼ&ましゅまろぱくぱく！\#み♡も やります！【Vtuber】],
