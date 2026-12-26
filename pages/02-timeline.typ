@@ -10,7 +10,7 @@
 // リアルイベントのリンクは詳細ページにあるので、ここには付けない。
 //
 // カードにする大きな節目。ほかの出来事は枠なしの短い行になる（リアルイベントは詳細ページへの案内があるので常にカード）
-#let major-milestones = ("firstVideo", "iriamDebut", "channelSeparation")
+#let major-milestones = ("firstVideo", "iriamDebut", "channelSeparation", "secondAnniversary")
 // 同じく、記念日の配信（streams.json）のうちカードにするもの（動画 ID）
 #let major-streams = ("NU9nCL8Mgdw",)
 

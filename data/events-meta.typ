@@ -121,6 +121,13 @@
         link("https://youtu.be/u-rWg8JcMEs")[解散会見動画],
     ),
   ),
+  firstOutfitNewPicture: (
+    title: "ビジュアルアップデート",
+    date: datetime(year: 2019, month: 7, day: 6),
+    links: (
+        link("https://www.youtube.com/watch?v=8LEtuemIlTA")[【おひろめ配信】夜桜みあ新ビジュアルっ！！],
+    ),
+  ),
   youtube720p: (
     title: "配信解像度が720pに",
     date: datetime(year: 2020, month: 4, day: 12),
@@ -134,6 +141,13 @@
     links: (
       link("https://youtu.be/o3yeKGuldPQ?t=2340")[登録者数達成のタイミングでの配信アーカイブ],
     ),
+  ),
+  secondAnniversary: (
+    title: "活動2周年",
+    date: datetime(year: 2021, month: 3, day: 2),
+    links: (
+      link("https://www.youtube.com/watch?v=Q6ZKrPyzsAg")[2周年お祝いマイクラコラボ配信],
+    )
   ),
   youtube1080p: (
     title: "配信解像度が1080pに",
