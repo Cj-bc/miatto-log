@@ -14,10 +14,20 @@
 // 同じく、記念日の配信（streams.json）のうちカードにするもの（動画 ID）
 #let major-streams = ("NU9nCL8Mgdw", "l9nmg9zMDBA", "go7hXqqw8E0", "WuDRN1ZWP0s", "WuDRN1ZWP0s")
 
+// 同じ日の節目と記念日の配信が同じ動画を指しているときは、節目の1行にまとめる（配信のタイトルは説明に出す）
+#let milestone-stream(m) = {
+  let keys = m.links.map(l => stream-key(l.dest))
+  memorials.find(o => o.date == m.date and stream-key(o.URL) in keys)
+}
+#let merged-streams = milestones.values().map(milestone-stream).filter(o => o != none).map(o => stream-key(o.URL))
+
 #let events = (
-  ..milestones.pairs().map(((key, m)) => event(m.date, m.title,
-    desc: m.at("short_desc", default: none), kind: "milestone", major: key in major-milestones,
-    marks: ref-marks(m.links, title: m.title))),
+  ..milestones.pairs().map(((key, m)) => {
+    let stream = milestone-stream(m)
+    event(m.date, m.title,
+      desc: m.at("short_desc", default: if stream != none { stream.at("名前") }), kind: "milestone", major: key in major-milestones,
+      marks: ref-marks(m.links, title: m.title))
+  }),
   ..real_events.pairs().map(((key, r)) => event(r.started_at, r.title,
     end: r.at("ended_at", default: none), kind: "real",
     desc: r.at("short_desc", default: if "location" in r [会場：#r.location]),
@@ -25,7 +35,7 @@
   ..online_events.values().map(o => event(o.started_at, o.title,
     end: o.at("ended_at", default: none), desc: o.at("short_desc", default: none), kind: "online", major: false,
     marks: ref-marks(o.links, title: o.title))),
-  ..memorials.map(o => event(o.date, o.at("名前"),
+  ..memorials.filter(o => stream-key(o.URL) not in merged-streams).map(o => event(o.date, o.at("名前"),
     kind: "milestone", major: stream-key(o.URL) in major-streams, marks: src(o.URL))),
 )
 
