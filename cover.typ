@@ -17,7 +17,7 @@
 #let H = 257mm
 #let bleed = 5mm
 // 背幅。ページ数と紙の厚さで決まるので、印刷所の計算に合わせて書き換える（今は仮）
-#let spine = 5mm
+#let spine = 1.9mm
 
 // 仕上がり線・背の折り位置の破線を描くか（位置を確かめるときだけ true にする。
 //   false でも、仕上がり線と塗り足しは PDF の TrimBox・BleedBox に入る）
