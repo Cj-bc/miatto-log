@@ -1,10 +1,13 @@
 name: Build PDF
 
 # master.typ を PDF にコンパイルし、成功したら artifact としてアップロードする。
-# 今は手動実行 (workflow_dispatch) のみ。push / release は今後追加予定。
+# release を公開したときは、そのタグの内容でビルドし、PDF を release にも添付する。
+# 手動実行 (workflow_dispatch) では artifact のアップロードまで。
 
 on:
   workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -37,3 +40,28 @@ jobs:
             cover.pdf
             outlined/*.pdf
           if-no-files-found: error
+
+  # 書き込み権限をビルドに渡さないため、release への添付は job を分ける
+  attach-to-release:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # artifact のダウンロード
+      contents: write # release への添付
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Download PDF
+        run: gh run download "$GITHUB_RUN_ID" --name master-pdf --dir pdf
+
+      # release の添付ファイルはフォルダを持てないので、入稿用は <名前>-outlined.pdf にする
+      - name: Attach PDF to release
+        run: |
+          for f in pdf/outlined/*.pdf; do
+            mv "$f" "pdf/$(basename "$f" .pdf)-outlined.pdf"
+          done
+          # 再実行しても失敗しないように上書きする
+          gh release upload "$TAG" pdf/*.pdf --clobber
