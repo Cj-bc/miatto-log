@@ -19,6 +19,7 @@ typst compile --font-path assets/fonts master.typ                               
 typst compile --font-path assets/fonts --input print=mono master.typ master-mono.pdf    # 一色刷り（スミ）
 typst compile --font-path assets/fonts --input print=mono --input ink=#26244f master.typ # 一色刷り（特色）
 typst compile --font-path assets/fonts cover.typ                                        # 表紙・背表紙・裏表紙
+typst compile --font-path assets/fonts pop.typ                                          # スペース用のポップ（A4）
 ```
 
 装飾（見出し・引用・表・ノンブル・柱など）は `theme.typ` にまとまっています。
@@ -37,6 +38,9 @@ typst compile --font-path assets/fonts cover.typ                                
 
 表紙は `cover.typ` です。背幅・魔法陣の画像・外枠の太さ・裏表紙の星の大きさなどは、ファイル冒頭の「設定」「文言」の変数で変えます。
 裏表紙の星図は `data/notion_export/streams.json` から描きます。夜桜みあが主配信者（空欄を含む）かコラボ者の、配信日のある配信が1件につき星1つになります。
+
+スペース用のポップは `pop.typ` です（A4 縦）。タイトル・副題・色は `cover.typ` のものを使います。
+頒布価格は手書き用の空欄で、`--input price=500` のように渡すと印刷されます。「新刊」の印などの文言は、ファイル冒頭の変数で変えます。
 
 ## 出典の書き方
 
