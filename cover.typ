@@ -1,22 +1,23 @@
 // みあっとろぐ！ 表紙・背表紙・裏表紙（1枚の見開き）
 //
 //   typst compile --font-path assets/fonts cover.typ
+//   typst compile --font-path assets/fonts --input layout=web cover.typ cover-web.pdf    # Web 版
 //
 // 左から 裏表紙 | 背 | 表紙 の順に並ぶ。まわりに塗り足しが付く。
-// 値はすべて下の「設定」「文言」で決める（コンパイル時の --input では変えない）。
+// Web 版では、1ページ目が表紙、2ページ目が裏表紙になる（背と塗り足しはなし）。
+// 値はすべて下の「設定」「文言」で決める（コンパイル時の --input で変わるのは layout だけ）。
 
 #import "data/fonts.typ"
 #import "data/streams.typ": mia-streams
-#import "theme.typ": title-font
+#import "theme.typ": title-font, is-web, bleed
 #import "packages/timeline/lib.typ": mia-colors
 #import "packages/timeline/src/motifs.typ": *
 
 // ---------- 設定 ----------
 
-// 仕上がりサイズ（JIS B5。本文の master.typ と揃える）と塗り足し（四辺）
+// 仕上がりサイズ（JIS B5。本文の master.typ と揃える）。塗り足しは theme.typ の bleed
 #let W = 182mm
 #let H = 257mm
-#let bleed = 5mm
 // 背幅。ページ数と紙の厚さで決まるので、印刷所の計算に合わせて書き換える（今は仮）
 #let spine = 1.9mm
 
@@ -70,12 +71,9 @@
 // ---------- ここから下はレイアウト ----------
 
 // 座標はすべて仕上がり線の左上から測る（塗り足しは page の bleed が外側に足す）
-#let bx = 0mm       // 裏表紙の左端
-#let sx = W         // 背の左端
-#let fx = W + spine // 表紙の左端
 #let TW = 2 * W + spine
 
-#set page(width: TW, height: H, margin: 0pt, bleed: bleed, fill: bg)
+#set page(width: if is-web { W } else { TW }, height: H, margin: 0pt, bleed: bleed, fill: bg)
 #set text(font: fonts.mobo.name, lang: "ja")
 #set par(first-line-indent: 0pt)
 
@@ -119,27 +117,29 @@
 
 // ---------- 描画 ----------
 
-// 外枠（裏表紙・表紙）
-#for x0 in (bx, fx) {
-  at(x0 + frame-inset, frame-inset,
-    notched-frame(W - 2 * frame-inset, H - 2 * frame-inset, r: frame-corner, paint: frame-color, thickness: frame-thickness))
+// 外枠（表紙・裏表紙）。x0 は面の左端
+#let cover-frame(x0) = at(x0 + frame-inset, frame-inset,
+  notched-frame(W - 2 * frame-inset, H - 2 * frame-inset, r: frame-corner, paint: frame-color, thickness: frame-thickness))
+
+// 表紙：魔法陣・タイトル・発行元。fx は表紙の左端
+#let front(fx) = {
+  cover-frame(fx)
+  at(fx + (W - emblem-size) / 2, 29mm, emblem)
+  at(fx + 18mm, 147mm, align(center, block(width: W - 36mm, {
+    // 漢字とかなの境目（桜｜み）で tracking が抜けて字間が詰まるので、script を固定してひと続きに組む
+    text(size: 10.5pt, fill: text-color, tracking: 3pt, weight: "bold", script: "hani", subtitle)
+    v(4mm)
+    text(font: title-font, size: 45pt, fill: title-color, tracking: 2pt, title)
+    v(3mm)
+    text(size: 12pt, fill: text-color, tracking: 2pt, volume)
+  })))
+  at(fx, H - frame-inset - 17mm, align(center, block(width: W,
+    text(size: 9pt, fill: text-color.transparentize(20%), tracking: 1pt, publisher))))
 }
 
-// 表紙：魔法陣・タイトル・発行元
-#at(fx + (W - emblem-size) / 2, 29mm, emblem)
-#at(fx + 18mm, 147mm, align(center, block(width: W - 36mm, {
-  // 漢字とかなの境目（桜｜み）で tracking が抜けて字間が詰まるので、script を固定してひと続きに組む
-  text(size: 10.5pt, fill: text-color, tracking: 3pt, weight: "bold", script: "hani", subtitle)
-  v(4mm)
-  text(font: title-font, size: 45pt, fill: title-color, tracking: 2pt, title)
-  v(3mm)
-  text(size: 12pt, fill: text-color, tracking: 2pt, volume)
-})))
-#at(fx, H - frame-inset - 17mm, align(center, block(width: W,
-  text(size: 9pt, fill: text-color.transparentize(20%), tracking: 1pt, publisher))))
-
-// 裏表紙：配信の星図。中心にファンマーク
-#{
+// 裏表紙：配信の星図。中心にファンマーク。bx は裏表紙の左端
+#let back(bx) = {
+  cover-frame(bx)
   let (cx, cy) = (bx + W / 2, H / 2)
   let first-year = mia-streams.first().date.year()
   let radius(year) = orbit-inner + (year - first-year) * orbit-gap
@@ -180,12 +180,20 @@
   at(cx - 11mm, cy - 11mm, fanmark(11mm, fill: c.pink, paw-fill: paw-on-pink, trail: paw-trail))
 }
 
-// 背は無地（背幅が狭く、文字や絵を置くと表紙・裏表紙にはみ出すため）
+#if is-web {
+  front(0mm)
+  pagebreak()
+  back(0mm)
+} else {
+  // 左から 裏表紙 | 背 | 表紙。背は無地（背幅が狭く、文字や絵を置くと表紙・裏表紙にはみ出すため）
+  back(0mm)
+  front(W + spine)
 
-// 仕上がり線・背の折り位置
-#if guides {
-  let st = (paint: frame-color.transparentize(60%), thickness: 0.3pt, dash: "dashed")
-  at(-bleed, 0pt, line(length: TW + 2 * bleed, stroke: st))
-  at(-bleed, H, line(length: TW + 2 * bleed, stroke: st))
-  for x in (bx, sx, fx, fx + W) { at(x, -bleed, line(length: H + 2 * bleed, angle: 90deg, stroke: st)) }
+  // 仕上がり線・背の折り位置
+  if guides {
+    let st = (paint: frame-color.transparentize(60%), thickness: 0.3pt, dash: "dashed")
+    at(-bleed, 0pt, line(length: TW + 2 * bleed, stroke: st))
+    at(-bleed, H, line(length: TW + 2 * bleed, stroke: st))
+    for x in (0mm, W, W + spine, TW) { at(x, -bleed, line(length: H + 2 * bleed, angle: 90deg, stroke: st)) }
+  }
 }

@@ -5,9 +5,10 @@
 
 ```sh
 nix build   # result/master.pdf（フルカラー）、result/master-mono.pdf（一色刷り）、result/cover.pdf（表紙）
+nix build .#web   # result/master-web.pdf（Web 版。表紙・本文・裏表紙を1つにまとめたもの）
 ```
 
-判型は JIS B5、塗り足しは四辺 5mm です。PDF のページは塗り足しを含む大きさで、仕上がり線は TrimBox に入ります。
+判型は JIS B5、塗り足しは四辺 5mm です。PDF のページは塗り足しを含む大きさで、仕上がり線は TrimBox に入ります。Web 版には塗り足しは付きません。
 
 印刷所に入稿するときは、`result/outlined/` の同じ名前の PDF を使います。文字をすべてアウトライン（図形）に変換してあり、フォントは含みません。文字の検索やコピーはできないので、画面で読む版にはアウトライン化していない PDF を使います。
 

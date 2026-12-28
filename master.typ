@@ -15,7 +15,7 @@
     outside: 25mm,
   ),
   // 塗り足し（四辺）。margin は仕上がり線（JIS B5）から測る
-  bleed: 5mm,
+  bleed: theme.bleed,
   columns: 1,
   numbering: "1",
 )

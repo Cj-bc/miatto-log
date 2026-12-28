@@ -5,6 +5,7 @@
 //   typst compile --font-path assets/fonts master.typ                       # フルカラー
 //   typst compile --font-path assets/fonts --input print=mono master.typ    # 一色刷り（スミ）
 //   typst compile ... --input print=mono --input ink=#26244f master.typ     # 一色刷り（特色）
+//   typst compile ... --input layout=web master.typ                         # Web 版（塗り足しなし）
 //
 // 一色刷りでは全色が ink の濃淡になる。色だけに頼らず、形（アイコン・模様）でも
 // 区別できるようにしてあるので、どちらでも読める。
@@ -32,6 +33,13 @@
   if color-scheme == "mia" { mia-palette } else { default-palette }
 }
 #let p = palette
+
+// 印刷用（print）か、画面で読む Web 版（web）か。Web 版には塗り足しを付けない
+#let layout-mode = sys.inputs.at("layout", default: "print")
+#assert(layout-mode in ("print", "web"), message: "theme: --input layout は print か web です: " + repr(layout-mode))
+#let is-web = layout-mode == "web"
+// 塗り足し（四辺）
+#let bleed = if is-web { 0mm } else { 5mm }
 
 // 薄い地色。フルカラーでは淡い色、一色刷りでは薄い網になる
 #let tint(c, amount: 60%) = c.lighten(amount)
