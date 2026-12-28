@@ -1,0 +1,53 @@
+name: Build Web PDF
+
+# 画面で読む Web 版（表紙・本文・裏表紙を1つにまとめた PDF）をビルドし、artifact としてアップロードする。
+# release を公開したときは、そのタグの内容でビルドし、PDF を release にも添付する。
+# 印刷用の PDF は build-pdf.yml で作る。
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: cachix/install-nix-action@v32.1.0
+
+      - name: Build web PDF with Nix
+        run: |
+          nix build -L .#web
+          cp result/master-web.pdf master-web.pdf
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: master-web-pdf
+          path: master-web.pdf
+          if-no-files-found: error
+
+  # 書き込み権限をビルドに渡さないため、release への添付は job を分ける
+  attach-to-release:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # artifact のダウンロード
+      contents: write # release への添付
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Download PDF
+        run: gh run download "$GITHUB_RUN_ID" --name master-web-pdf --dir pdf
+
+      # 再実行しても失敗しないように上書きする
+      - name: Attach PDF to release
+        run: gh release upload "$TAG" pdf/master-web.pdf --clobber
