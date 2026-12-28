@@ -1,7 +1,6 @@
 // みあっとろぐ！ スペース用のポップ（A4 縦・1枚）
 //
-//   typst compile --font-path assets/fonts pop.typ                       # 価格は手書き用の空欄
-//   typst compile --font-path assets/fonts --input price=500 pop.typ     # 価格を印刷する（数字は例）
+//   typst compile --font-path assets/fonts pop.typ
 //
 // タイトル・副題・発行元・色・魔法陣は表紙（cover.typ）のものをそのまま使う。
 // 家庭用プリンターやコンビニの印刷で端が欠けてもいいように、文字と枠は紙の端から 10mm 以上離し、塗り足しは付けない。
@@ -16,20 +15,15 @@
 #let W = 210mm
 #let H = 297mm
 #let margin = 10mm        // 紙の端から枠・文字までの距離
-#let band-top = 212mm     // 下のピンクの帯が始まる高さ
-#let emblem-size = 112mm  // 魔法陣の直径
-
-// 頒布価格（円）。none なら手書き用の空欄にする
-#let price = sys.inputs.at("price", default: none)
+#let band-top = 232mm     // 下のピンクの帯が始まる高さ
+#let emblem-size = 128mm  // 魔法陣の直径
 
 // ---------- 文言 ----------
 
 #let badge = [新刊] // none なら出さない
 #let period = [活動期間 #h(0.6em) 2019.1.1 #h(0.3em) ― #h(0.3em) 2024.5.31]
-#let contents-title = [この本にのっていること]
-// 本文の章
-#let contents = ([プロフィール], [タイムライン], [夜桜みあの世界], [衣装], [参加していたイベント], [おうた])
-#let format = [B5判]
+#let price-label = [頒布価格]
+#let price = [無料]
 
 // ---------- ここから下はレイアウト ----------
 
@@ -46,10 +40,10 @@
   format: "svg", width: emblem-size, height: emblem-size, fit: "contain",
 ))
 // 漢字とかなの境目で字間が詰まらないよう、script を固定する（cover.typ と同じ）
-#centered(138mm, text(size: 30pt, weight: "bold", fill: text-color, tracking: 3pt, script: "hani", subtitle))
+#centered(155mm, text(size: 30pt, weight: "bold", fill: text-color, tracking: 3pt, script: "hani", subtitle))
 // 「！」の右の余白のぶん左に寄って見えるので、右へずらす
-#centered(157mm, move(dx: 3mm, text(font: title-font, size: 72pt, fill: title-color, tracking: 2pt, title)))
-#centered(188mm, text(size: 15pt, fill: text-color, tracking: 1.5pt, period))
+#centered(175mm, move(dx: 3mm, text(font: title-font, size: 72pt, fill: title-color, tracking: 2pt, title)))
+#centered(207mm, text(size: 15pt, fill: text-color, tracking: 1.5pt, period))
 
 #if badge != none {
   let r = 15mm
@@ -59,21 +53,11 @@
   }))
 }
 
-// 下：内容と価格
+// 下：価格と発行元
 #at(0mm, band-top, rect(width: W, height: H - band-top, fill: c.pink))
-#let left-x = margin + 6mm
-#at(left-x, band-top + 12mm, text(size: 15pt, weight: "bold", fill: bg, contents-title))
-#at(left-x, band-top + 24mm, grid(
-  columns: (5.5mm, auto), column-gutter: 2.5mm, row-gutter: 4mm, align: horizon,
-  ..contents.map(item => (sparkle(2.4mm, fill: bg), text(size: 17pt, weight: "bold", fill: bg, item))).flatten(),
-))
-
-#let card = (x: 114mm, y: band-top + 12mm, w: W - 114mm - margin - 6mm, h: 47mm)
-#at(card.x, card.y, rect(width: card.w, height: card.h, radius: 3mm, fill: white))
-#at(card.x + 6mm, card.y + 7mm, text(size: 15pt, weight: "bold", fill: bg, [頒布価格]))
-#at(card.x, card.y, block(width: card.w, height: card.h, inset: (x: 6mm, bottom: 8mm), align(right + bottom, {
-  if price != none { text(size: 62pt, weight: "bold", fill: bg, price); h(2mm) }
-  text(size: 24pt, weight: "bold", fill: bg, [円])
-})))
-#at(card.x, card.y + card.h + 7mm, block(width: card.w, align(right,
-  text(size: 12pt, fill: bg, weight: "bold", [#format #h(0.6em) #volume #h(0.6em) #publisher]))))
+#let inner = margin + 7mm // 帯の中の文字の左右の余白
+#at(inner, band-top + 15mm, block(width: W - 2 * inner, height: 35mm, {
+  place(top + left, text(size: 30pt, weight: "bold", fill: bg, price-label))
+  place(bottom + left, text(size: 14pt, weight: "bold", fill: bg, [#volume #h(0.6em) #publisher]))
+  place(right + horizon, text(size: 108pt, weight: "bold", fill: bg, top-edge: "bounds", bottom-edge: "bounds", price))
+}))
