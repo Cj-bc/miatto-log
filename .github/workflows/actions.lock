@@ -7,6 +7,10 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
         - 'cachix/install-nix-action@v32.1.0'
+    '.github/workflows/build-web-pdf.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'cachix/install-nix-action@v32.1.0'
     '.github/workflows/fetch-notion.yml': []
     '.github/workflows/notion-dump.yml':
         - 'actions/checkout@v7.0.1'
