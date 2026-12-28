@@ -70,6 +70,36 @@
             runHook postInstall
           '';
         };
+
+        # `nix build .#web` で result/master-web.pdf（画面で読む Web 版）が生成される。
+        # 表紙・本文・裏表紙を1つにまとめたもの。フルカラーで、塗り足しは付かない
+        web = pkgs.stdenvNoCC.mkDerivation {
+          pname = "miatto-log-web-pdf";
+          version = "0.1.0";
+          src = self;
+
+          nativeBuildInputs = [
+            (typstFor pkgs)
+            pkgs.qpdf # 表紙と本文の結合
+          ];
+
+          buildPhase = ''
+            runHook preBuild
+            export XDG_CACHE_HOME="$TMPDIR/cache"
+            typst compile --font-path assets/fonts --input layout=web master.typ body.pdf
+            # 1ページ目が表紙、2ページ目が裏表紙
+            typst compile --font-path assets/fonts --input layout=web cover.typ cover.pdf
+            # 本文を元にして前後に足す（しおりと本文中のリンクを残すため）
+            qpdf body.pdf --pages cover.pdf 1 body.pdf 1-z cover.pdf 2 -- master-web.pdf
+            runHook postBuild
+          '';
+
+          installPhase = ''
+            runHook preInstall
+            install -Dm644 master-web.pdf "$out/master-web.pdf"
+            runHook postInstall
+          '';
+        };
       });
 
       # `nix develop` で typst が使えるシェル
