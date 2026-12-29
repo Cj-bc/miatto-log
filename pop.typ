@@ -16,13 +16,12 @@
 #let W = 210mm
 #let H = 297mm
 #let margin = 10mm        // 紙の端から枠・文字までの距離
-#let band-height = 56mm   // 上のピンクの帯の高さ
-#let emblem-size = 128mm  // 魔法陣の直径
+#let band-height = 46mm   // 上のピンクの帯の高さ
+#let emblem-size = 136mm  // 魔法陣の直径
 
 // ---------- 文言 ----------
 
 #let space = [N36a] // スペース番号。イベントごとに書き換える
-#let tags = ([無料], [新刊]) // サークル名の下に並べる札
 #let name = "夜桜みあ"
 
 // ---------- ここから下はレイアウト ----------
@@ -33,27 +32,23 @@
 
 #let centered(y, body) = at(0mm, y, block(width: W, align(center, body)))
 
-// 上の帯：スペース番号・サークル名・価格
+// 上の帯：スペース番号・サークル名
 #at(0mm, 0mm, rect(width: W, height: band-height, fill: c.pink))
 #let inner = margin + 6mm // 帯の中の文字の左右の余白
-#at(inner, 15mm, block(width: W - 2 * inner, height: 26mm, {
-  set text(weight: "bold", fill: bg)
-  place(left + horizon, text(size: 88pt, tracking: -1pt, top-edge: "bounds", bottom-edge: "bounds", space))
-  place(top + right, block(width: 88mm, height: 100%, {
-    place(top + left, text(size: 35pt, top-edge: "bounds", publisher))
-    place(bottom + left, dy: 1.5mm, stack(dir: ltr, spacing: 4mm, ..tags.map(tag =>
-      box(fill: bg, radius: 5.5mm, inset: (x: 5mm), height: 11mm, align(horizon, text(size: 20pt, fill: c.hair, tag))))))
-  }))
+#at(inner, 0mm, block(width: W - 2 * inner, height: band-height, {
+  set text(weight: "bold", fill: bg, top-edge: "bounds", bottom-edge: "bounds")
+  place(left + horizon, text(size: 88pt, tracking: -1pt, space))
+  place(right + horizon, text(size: 36pt, publisher))
 }))
 
 // 下：名前・タイトル・魔法陣
 #at(margin, band-height + margin, notched-frame(W - 2 * margin, H - band-height - 2 * margin, r: 9mm, paint: frame-color, thickness: 1.2pt))
 // 漢字とかなの境目で字間が詰まらないよう、script を固定する（cover.typ と同じ）
-#centered(79mm, text(size: 46pt, weight: "bold", fill: text-color, tracking: 5pt, script: "hani", name))
+#centered(69mm, text(size: 46pt, weight: "bold", fill: text-color, tracking: 5pt, script: "hani", name))
 // 「！」の右の余白のぶん左に寄って見えるので、右へずらす
-#centered(103mm, move(dx: 3mm, text(font: title-font, size: 72pt, fill: title-color, tracking: 2pt, title)))
-#centered(134mm, text(size: 17pt, fill: text-color, tracking: 2pt, volume))
-#at((W - emblem-size) / 2, 148mm, image(
+#centered(93mm, move(dx: 3mm, text(font: title-font, size: 72pt, fill: title-color, tracking: 2pt, title)))
+#centered(124mm, text(size: 17pt, fill: text-color, tracking: 2pt, volume))
+#at((W - emblem-size) / 2, 139mm, image(
   bytes(read(emblem-path).replace("#e0489d", emblem-color.to-hex())),
   format: "svg", width: emblem-size, height: emblem-size, fit: "contain",
 ))
