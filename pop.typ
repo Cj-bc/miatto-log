@@ -20,6 +20,7 @@
 
 // ---------- 文言 ----------
 
+#let space = [N36a] // スペース番号。イベントごとに書き換える
 #let badge = [新刊] // none なら出さない
 #let period = [活動期間 #h(0.6em) 2019.1.1 #h(0.3em) ― #h(0.3em) 2024.5.31]
 #let price-label = [頒布価格]
@@ -53,11 +54,15 @@
   }))
 }
 
-// 下：価格と発行元
+// 下：スペース番号・サークル名・価格
 #at(0mm, band-top, rect(width: W, height: H - band-top, fill: c.pink))
-#let inner = margin + 7mm // 帯の中の文字の左右の余白
-#at(inner, band-top + 15mm, block(width: W - 2 * inner, height: 35mm, {
-  place(top + left, text(size: 30pt, weight: "bold", fill: bg, price-label))
-  place(bottom + left, text(size: 14pt, weight: "bold", fill: bg, [#volume #h(0.6em) #publisher]))
-  place(right + horizon, text(size: 108pt, weight: "bold", fill: bg, top-edge: "bounds", bottom-edge: "bounds", price))
+#let inner = margin + 6mm // 帯の中の文字の左右の余白
+#at(inner, band-top + 19.5mm, block(width: W - 2 * inner, height: 26mm, {
+  set text(weight: "bold", fill: bg)
+  place(left + horizon, text(size: 88pt, tracking: -1pt, top-edge: "bounds", bottom-edge: "bounds", space))
+  place(top + right, block(width: 88mm, height: 100%, {
+    place(top + left, text(size: 35pt, top-edge: "bounds", publisher))
+    place(bottom + left, text(size: 22pt, [#price-label #h(0.3em) #price]))
+    place(bottom + right, text(size: 14pt, volume))
+  }))
 }))
