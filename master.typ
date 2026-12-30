@@ -3,6 +3,7 @@
 
 #import "theme.typ"
 #import "sources.typ": link-marks, link-sample, src-sample
+#import "lib.typ": account-card, account-cards, shop-icon
 
 #set page(
   paper: "jis-b5",
@@ -110,6 +111,14 @@
 - misskey: #link("https://misskey.io/@cj_bc_sd")
 - email: cj.bc-sd\@outlook.jp
 - discord: cj.bc_sd
+
+#line(length: 100%, stroke: 0.6pt + theme.p.ink)
+
+// 本誌の配布ページとリポジトリ。紙からも開けるよう QR 付きのカードにする
+#account-cards(
+  account-card("https://cj-bc-sd.booth.pm/items/9546168", [BOOTH], [PDF版のダウンロード], icon: shop-icon(0.9em)),
+  account-card("https://github.com/Cj-bc/miatto-log", [GitHub], [本誌の原稿データ]),
+)
 
 //--------------------
 // 奥付表示
