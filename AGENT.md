@@ -19,6 +19,20 @@ typst compile --font-path assets/fonts --input print=mono --input ink=#26244f ma
 typst compile --font-path assets/fonts cover.typ                                        # 表紙・背表紙・裏表紙
 ```
 
+### バージョン名とコミットハッシュ
+
+表紙・本扉・奥付のバージョン名は Git のタグから取ります（`v0.1.1` なら「vol. 0.1.1」）。奥付にはビルドした原稿のコミットハッシュも載ります。表記は `version.typ` で決めています。
+
+GitHub Actions では自動で入ります（release ならそのタグ、手動実行なら直近のタグ）。手元では、タグを環境変数で渡します。
+
+```sh
+MIATTO_VERSION=$(git describe --tags --abbrev=0) nix build --impure
+```
+
+- タグを渡さない `nix build` では、バージョン名が「開発版」になります。
+- コミットハッシュは `nix build` なら自動で入り、コミットしていない変更があると末尾に `-dirty` が付きます。入稿用は、コミットしてからビルドしてください。
+- 直接 typst を使うときは `--input version=…`・`--input commit=…` で渡します。
+
 ### 判型と塗り足し
 
 判型は JIS B5、塗り足しは四辺 5mm です。PDF のページは塗り足しを含む大きさで、仕上がり線は TrimBox に入ります。Web 版には塗り足しは付きません。
