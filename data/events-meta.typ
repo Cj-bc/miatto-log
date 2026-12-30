@@ -63,6 +63,15 @@
       link("https://x.com/yozakura_mia/status/1212242779025199104")[配信参加時のツイート（配信は非公開になってしまっています）],
     )
   ),
+  omni7valentine2020: (
+    title: "オムニ7バレンタインコラボ2020",
+    short_desc: "姉妹でバレンタイン大使に就任。",
+    started_at: datetime(year: 2020, month: 2, day: 7),
+    ended_at: datetime(year: 2020, month: 2, day: 14),
+    links: (
+      link("https://cp.gugenka.jp/")[公式特設ページ],
+    ),
+  ),
   vvv2019: (
     title: "vvv 2019",
     short_desc: "小学館「週刊ビッグコミックスピリッツ」主催の新人VTuber発掘イベント。",
@@ -140,6 +149,20 @@
     date: datetime(year: 2020, month: 4, day: 23),
     links: (
       link("https://youtu.be/o3yeKGuldPQ?t=2340")[登録者数達成のタイミングでの配信アーカイブ],
+    ),
+  ),
+  youtubeSub1000: (
+    title: "YouTube登録者1000人記念配信",
+    date: datetime(year: 2020, month: 11, day: 25),
+    links: (
+      link("https://www.youtube.com/watch?v=dcOrGOmlmUo"),
+    ),
+  ),
+  threeDIntroduction: (
+    title: "夜桜姉妹の3D自己紹介動画",
+    date: datetime(year: 2023, month: 6, day: 18),
+    links: (
+      link("https://www.youtube.com/watch?v=5eocfK9fVxA"),
     ),
   ),
   secondAnniversary: (

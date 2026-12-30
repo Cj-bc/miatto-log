@@ -131,7 +131,7 @@
     })
     if none in spots { lines.push([配信全体（#page-refs(none)）]) }
 
-    [#block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, inset: (bottom: 6pt),
+    [#block(width: 100%, breakable: false, above: 0.5em, below: 0.5em, inset: (bottom: 4pt),
       stroke: (bottom: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted")),
       grid(columns: (44pt, 1fr), column-gutter: 10pt, align: top,
         qr(stream-url(stream.url), size: 44pt, quiet-zone: 1),
@@ -245,7 +245,7 @@
     let page-refs = pages.map(u => link(u.loc, "p." + str(u.page))).join("、")
 
     [#metadata(none)#_link-label(url)]
-    block(width: 100%, breakable: false, above: 0.9em, below: 0.9em, inset: (bottom: 6pt),
+    block(width: 100%, breakable: false, above: 0.5em, below: 0.5em, inset: (bottom: 4pt),
       stroke: (bottom: (paint: p.ink.lighten(40%), thickness: 0.4pt, dash: "densely-dotted")),
       grid(columns: (44pt, 1fr), column-gutter: 10pt, align: top,
         qr(url, size: 44pt, quiet-zone: 1),
