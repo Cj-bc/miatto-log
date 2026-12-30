@@ -91,7 +91,8 @@
 
 // チャンネルやアカウントへの小さなリンクカード（左に QR コード、右にサービス名と名前）
 //   icon: サービス名の前に置くアイコン（play-icon・x-icon など）
-#let account-card(url, service, name, icon: none, qr-size: 52pt) = no-link-marks(link(url,
+//   show-url: 名前の下に URL も書く（長い URL は横幅いっぱいのカードで使う）
+#let account-card(url, service, name, icon: none, qr-size: 52pt, show-url: false) = no-link-marks(link(url,
   // カードには QR があるので、巻末の参考リンク一覧には載せない（番号も振らない）
   block(width: 100%, breakable: false, stroke: 1pt + p.ink, radius: 4pt, fill: p.card, inset: 6pt, {
     set par(first-line-indent: 0pt, leading: 0.6em)
@@ -100,6 +101,10 @@
         text(size: 7.5pt, weight: "bold", tracking: 0.5pt)[#icon #service]
         linebreak()
         link(url, text(size: 11pt, weight: "bold", name))
+        if show-url {
+          linebreak()
+          link(url, text(size: 9pt, url))
+        }
       })
   })))
 
