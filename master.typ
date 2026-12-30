@@ -3,7 +3,7 @@
 
 #import "theme.typ"
 #import "sources.typ": link-marks, link-sample, src-sample
-#import "lib.typ": account-card, account-cards, shop-icon
+#import "lib.typ": account-card, shop-icon
 
 #set page(
   paper: "jis-b5",
@@ -114,11 +114,11 @@
 
 #line(length: 100%, stroke: 0.6pt + theme.p.ink)
 
-// 本誌の配布ページとリポジトリ。紙からも開けるよう QR 付きのカードにする
-#account-cards(
-  account-card("https://cj-bc-sd.booth.pm/items/9546168", [BOOTH], [PDF版のダウンロード], icon: shop-icon(0.9em)),
-  account-card("https://github.com/Cj-bc/miatto-log", [GitHub], [本誌の原稿データ]),
-)
+// 本誌の配布ページとリポジトリ。紙からも開けるよう、QR と URL を載せる（URL が1行に収まるよう縦に並べる）
+#block(breakable: false, above: 1.4em, stack(spacing: 10pt,
+  account-card("https://cj-bc-sd.booth.pm/items/9546168", [BOOTH], [PDF版のダウンロード], icon: shop-icon(0.9em), show-url: true),
+  account-card("https://github.com/Cj-bc/miatto-log", [GitHub], [本誌の原稿データ], show-url: true),
+))
 
 //--------------------
 // 奥付表示
