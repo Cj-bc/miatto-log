@@ -6,7 +6,7 @@
 #let _tag = sys.inputs.at("version", default: "")
 
 // 表紙・本扉・奥付のバージョン名。Git のタグ（v0.1.1 など）の先頭の v を取って「vol. 0.1.1」にする
-#let volume = if _tag == "" { "開発版" } else { "vol. " + _tag.trim("v", at: start, repeat: false) }
+#let volume = if _tag == "" { "wip" } else { "vol. " + _tag.trim("v", at: start, repeat: false) }
 
 // 奥付に載せる、ビルドした原稿のコミットハッシュ
-#let commit = sys.inputs.at("commit", default: "未指定")
+#let commit = sys.inputs.at("commit", default: "不明")
