@@ -116,8 +116,8 @@
 
 // 本誌の配布ページとリポジトリ。紙からも開けるよう、QR と URL を載せる（URL が1行に収まるよう縦に並べる）
 #block(breakable: false, above: 1.4em, stack(spacing: 10pt,
-  account-card("https://cj-bc-sd.booth.pm/items/9546168", [BOOTH], [PDF版のダウンロード], icon: shop-icon(0.9em), show-url: true),
-  account-card("https://github.com/Cj-bc/miatto-log", [GitHub], [本誌の原稿データ], show-url: true),
+  account-card("https://cj-bc-sd.booth.pm/items/9546168", [BOOTH], [PDF版], icon: shop-icon(0.9em), show-url: true),
+  account-card("https://github.com/Cj-bc/miatto-log", [GitHub], [原稿データ], show-url: true),
 ))
 
 //--------------------
