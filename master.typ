@@ -2,6 +2,7 @@
 #import "data/people.typ"
 
 #import "theme.typ"
+#import "version.typ": volume, commit
 #import "sources.typ": link-marks, link-sample, src-sample
 #import "lib.typ": account-card, shop-icon
 
@@ -36,7 +37,7 @@
 
 #theme.title-page(
   subtitle: [夜桜みあ 非公式活動記録本],
-  volume: [vol. 0.1],
+  volume: volume,
   publisher: [いちくろ編纂室],
 )
 
@@ -127,7 +128,7 @@
   #text(
     size: 12pt, // フォントサイズ
     lang: "ja", // 言語
-  )[#box(baseline: 2pt, theme.sitting-cat(22pt, fill: theme.p.ink, eye: theme.p.cat-eye, hat: theme.witch-hat(12pt, fill: theme.p.ink, band: theme.p.hat-band))) #h(4pt) #text(font: theme.title-font)[みあっとろぐ！] vol. 0.1 #box(baseline: -6pt, theme.crescent(4pt, fill: theme.p.gold, bg: theme.p.paper))]
+  )[#box(baseline: 2pt, theme.sitting-cat(22pt, fill: theme.p.ink, eye: theme.p.cat-eye, hat: theme.witch-hat(12pt, fill: theme.p.ink, band: theme.p.hat-band))) #h(4pt) #text(font: theme.title-font)[みあっとろぐ！] #volume #box(baseline: -6pt, theme.crescent(4pt, fill: theme.p.gold, bg: theme.p.paper))]
   #line(length: 100%, stroke: 1pt + theme.p.ink) // 罫線
   #table(
     columns: (6em, auto),
@@ -139,6 +140,7 @@
   [著者], [Cj.BC_SD],
   [連絡先], [𝕏(旧Twitter): \@cj_bc_sd, email: cj.bc-sd\@outlook.jp],
   [印刷会社], [株式会社ホープツーワン],
+  [コミット], [#commit],
   )
   #line(length: 100%, stroke: 1pt + theme.p.ink) // 罫線
 ]

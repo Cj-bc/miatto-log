@@ -17,12 +17,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0 # バージョン名にするタグを読むため
 
       - uses: cachix/install-nix-action@v32.1.0
 
       - name: Build web PDF with Nix
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          nix build -L .#web
+          # 表紙などに載せるバージョン名。release ならそのタグ、手動実行なら直近のタグ
+          export MIATTO_VERSION="${RELEASE_TAG:-$(git describe --tags --abbrev=0)}"
+          nix build --impure -L .#web
           cp result/master-web.pdf master-web.pdf
 
       - name: Upload PDF

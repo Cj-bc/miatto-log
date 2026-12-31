@@ -5,11 +5,12 @@
 //
 // 左から 裏表紙 | 背 | 表紙 の順に並ぶ。まわりに塗り足しが付く。
 // Web 版では、1ページ目が表紙、2ページ目が裏表紙になる（背と塗り足しはなし）。
-// 値はすべて下の「設定」「文言」で決める（コンパイル時の --input で変わるのは layout だけ）。
+// 値はすべて下の「設定」「文言」で決める（コンパイル時の --input で変わるのは layout と version だけ）。
 
 #import "data/fonts.typ"
 #import "data/streams.typ": mia-streams
 #import "theme.typ": title-font, is-web, bleed
+#import "version.typ": volume // Git のタグから取る
 #import "packages/timeline/lib.typ": mia-colors
 #import "packages/timeline/src/motifs.typ": *
 
@@ -62,7 +63,6 @@
 
 #let title = "みあっとろぐ！"
 #let subtitle = [夜桜みあ 非公式活動記録本]
-#let volume = [vol. 0.1]
 #let publisher = "いちくろ編纂室"
 
 // 仮の魔法陣の外周に入れる文字（フローレの詠唱）
